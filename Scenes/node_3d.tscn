@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://7a4v6skn1hei"]
+[gd_scene format=3 uid="uid://7a4v6skn1hei"]
 
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://camera_3d.gd" id="1_7q7q3"]
 [ext_resource type="Script" uid="uid://d1gcrcek3qbcy" path="res://Scenes/player.gd" id="1_bi5fs"]
@@ -19,21 +19,23 @@ height = 1.449707
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_wosnj"]
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=2087876195]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=578409325]
+process_mode = 3
 script = ExtResource("1_okq71")
 
-[node name="homebuttonnode" type="HBoxContainer" parent="CanvasLayer"]
+[node name="homebuttonnode" type="HBoxContainer" parent="CanvasLayer" unique_id=1907935740]
 offset_left = 1060.0
 offset_top = 18.0
 offset_right = 1140.0
 offset_bottom = 61.0
 
-[node name="HomeButton" type="TextureButton" parent="CanvasLayer/homebuttonnode"]
+[node name="HomeButton" type="TextureButton" parent="CanvasLayer/homebuttonnode" unique_id=1557058456]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/homebuttonnode/HomeButton"]
+[node name="Label" type="Label" parent="CanvasLayer/homebuttonnode/HomeButton" unique_id=717997527]
 layout_mode = 0
 offset_top = 3.0
 offset_right = 47.0
@@ -41,16 +43,16 @@ offset_bottom = 26.0
 theme_override_font_sizes/font_size = 27
 text = "Home"
 
-[node name="PauseMenu" type="ColorRect" parent="CanvasLayer"]
+[node name="PauseMenu" type="ColorRect" parent="CanvasLayer" unique_id=2096930966]
 process_mode = 3
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0, 0, 0, 0)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PauseMenu"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PauseMenu" unique_id=1973143469]
 process_mode = 3
 layout_mode = 1
 anchors_preset = 8
@@ -58,98 +60,125 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = -52.5
-offset_right = 50.0
-offset_bottom = 52.5
+offset_left = -60.0
+offset_top = -54.0
+offset_right = 88.0
+offset_bottom = 138.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="resume" type="TextureButton" parent="CanvasLayer/PauseMenu/VBoxContainer"]
+[node name="resume" type="TextureButton" parent="CanvasLayer/PauseMenu/VBoxContainer" unique_id=1768251692]
 process_mode = 3
+custom_minimum_size = Vector2(120, 50)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/PauseMenu/VBoxContainer/resume"]
+[node name="Label" type="Label" parent="CanvasLayer/PauseMenu/VBoxContainer/resume" unique_id=593923227]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -62.0
-offset_top = -3.5
-offset_right = 57.0
-offset_bottom = 40.5
+offset_left = -49.0
+offset_top = -16.5
+offset_right = 70.0
+offset_bottom = 27.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.098728366, 0.09872835, 0.09872835, 1)
 theme_override_font_sizes/font_size = 26
 text = "Resume"
 
-[node name="quit" type="TextureButton" parent="CanvasLayer/PauseMenu/VBoxContainer"]
-process_mode = 3
+[node name="restart" type="TextureButton" parent="CanvasLayer/PauseMenu/VBoxContainer" unique_id=525188657]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(120, 50)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/PauseMenu/VBoxContainer/quit"]
+[node name="Label" type="Label" parent="CanvasLayer/PauseMenu/VBoxContainer/restart" unique_id=641400565]
 layout_mode = 0
-offset_left = 19.0
-offset_top = 37.5
-offset_right = 73.0
-offset_bottom = 73.5
+offset_left = 31.0
+offset_top = 12.0
+offset_right = 122.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.003921569, 0.003921569, 0.003921569, 1)
+theme_override_font_sizes/font_size = 26
+text = "Restart"
+
+[node name="quit" type="TextureButton" parent="CanvasLayer/PauseMenu/VBoxContainer" unique_id=123017359]
+process_mode = 3
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/PauseMenu/VBoxContainer/quit" unique_id=266835933]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 15.0
+offset_right = 104.0
+offset_bottom = 51.0
 theme_override_colors/font_color = Color(0.085983776, 0.08598376, 0.08598376, 1)
 theme_override_font_sizes/font_size = 26
 text = "Quit"
 
-[node name="radar" type="StaticBody3D" parent="."]
+[node name="blurrer" type="ColorRect" parent="CanvasLayer" unique_id=651134235]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6392157)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="radar"]
+[node name="radar" type="StaticBody3D" parent="." unique_id=1804693840]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="radar" unique_id=1108359043]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9261514, 1.0297017, -3.1332514)
 mesh = SubResource("BoxMesh_okq71")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="radar"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="radar" unique_id=1146175011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92608, 1.035011, -3.1484432)
 shape = SubResource("BoxShape3D_wosnj")
 
-[node name="light" type="StaticBody3D" parent="."]
+[node name="light" type="StaticBody3D" parent="." unique_id=987846774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15441275, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="light"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="light" unique_id=1785260023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7017387, 1.1864271, -3.2767692)
 mesh = SubResource("BoxMesh_okq71")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="light"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="light" unique_id=1287725353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7018101, 1.1917365, -3.2919607)
 shape = SubResource("BoxShape3D_wosnj")
 
-[node name="player" type="CharacterBody3D" parent="."]
+[node name="player" type="CharacterBody3D" parent="." unique_id=948362138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36323142, 0)
 script = ExtResource("1_bi5fs")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="player"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="player" unique_id=2060632427]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_t3l2h")
 
-[node name="Camera3D" type="Camera3D" parent="player/MeshInstance3D"]
+[node name="Camera3D" type="Camera3D" parent="player/MeshInstance3D" unique_id=660865877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016275883, 0.78349817, 0.27258635)
 script = ExtResource("1_7q7q3")
 
-[node name="RayCast3D" type="RayCast3D" parent="player/MeshInstance3D/Camera3D"]
+[node name="RayCast3D" type="RayCast3D" parent="player/MeshInstance3D/Camera3D" unique_id=1376106223]
 target_position = Vector3(0, 0, -2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="player"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=1512787248]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2824541, 0)
 shape = SubResource("CapsuleShape3D_a8auw")
 
-[node name="platform" type="StaticBody3D" parent="."]
+[node name="platform" type="StaticBody3D" parent="." unique_id=1658858938]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="platform"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platform" unique_id=2130145768]
 transform = Transform3D(20, 0, 0, 0, 0.5, 0, 0, 0, 20, 0, -0.5, 0)
 shape = SubResource("CylinderShape3D_okq71")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="platform"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="platform" unique_id=747508709]
 transform = Transform3D(20, 0, 0, 0, 0.5, 0, 0, 0, 20, 0, -0.5, 0)
 mesh = SubResource("CylinderMesh_wosnj")
 
 [connection signal="pressed" from="CanvasLayer/homebuttonnode/HomeButton" to="CanvasLayer" method="_on_home_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PauseMenu/VBoxContainer/resume" to="CanvasLayer" method="_on_resume_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseMenu/VBoxContainer/restart" to="CanvasLayer" method="_on_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/PauseMenu/VBoxContainer/quit" to="CanvasLayer" method="_on_quit_pressed"]
