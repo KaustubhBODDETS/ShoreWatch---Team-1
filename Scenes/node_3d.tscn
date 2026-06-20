@@ -106,8 +106,8 @@ text = "Quit"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9261514, 1.0297017, -3.1332514)
 mesh = SubResource("BoxMesh_okq71")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="radar/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1406364e-05, 0.005309403, -0.015191674)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="radar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92608, 1.035011, -3.1484432)
 shape = SubResource("BoxShape3D_wosnj")
 
 [node name="light" type="StaticBody3D" parent="."]
@@ -117,21 +117,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15441275, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7017387, 1.1864271, -3.2767692)
 mesh = SubResource("BoxMesh_okq71")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="light/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1406364e-05, 0.005309403, -0.015191674)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="light"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7018101, 1.1917365, -3.2919607)
 shape = SubResource("BoxShape3D_wosnj")
 
 [node name="player" type="CharacterBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0063252226, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36323142, 0)
 script = ExtResource("1_bi5fs")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_t3l2h")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="player/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28245413, 0)
-shape = SubResource("CapsuleShape3D_a8auw")
 
 [node name="Camera3D" type="Camera3D" parent="player/MeshInstance3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016275883, 0.78349817, 0.27258635)
@@ -139,6 +135,10 @@ script = ExtResource("1_7q7q3")
 
 [node name="RayCast3D" type="RayCast3D" parent="player/MeshInstance3D/Camera3D"]
 target_position = Vector3(0, 0, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2824541, 0)
+shape = SubResource("CapsuleShape3D_a8auw")
 
 [node name="platform" type="StaticBody3D" parent="."]
 
