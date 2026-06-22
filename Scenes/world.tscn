@@ -1,7 +1,20 @@
-[gd_scene load_steps=5 format=3 uid="uid://f6bsyr7nca4g"]
+[gd_scene load_steps=8 format=3 uid="uid://f6bsyr7nca4g"]
 
 [ext_resource type="Shader" uid="uid://c6thbpbswbyox" path="res://shader/water.gdshader" id="1_a02cp"]
-[ext_resource type="PackedScene" uid="uid://dktx47uygpi8o" path="res://Lighthouse_Keeper_Assets/Lighthouse.blend" id="2_go701"]
+[ext_resource type="PackedScene" uid="uid://cginiu2yp0qrm" path="res://Lighthouse_Keeper_Assets/Proper_Lighthouse.blend" id="2_go701"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5a7ea"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_8j60k"]
+sky_material = SubResource("ProceduralSkyMaterial_5a7ea")
+
+[sub_resource type="Environment" id="Environment_fo5ed"]
+background_mode = 2
+sky = SubResource("Sky_8j60k")
+tonemap_mode = 2
+glow_enabled = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yp4wr"]
 render_priority = 0
@@ -17,7 +30,15 @@ subdivide_depth = 50
 
 [node name="World" type="Node3D"]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fo5ed")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
 [node name="Water" type="MeshInstance3D" parent="."]
 mesh = SubResource("PlaneMesh_yp4wr")
 
-[node name="Lighthouse" parent="." instance=ExtResource("2_go701")]
+[node name="Proper_Lighthouse" parent="." instance=ExtResource("2_go701")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
