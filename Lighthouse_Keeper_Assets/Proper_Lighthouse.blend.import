@@ -3,7 +3,6 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-<<<<<<<< HEAD:Lighthouse_Keeper_Assets/Proper_Lighthouse.blend.import
 uid="uid://cginiu2yp0qrm"
 path="res://.godot/imported/Proper_Lighthouse.blend-f83532e756b03ea7aeca54b4206d2881.scn"
 
@@ -11,15 +10,6 @@ path="res://.godot/imported/Proper_Lighthouse.blend-f83532e756b03ea7aeca54b4206d
 
 source_file="res://Lighthouse_Keeper_Assets/Proper_Lighthouse.blend"
 dest_files=["res://.godot/imported/Proper_Lighthouse.blend-f83532e756b03ea7aeca54b4206d2881.scn"]
-========
-uid="uid://c8hmangb5q1iy"
-path="res://.godot/imported/Proper_Lighthouse_Main.blend-97bc45f38f11e69e199a3c5ae9c79952.scn"
-
-[deps]
-
-source_file="res://Lighthouse_Keeper_Assets/Proper_Lighthouse_Main.blend"
-dest_files=["res://.godot/imported/Proper_Lighthouse_Main.blend-97bc45f38f11e69e199a3c5ae9c79952.scn"]
->>>>>>>> temp:Lighthouse_Keeper_Assets/Proper_Lighthouse_Main.blend.import
 
 [params]
 
@@ -51,7 +41,6 @@ _subresources={
 "materials": {
 "Cage Material": {
 "use_external/enabled": true,
-<<<<<<<< HEAD:Lighthouse_Keeper_Assets/Proper_Lighthouse.blend.import
 "use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Lighthouse_Materials/Cage Material.tres",
 "use_external/path": "uid://cl2pvw2awqgny"
 },
@@ -74,30 +63,6 @@ _subresources={
 "nodes": {
 "PATH:Circle": {
 "import/skip_import": true
-========
-"use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Cage Material.tres",
-"use_external/path": "uid://b15kc21rn13qj"
-},
-"Material.001": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Red.tres",
-"use_external/path": "uid://bhe3vvhvdpo8u"
-},
-"Material.002": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Material.002.tres",
-"use_external/path": "uid://bml6e3v1dfxq6"
-},
-"Material.003": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Material.003.tres",
-"use_external/path": "uid://dgqptc8f71xj2"
-},
-"Material.004": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Material.004.tres",
-"use_external/path": "uid://c20rjn57244se"
->>>>>>>> temp:Lighthouse_Keeper_Assets/Proper_Lighthouse_Main.blend.import
 }
 }
 }

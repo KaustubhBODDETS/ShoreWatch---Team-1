@@ -1,4 +1,4 @@
-[gd_scene load_steps=0 format=3 uid="uid://ba8andw6xd2xl"]
+[gd_scene format=3 uid="uid://ba8andw6xd2xl"]
 
 [node name="lightview" type="Node3D"]
 
