@@ -15,6 +15,7 @@ background_mode = 2
 sky = SubResource("Sky_8j60k")
 tonemap_mode = 2
 glow_enabled = true
+[ext_resource type="PackedScene" uid="uid://c8hmangb5q1iy" path="res://Lighthouse_Keeper_Assets/Proper_Lighthouse_Main.blend" id="2_go701"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yp4wr"]
 render_priority = 0
