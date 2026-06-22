@@ -1,6 +1,7 @@
-[gd_scene format=3 uid="uid://f6bsyr7nca4g"]
+[gd_scene load_steps=5 format=3 uid="uid://f6bsyr7nca4g"]
 
 [ext_resource type="Shader" uid="uid://c6thbpbswbyox" path="res://shader/water.gdshader" id="1_a02cp"]
+[ext_resource type="PackedScene" uid="uid://c8hmangb5q1iy" path="res://Lighthouse_Keeper_Assets/Proper_Lighthouse_Main.blend" id="2_go701"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yp4wr"]
 render_priority = 0
@@ -14,9 +15,9 @@ size = Vector2(100, 100)
 subdivide_width = 50
 subdivide_depth = 50
 
-[node name="World" type="Node3D" unique_id=1762349707]
+[node name="World" type="Node3D"]
 
-[node name="Water" type="MeshInstance3D" parent="." unique_id=41035083]
+[node name="Water" type="MeshInstance3D" parent="."]
 mesh = SubResource("PlaneMesh_yp4wr")
 
-[node name="Lighthouse" parent="." unique_id=909158891]
+[node name="Proper_Lighthouse_Main" parent="." instance=ExtResource("2_go701")]
