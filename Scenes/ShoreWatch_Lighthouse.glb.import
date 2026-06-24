@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d1w10pnjhgl8o"
-path="res://.godot/imported/Proper_Lighthouse_Main.glb-e4b6039007f39c290ab5e71812c65251.scn"
+uid="uid://dxlculw3v33b0"
+path="res://.godot/imported/ShoreWatch_Lighthouse.glb-784c85429d6f1ed66bd40cb3c1fab97e.scn"
 
 [deps]
 
-source_file="res://Scenes/Proper_Lighthouse_Main.glb"
-dest_files=["res://.godot/imported/Proper_Lighthouse_Main.glb-e4b6039007f39c290ab5e71812c65251.scn"]
+source_file="res://Scenes/ShoreWatch_Lighthouse.glb"
+dest_files=["res://.godot/imported/ShoreWatch_Lighthouse.glb-784c85429d6f1ed66bd40cb3c1fab97e.scn"]
 
 [params]
 
