@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://drt0odo5u1gdh"]
+
+[resource]
+resource_name = "Ship_Color"
+cull_mode = 2
+albedo_color = Color(0.6582854, 0.25414604, 0.24466541, 1)
+roughness = 0.5

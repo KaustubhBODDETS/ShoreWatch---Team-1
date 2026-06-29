@@ -3,7 +3,9 @@
 [ext_resource type="Shader" uid="uid://c6thbpbswbyox" path="res://shader/water.gdshader" id="2_21xkr"]
 [ext_resource type="Script" uid="uid://d1gcrcek3qbcy" path="res://Scenes/player.gd" id="4_344ge"]
 [ext_resource type="PackedScene" uid="uid://cb7ti36x88l3r" path="res://Scenes/ShoreWatch_Lighthouse_Final(kinda).glb" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://djkdhf6wje4mu" path="res://Scenes/sailboat.glb" id="5_kry3j"]
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://camera_3d.gd" id="5_ynf5e"]
+[ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/sailboat.gd" id="6_21xkr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjvhh"]
 sky_top_color = Color(0.17655286, 0.21884465, 0.27518398, 1)
@@ -152,3 +154,17 @@ shape = SubResource("CapsuleShape3D_rqihb")
 
 [node name="ShoreWatch_Lighthouse_Final(kinda)" parent="." unique_id=1327949122 instance=ExtResource("4_jjvhh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29.267881, 0)
+
+[node name="sailboat" parent="." unique_id=275669036 instance=ExtResource("5_kry3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
+script = ExtResource("6_21xkr")
+boat_scene = ExtResource("5_kry3j")
+
+[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=422629740]
+autoplay = &"CubeAction"
+
+[node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=141115592]
+transform = Transform3D(0.001256723, 0, -0.99999917, 0, 1, 0, 0.99999917, 0, 0.001256723, -5.6651163, 3.602417, -5.466614)
+pixel_size = 0.055
+
+[editable path="sailboat"]
