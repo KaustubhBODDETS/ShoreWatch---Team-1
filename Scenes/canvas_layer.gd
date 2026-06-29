@@ -12,7 +12,6 @@ func _ready():
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		print("esc pressed")
 		if get_tree().paused:
 			_on_resume_pressed()
 		else:
@@ -22,7 +21,6 @@ func _input(event: InputEvent) -> void:
 
 # Connect this to the HomeButton's "pressed" signal
 func _on_home_button_pressed():
-	print("home button pressed")
 	blurrer.visible = true
 	pause_menu.visible = true
 	homebut.visible = false
@@ -33,7 +31,6 @@ func _on_home_button_pressed():
 
 
 func _on_resume_pressed() -> void:
-	print("resume pressed")
 	blurrer.visible = false
 	pause_menu.visible = false
 	homebut.visible = true
@@ -41,11 +38,9 @@ func _on_resume_pressed() -> void:
 	
 	
 func _on_restart_pressed() -> void:
-	print("restart pressed")
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 
 func _on_quit_pressed() -> void:
-	print("quite pressed")
 	get_tree().quit()
