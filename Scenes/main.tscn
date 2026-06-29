@@ -23,12 +23,14 @@ glow_enabled = true
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.23711547, 0.26055875, 0.29703546, 1)
-fog_density = 1.0
-fog_depth_curve = 0.7578582
-fog_depth_begin = 0.0
-fog_depth_end = 250.0
-volumetric_fog_density = 0.15
-volumetric_fog_detail_spread = 6.0
+fog_density = 0.02
+fog_depth_begin = 20.0
+fog_depth_end = 160.0
+volumetric_fog_enabled = true
+volumetric_fog_albedo = Color(0.40784314, 0.46666667, 0.5058824, 1)
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_anisotropy = 0.7
+volumetric_fog_length = 120.0
 adjustment_enabled = true
 
 [sub_resource type="Animation" id="Animation_jjvhh"]
@@ -97,7 +99,7 @@ _data = {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yp4wr"]
 render_priority = 0
 shader = ExtResource("2_21xkr")
-shader_parameter/out_color = Color(0, 0.3321586, 0.58501047, 1)
+shader_parameter/out_color = Color(0.14901961, 0.41568628, 0.6745098, 1)
 shader_parameter/amount = 0.60000002198023
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yp4wr"]
