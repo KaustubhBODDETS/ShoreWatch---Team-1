@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://d00e40w8qk86b"]
+
+[ext_resource type="Shader" uid="uid://cevt3iu3kobs" path="res://fog_patch.gdshader" id="1_v8p1j"]
+[ext_resource type="Texture2D" uid="uid://dmfuvfr5gchii" path="res://textures/super perlin 2 - 512x512.png" id="2_kks65"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jj13j"]
+size = Vector2(60, 60)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lh3n7"]
+render_priority = 0
+shader = ExtResource("1_v8p1j")
+shader_parameter/noise_tex = ExtResource("2_kks65")
+shader_parameter/opacity = 1.0
+shader_parameter/uv_offset = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gwo6p"]
+size = Vector2(64, 56)
+
+[sub_resource type="Shader" id="Shader_v8p1j"]
+code = "shader_type spatial;
+
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never;
+
+uniform sampler2D noise_tex;
+
+uniform float opacity : hint_range(0.0, 1.0) = 1.0;
+uniform float uv_offset = 0.18;
+
+void fragment()
+{
+    // Animated UVs
+    vec2 uv = UV * 3.0;
+    uv += vec2(uv_offset, TIME * 0.015);
+
+    // Noise
+    float n = texture(noise_tex, uv).r;
+
+    // Softer fog
+    float density = smoothstep(0.45, 0.95, n);
+
+    // Slightly grey-white fog
+    ALBEDO = vec3(0.88, 0.89, 0.90);
+
+    // Semi-transparent
+    ALPHA = density * opacity * 0.22;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kks65"]
+render_priority = 0
+shader = SubResource("Shader_v8p1j")
+shader_parameter/noise_tex = ExtResource("2_kks65")
+shader_parameter/opacity = 1.0
+shader_parameter/uv_offset = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_it20q"]
+size = Vector2(58, 65)
+
+[sub_resource type="Shader" id="Shader_kks65"]
+code = "shader_type spatial;
+
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never;
+
+uniform sampler2D noise_tex;
+
+uniform float opacity : hint_range(0.0, 1.0) = 1.0;
+uniform float uv_offset = 0.37;
+
+void fragment()
+{
+    // Animated UVs
+    vec2 uv = UV * 3.0;
+    uv += vec2(uv_offset, TIME * 0.015);
+
+    // Noise
+    float n = texture(noise_tex, uv).r;
+
+    // Softer fog
+    float density = smoothstep(0.45, 0.95, n);
+
+    // Slightly grey-white fog
+    ALBEDO = vec3(0.88, 0.89, 0.90);
+
+    // Semi-transparent
+    ALPHA = density * opacity * 0.22;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jj13j"]
+render_priority = 0
+shader = SubResource("Shader_kks65")
+shader_parameter/noise_tex = ExtResource("2_kks65")
+shader_parameter/opacity = 1.0
+shader_parameter/uv_offset = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8l5kw"]
+size = Vector2(62, 59)
+
+[sub_resource type="Shader" id="Shader_jj13j"]
+code = "shader_type spatial;
+
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never;
+
+uniform sampler2D noise_tex;
+
+uniform float opacity : hint_range(0.0, 1.0) = 1.0;
+uniform float uv_offset = 0.62;
+
+void fragment()
+{
+    // Animated UVs
+    vec2 uv = UV * 3.0;
+    uv += vec2(uv_offset, TIME * 0.015);
+
+    // Noise
+    float n = texture(noise_tex, uv).r;
+
+    // Softer fog
+    float density = smoothstep(0.45, 0.95, n);
+
+    // Slightly grey-white fog
+    ALBEDO = vec3(0.88, 0.89, 0.90);
+
+    // Semi-transparent
+    ALPHA = density * opacity * 0.22;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gwo6p"]
+render_priority = 0
+shader = SubResource("Shader_jj13j")
+shader_parameter/noise_tex = ExtResource("2_kks65")
+shader_parameter/opacity = 1.0
+shader_parameter/uv_offset = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6wytg"]
+size = Vector2(56, 63)
+
+[sub_resource type="Shader" id="Shader_lh3n7"]
+code = "shader_type spatial;
+
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never;
+
+uniform sampler2D noise_tex;
+
+uniform float opacity : hint_range(0.0, 1.0) = 1.0;
+uniform float uv_offset = 0.84;
+
+void fragment()
+{
+    // Animated UVs
+    vec2 uv = UV * 3.0;
+    uv += vec2(uv_offset, TIME * 0.015);
+
+    // Noise
+    float n = texture(noise_tex, uv).r;
+
+    // Softer fog
+    float density = smoothstep(0.45, 0.95, n);
+
+    // Slightly grey-white fog
+    ALBEDO = vec3(0.88, 0.89, 0.90);
+
+    // Semi-transparent
+    ALPHA = density * opacity * 0.22;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_it20q"]
+render_priority = 0
+shader = SubResource("Shader_lh3n7")
+shader_parameter/noise_tex = ExtResource("2_kks65")
+shader_parameter/opacity = 1.0
+shader_parameter/uv_offset = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8p1j"]
+size = Vector3(60, 22, 60)
+
+[node name="FogPatch" type="Node3D" unique_id=167652118]
+
+[node name="FogPlane1" type="MeshInstance3D" parent="." unique_id=1080985293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("PlaneMesh_jj13j")
+surface_material_override/0 = SubResource("ShaderMaterial_lh3n7")
+
+[node name="FogPlane2" type="MeshInstance3D" parent="." unique_id=2140190875]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 0, 6, 0)
+mesh = SubResource("PlaneMesh_gwo6p")
+surface_material_override/0 = SubResource("ShaderMaterial_kks65")
+
+[node name="FogPlane3" type="MeshInstance3D" parent="." unique_id=425729251]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 0, 10, 0)
+mesh = SubResource("PlaneMesh_it20q")
+surface_material_override/0 = SubResource("ShaderMaterial_jj13j")
+
+[node name="FogPlane4" type="MeshInstance3D" parent="." unique_id=363964115]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 0, 14, 0)
+mesh = SubResource("PlaneMesh_8l5kw")
+surface_material_override/0 = SubResource("ShaderMaterial_gwo6p")
+
+[node name="FogPlane5" type="MeshInstance3D" parent="." unique_id=946463751]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 0, 18, 0)
+mesh = SubResource("PlaneMesh_6wytg")
+surface_material_override/0 = SubResource("ShaderMaterial_it20q")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=503223791]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1932873852]
+shape = SubResource("BoxShape3D_v8p1j")
