@@ -29,8 +29,8 @@ fog_density = 0.02
 fog_depth_begin = 20.0
 fog_depth_end = 160.0
 volumetric_fog_enabled = true
+volumetric_fog_density = 0.02
 volumetric_fog_albedo = Color(0.40784314, 0.46666667, 0.5058824, 1)
-volumetric_fog_emission_energy = 0.0
 volumetric_fog_anisotropy = 0.7
 volumetric_fog_length = 120.0
 adjustment_enabled = true
@@ -129,7 +129,7 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 mesh = SubResource("PlaneMesh_yp4wr")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=203477054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.49806, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.5, 0)
 light_energy = 20.0
 omni_range = 10.0
 
@@ -155,16 +155,58 @@ shape = SubResource("CapsuleShape3D_rqihb")
 [node name="ShoreWatch_Lighthouse_Final(kinda)" parent="." unique_id=1327949122 instance=ExtResource("4_jjvhh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29.267881, 0)
 
+[node name="Floor" parent="ShoreWatch_Lighthouse_Final(kinda)" index="0" unique_id=300803159]
+layers = 2
+
+[node name="Window" parent="ShoreWatch_Lighthouse_Final(kinda)" index="1" unique_id=401036544]
+layers = 2
+
+[node name="Outer_cyl" parent="ShoreWatch_Lighthouse_Final(kinda)" index="2" unique_id=2003414370]
+layers = 2
+
+[node name="Dashboard" parent="ShoreWatch_Lighthouse_Final(kinda)" index="3" unique_id=1032881016]
+layers = 2
+
+[node name="map" parent="ShoreWatch_Lighthouse_Final(kinda)" index="4" unique_id=678680023]
+layers = 2
+
+[node name="Lantern" parent="ShoreWatch_Lighthouse_Final(kinda)" index="5" unique_id=775082360]
+layers = 2
+
+[node name="Light" parent="ShoreWatch_Lighthouse_Final(kinda)" index="6" unique_id=194479101]
+layers = 2
+
+[node name="hanging" parent="ShoreWatch_Lighthouse_Final(kinda)" index="7" unique_id=1174491351]
+layers = 2
+
+[node name="roof" parent="ShoreWatch_Lighthouse_Final(kinda)" index="8" unique_id=443514726]
+layers = 2
+
+[node name="Holder" parent="ShoreWatch_Lighthouse_Final(kinda)" index="9" unique_id=1302117066]
+layers = 2
+
+[node name="Railing" parent="ShoreWatch_Lighthouse_Final(kinda)" index="10" unique_id=88634938]
+layers = 2
+
+[node name="LighthouseLight" type="SpotLight3D" parent="." unique_id=1979314960]
+transform = Transform3D(0.5637279, 0.15217747, -0.81182075, 0, 0.9828807, 0.18424302, 0.8259606, -0.103862934, 0.55407727, 0, 33.5, 0)
+light_color = Color(1, 0.9098039, 0.42745098, 1)
+light_energy = 100.0
+light_volumetric_fog_energy = 2.0
+light_cull_mask = 4294967293
+spot_range = 500.0
+
 [node name="sailboat" parent="." unique_id=275669036 instance=ExtResource("5_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
 script = ExtResource("6_21xkr")
 boat_scene = ExtResource("5_kry3j")
 
-[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=422629740]
+[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=301055901]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=141115592]
 transform = Transform3D(0.001256723, 0, -0.99999917, 0, 1, 0, 0.99999917, 0, 0.001256723, -5.6651163, 3.602417, -5.466614)
 pixel_size = 0.055
 
+[editable path="ShoreWatch_Lighthouse_Final(kinda)"]
 [editable path="sailboat"]
