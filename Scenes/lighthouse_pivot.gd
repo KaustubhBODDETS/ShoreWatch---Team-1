@@ -1,39 +1,35 @@
 extends Node3D
 
-@export var sensitivity := 0.003
+@export var player: CharacterBody3D
+@export var camera: Camera3D
+@export var beam_holder: Node3D
+
 @export var follow_speed := 5.0
 
 @export var min_tilt := -20.0
 @export var max_tilt := 20.0
 
-var target_yaw := 0.0
-var target_tilt := 0.0
-
-func _unhandled_input(event):
-	if event is InputEventMouseMotion:
-
-		# Update targets from mouse movement
-		target_yaw -= event.relative.x * sensitivity
-		target_tilt += event.relative.y * sensitivity
-
-		target_tilt = clamp(
-			target_tilt,
-			deg_to_rad(min_tilt),
-			deg_to_rad(max_tilt)
-		)
-
 func _process(delta):
 
-	# Smoothly rotate horizontally
+	if player == null or camera == null or beam_holder == null:
+		return
+
+	# Follow player's horizontal rotation
 	rotation.y = lerp_angle(
 		rotation.y,
-		target_yaw,
+		player.rotation.y - deg_to_rad(90),
 		follow_speed * delta
 	)
 
-	# Smoothly rotate vertically
-	rotation.z = lerp_angle(
-		rotation.z,
-		target_tilt,
+	# Follow camera's vertical rotation
+	var target_pitch = clamp(
+		camera.rotation.x,
+		deg_to_rad(min_tilt),
+		deg_to_rad(max_tilt)
+	)
+
+	beam_holder.rotation.z = lerp_angle(
+		beam_holder.rotation.z,
+		-target_pitch,
 		follow_speed * delta
 	)

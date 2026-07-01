@@ -121,7 +121,7 @@ height = 1.449707
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_21xkr"]
 top_radius = 0.1
-bottom_radius = 15.0
+bottom_radius = 25.0
 height = 200.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_344ge"]
@@ -135,7 +135,7 @@ shader_parameter/speed = 0.03
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_d1ilt"]
 height = 300.0
-radius = 4.0
+radius = 10.0
 
 [node name="Main" type="Node3D" unique_id=1287289884]
 
@@ -189,16 +189,12 @@ autoplay = &"CubeAction"
 transform = Transform3D(0.001256723, 0, -0.99999917, 0, 1, 0, 0.99999917, 0, 0.001256723, -5.6651163, 3.602417, -5.466614)
 pixel_size = 0.055
 
-[node name="LighthousePivot" type="Node3D" parent="." unique_id=291664413]
+[node name="LighthousePivot" type="Node3D" parent="." unique_id=291664413 node_paths=PackedStringArray("player", "camera", "beam_holder")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.5, 0)
 script = ExtResource("7_ynf5e")
-
-[node name="LighthouseLight" type="SpotLight3D" parent="LighthousePivot" unique_id=1979314960]
-transform = Transform3D(0.5637279, 0.15217748, -0.81182075, 0, 0.9828808, 0.18424304, 0.8259606, -0.10386294, 0.55407727, 0, 0, 0)
-light_color = Color(1, 0.9098039, 0.42745098, 1)
-light_energy = 100.0
-light_volumetric_fog_energy = 2.0
-spot_range = 500.0
+player = NodePath("../player")
+camera = NodePath("../player/MeshInstance3D/Camera3D")
+beam_holder = NodePath("BeamHolder")
 
 [node name="BeamHolder" type="Node3D" parent="LighthousePivot" unique_id=1808596022]
 
@@ -216,6 +212,13 @@ script = ExtResource("10_6iyac")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LighthousePivot/BeamHolder/BeamArea" unique_id=1876534920]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -150, 0, 0)
 shape = SubResource("CylinderShape3D_d1ilt")
+
+[node name="LighthouseLight" type="SpotLight3D" parent="LighthousePivot/BeamHolder" unique_id=1979314960]
+transform = Transform3D(0.5637279, 0.15217748, -0.81182075, 0, 0.9828808, 0.18424304, 0.8259606, -0.10386294, 0.55407727, 0, 0, 0)
+light_color = Color(1, 0.9098039, 0.42745098, 1)
+light_energy = 100.0
+light_volumetric_fog_energy = 2.0
+spot_range = 500.0
 
 [node name="FogPatch" parent="." unique_id=167652118 instance=ExtResource("10_d1ilt")]
 
