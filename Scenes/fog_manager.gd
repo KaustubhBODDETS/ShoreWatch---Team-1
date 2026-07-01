@@ -5,7 +5,7 @@ extends Node3D
 @export var grid_size_x: int = 10
 @export var grid_size_z: int = 10
 
-@export var spacing: float = 40.0
+@export var spacing: float = 55.0
 
 func _ready():
 
