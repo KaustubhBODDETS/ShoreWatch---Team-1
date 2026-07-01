@@ -28,15 +28,17 @@ sky = SubResource("Sky_kry3j")
 tonemap_mode = 3
 sdfgi_enabled = true
 glow_enabled = true
-fog_mode = 1
+fog_enabled = true
 fog_light_color = Color(0.23711547, 0.26055875, 0.29703546, 1)
-fog_density = 0.02
+fog_density = 0.004
 fog_depth_begin = 20.0
 fog_depth_end = 160.0
-volumetric_fog_density = 0.02
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0128
 volumetric_fog_albedo = Color(0.40784314, 0.46666667, 0.5058824, 1)
-volumetric_fog_anisotropy = 0.7
+volumetric_fog_emission = Color(0.20942903, 0.20942879, 0.20942894, 1)
 volumetric_fog_length = 120.0
+volumetric_fog_ambient_inject = 1.22
 adjustment_enabled = true
 
 [sub_resource type="Animation" id="Animation_jjvhh"]
@@ -182,33 +184,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
 script = ExtResource("6_21xkr")
 boat_scene = ExtResource("5_kry3j")
 
-[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=301055901]
+[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=1436687764]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=141115592]
 transform = Transform3D(0.001256723, 0, -0.99999917, 0, 1, 0, 0.99999917, 0, 0.001256723, -5.6651163, 3.602417, -5.466614)
 pixel_size = 0.055
 
-[node name="LighthousePivot" type="Node3D" parent="." unique_id=291664413]
+[node name="LighthousePivot" type="Node3D" parent="." unique_id=291664413 node_paths=PackedStringArray("player_camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.5, 0)
 script = ExtResource("7_ynf5e")
+player_camera = NodePath("../player/MeshInstance3D/Camera3D")
 
 [node name="LighthouseLight" type="SpotLight3D" parent="LighthousePivot" unique_id=1979314960]
-transform = Transform3D(0.5637279, 0.15217748, -0.81182075, 0, 0.9828808, 0.18424304, 0.8259606, -0.10386294, 0.55407727, 0, 0, 0)
-light_color = Color(1, 0.9098039, 0.42745098, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9490814, 0, 0)
 light_energy = 100.0
-light_volumetric_fog_energy = 2.0
-spot_range = 500.0
+light_size = 0.171
+spot_range = 394.69742
+spot_angle = 11.791389
 
 [node name="BeamHolder" type="Node3D" parent="LighthousePivot" unique_id=1808596022]
+visible = false
 
 [node name="BeamMesh" type="MeshInstance3D" parent="LighthousePivot/BeamHolder" unique_id=400964312]
-transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -100, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -99.807)
 mesh = SubResource("CylinderMesh_21xkr")
 skeleton = NodePath("../..")
 surface_material_override/0 = SubResource("ShaderMaterial_344ge")
 
 [node name="BeamArea" type="Area3D" parent="LighthousePivot/BeamHolder" unique_id=1139507258]
+visible = false
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("10_6iyac")
@@ -218,8 +223,10 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -150
 shape = SubResource("CylinderShape3D_d1ilt")
 
 [node name="FogPatch" parent="." unique_id=167652118 instance=ExtResource("10_d1ilt")]
+visible = false
 
 [node name="FogManager" type="Node3D" parent="." unique_id=1740204185]
+visible = false
 script = ExtResource("11_6iyac")
 fog_scene = ExtResource("10_d1ilt")
 

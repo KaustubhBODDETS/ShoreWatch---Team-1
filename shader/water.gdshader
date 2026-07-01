@@ -26,9 +26,9 @@ void vertex() {
 void fragment() {
 
 	NORMAL = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
-	METALLIC = 0.6;
-	SPECULAR = 0.5;
-	ROUGHNESS = 0.2;
+	//METALLIC = 0.6;
+	//SPECULAR = 0.5;
+	//ROUGHNESS = 0.2;
 	ALBEDO = out_color.xyz;
 }
 
