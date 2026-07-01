@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://7a4v6skn1hei"]
 
-[ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://camera_3d.gd" id="1_7q7q3"]
+[ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="1_7q7q3"]
 [ext_resource type="Script" uid="uid://d1gcrcek3qbcy" path="res://Scenes/player.gd" id="1_bi5fs"]
 [ext_resource type="Script" uid="uid://b10t5e1he22lr" path="res://Scenes/canvas_layer.gd" id="1_okq71"]
 
