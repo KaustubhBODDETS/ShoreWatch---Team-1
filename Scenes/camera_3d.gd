@@ -2,6 +2,7 @@
 extends Camera3D
 
 @onready var ray = $RayCast3D
+@onready var flashlight: SpotLight3D = $SpotLight3D
 
 @export var post_processing := true:
 	set(p):
@@ -24,3 +25,7 @@ func _process(delta):
 			get_tree().change_scene_to_file("res://scenes/RadarView.tscn")
 		elif collider.name == "EyepieceMonitor":
 			get_tree().change_scene_to_file("res://Scenes/lightview.tscn")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("flashlight_toggle"):
+		flashlight.visible = !flashlight.visible
