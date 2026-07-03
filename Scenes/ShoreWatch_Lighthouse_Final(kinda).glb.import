@@ -41,13 +41,18 @@ _subresources={
 "materials": {
 "Brown": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Brown.tres",
+"use_external/fallback_path": "res://Materials_Lighthouse/Brown.tres",
 "use_external/path": "uid://dhkjqfrmkl0w3"
 },
 "Glowy": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Glowy.tres",
+"use_external/fallback_path": "res://Materials_Lighthouse/Glowy.tres",
 "use_external/path": "uid://xwyvgx7smns7"
+},
+"Lantern": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Materials_Lighthouse/Lantern.tres",
+"use_external/path": "uid://dk5gt78h0miof"
 },
 "Red": {
 "use_external/enabled": true,
@@ -56,7 +61,7 @@ _subresources={
 },
 "Window": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Window.tres",
+"use_external/fallback_path": "res://Materials_Lighthouse/Window.tres",
 "use_external/path": "uid://bml6e3v1dfxq6"
 }
 }

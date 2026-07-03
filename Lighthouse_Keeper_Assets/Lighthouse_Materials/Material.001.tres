@@ -1,8 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://dk6qom0v825vm"]
-
-[resource]
-resource_name = "Red"
-cull_mode = 2
-albedo_color = Color(0.35816866, 0.1342945, 0.1342945, 1)
-metallic = 0.4910714
-roughness = 0.5

@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://ba8andw6xd2xl"]
-
-[node name="lightview" type="Node3D"]
-
-[node name="Camera3D" type="Camera3D" parent="."]

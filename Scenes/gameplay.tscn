@@ -155,7 +155,7 @@ light_energy = 20.0
 omni_range = 10.0
 
 [node name="player" type="CharacterBody3D" parent="SubViewport/Gameplay" unique_id=16141429]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.778496, 6.3200483)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.522404, 6.3200483)
 script = ExtResource("2_1qnfl")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewport/Gameplay/player" unique_id=885886037]
@@ -185,9 +185,6 @@ spot_angle = 3.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2824541, 0)
 shape = SubResource("CapsuleShape3D_decfu")
 
-[node name="ShoreWatch_Lighthouse_Final(kinda)" parent="SubViewport/Gameplay" unique_id=1803795856 instance=ExtResource("4_puebw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
-
 [node name="sailboat" parent="SubViewport/Gameplay" unique_id=1139792521 instance=ExtResource("5_5h7oy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
 script = ExtResource("6_ltefv")
@@ -200,5 +197,7 @@ autoplay = &"CubeAction"
 transform = Transform3D(0.001256723, 0, -0.99999917, 0, 1, 0, 0.99999917, 0, 0.001256723, -5.6651163, 3.602417, -5.466614)
 pixel_size = 0.055
 
-[editable path="SubViewport/Gameplay/ShoreWatch_Lighthouse_Final(kinda)"]
+[node name="ShoreWatch_Lighthouse_Final(kinda)" parent="." unique_id=299375543 instance=ExtResource("4_puebw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
+
 [editable path="SubViewport/Gameplay/sailboat"]
