@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://f6bsyr7nca4g"]
+
+[ext_resource type="Shader" uid="uid://c6thbpbswbyox" path="res://shader/water.gdshader" id="2_21xkr"]
+[ext_resource type="Script" uid="uid://d1gcrcek3qbcy" path="res://Scenes/player.gd" id="4_344ge"]
+[ext_resource type="PackedScene" uid="uid://djkdhf6wje4mu" path="res://Scenes/sailboat.glb" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="5_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://cb7ti36x88l3r" path="res://Scenes/ShoreWatch_Lighthouse_Final(kinda).glb" id="6_6bp64"]
+[ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/sailboat.gd" id="6_21xkr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjvhh"]
+sky_top_color = Color(0.17655286, 0.21884465, 0.27518398, 1)
+sky_horizon_color = Color(0.19351676, 0.1982162, 0.20762596, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.81922764, 0.81922776, 0.8192278, 1)
+
+[sub_resource type="Sky" id="Sky_21xkr"]
+sky_material = SubResource("ProceduralSkyMaterial_jjvhh")
+
+[sub_resource type="Environment" id="Environment_21xkr"]
+background_mode = 2
+sky = SubResource("Sky_21xkr")
+tonemap_mode = 3
+sdfgi_enabled = true
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.23711547, 0.26055875, 0.29703546, 1)
+fog_density = 0.3
+fog_depth_curve = 0.7578582
+fog_depth_begin = 0.0
+fog_depth_end = 250.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.03
+volumetric_fog_anisotropy = 0.3
+volumetric_fog_detail_spread = 6.0
+adjustment_enabled = true
+
+[sub_resource type="Animation" id="Animation_jjvhh"]
+resource_name = "Cycle"
+length = 6.0
+loop_mode = 2
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:sky:sky_material:ground_horizon_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:sky:sky_material:ground_bottom_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.16350216, 0.16350219, 0.16350216, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kry3j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:sky:sky_material:ground_horizon_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.81922764, 0.81922776, 0.8192278, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:sky:sky_material:ground_bottom_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kry3j"]
+_data = {
+&"Cycle": SubResource("Animation_jjvhh"),
+&"RESET": SubResource("Animation_kry3j")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6bp64"]
+render_priority = 0
+shader = ExtResource("2_21xkr")
+shader_parameter/out_color = Color(0, 0.3321586, 0.58501047, 1)
+shader_parameter/amount = 0.60000002198023
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yp4wr"]
+material = SubResource("ShaderMaterial_6bp64")
+size = Vector2(100, 100)
+subdivide_width = 50
+subdivide_depth = 50
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bjixy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rqihb"]
+height = 1.449707
+
+[node name="Main" type="Node3D" unique_id=1287289884]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1864822112]
+environment = SubResource("Environment_21xkr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment" unique_id=1826308130]
+libraries/ = SubResource("AnimationLibrary_kry3j")
+autoplay = &"Cycle"
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=786604838]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+mesh = SubResource("PlaneMesh_yp4wr")
+
+[node name="player" type="CharacterBody3D" parent="." unique_id=1343010904]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 30.778496, 6.3200483)
+script = ExtResource("4_344ge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="player" unique_id=1235290888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_bjixy")
+
+[node name="Camera3D" type="Camera3D" parent="player/MeshInstance3D" unique_id=1889525379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016275883, 0.78349817, 0.27258635)
+script = ExtResource("5_ynf5e")
+post_processing = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="player/MeshInstance3D/Camera3D" unique_id=212153287]
+transform = Transform3D(0.99329436, 1.2690462e-08, -0.115613274, 0.03816041, 0.9439567, 0.32785618, 0.10913393, -0.33006957, 0.9376267, -0.016275918, 0.08757019, 0.12079859)
+light_energy = 200.0
+shadow_enabled = true
+spot_range = 250.0
+spot_angle = 10.0
+
+[node name="RayCast3D" type="RayCast3D" parent="player/MeshInstance3D/Camera3D" unique_id=330694581]
+target_position = Vector3(0, 0, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=1484902121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2824541, 0)
+shape = SubResource("CapsuleShape3D_rqihb")
+
+[node name="sailboat" parent="." unique_id=275669036 instance=ExtResource("5_kry3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
+script = ExtResource("6_21xkr")
+boat_scene = ExtResource("5_kry3j")
+
+[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=422629740]
+autoplay = &"CubeAction"
+
+[node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=141115592]
+transform = Transform3D(0.001256723, 0, -0.99999917, 0, 1, 0, 0.99999917, 0, 0.001256723, -5.6651163, 3.602417, -5.466614)
+pixel_size = 0.055
+
+[node name="ShoreWatch_Lighthouse_Final(kinda)" parent="." unique_id=299375543 instance=ExtResource("6_6bp64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
+
+[editable path="sailboat"]

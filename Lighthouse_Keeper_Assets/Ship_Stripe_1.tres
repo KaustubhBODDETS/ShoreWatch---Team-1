@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://oqlockw06wr5"]
+
+[resource]
+resource_name = "Ship_Stripe_1"
+cull_mode = 2
+albedo_color = Color(0.9063355, 0.8440268, 0.18733814, 1)
+roughness = 0.5
