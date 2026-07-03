@@ -2,9 +2,9 @@
 
 [ext_resource type="Shader" uid="uid://c6thbpbswbyox" path="res://shader/water.gdshader" id="2_21xkr"]
 [ext_resource type="Script" uid="uid://d1gcrcek3qbcy" path="res://Scenes/player.gd" id="4_344ge"]
-[ext_resource type="PackedScene" uid="uid://cb7ti36x88l3r" path="res://Scenes/ShoreWatch_Lighthouse_Final(kinda).glb" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://djkdhf6wje4mu" path="res://Scenes/sailboat.glb" id="5_kry3j"]
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="5_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://cb7ti36x88l3r" path="res://Scenes/ShoreWatch_Lighthouse_Final(kinda).glb" id="6_6bp64"]
 [ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/sailboat.gd" id="6_21xkr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjvhh"]
@@ -25,11 +25,13 @@ glow_enabled = true
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.23711547, 0.26055875, 0.29703546, 1)
-fog_density = 1.0
+fog_density = 0.3
 fog_depth_curve = 0.7578582
 fog_depth_begin = 0.0
 fog_depth_end = 250.0
-volumetric_fog_density = 0.15
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.03
+volumetric_fog_anisotropy = 0.3
 volumetric_fog_detail_spread = 6.0
 adjustment_enabled = true
 
@@ -126,13 +128,8 @@ autoplay = &"Cycle"
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 mesh = SubResource("PlaneMesh_yp4wr")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=203477054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.49806, 0)
-light_energy = 20.0
-omni_range = 10.0
-
 [node name="player" type="CharacterBody3D" parent="." unique_id=1343010904]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.778496, 6.3200483)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 30.778496, 6.3200483)
 script = ExtResource("4_344ge")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="player" unique_id=1235290888]
@@ -142,6 +139,14 @@ mesh = SubResource("CapsuleMesh_bjixy")
 [node name="Camera3D" type="Camera3D" parent="player/MeshInstance3D" unique_id=1889525379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016275883, 0.78349817, 0.27258635)
 script = ExtResource("5_ynf5e")
+post_processing = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="player/MeshInstance3D/Camera3D" unique_id=212153287]
+transform = Transform3D(0.99329436, 1.2690462e-08, -0.115613274, 0.03816041, 0.9439567, 0.32785618, 0.10913393, -0.33006957, 0.9376267, -0.016275918, 0.08757019, 0.12079859)
+light_energy = 200.0
+shadow_enabled = true
+spot_range = 250.0
+spot_angle = 10.0
 
 [node name="RayCast3D" type="RayCast3D" parent="player/MeshInstance3D/Camera3D" unique_id=330694581]
 target_position = Vector3(0, 0, -2)
@@ -149,9 +154,6 @@ target_position = Vector3(0, 0, -2)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=1484902121]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2824541, 0)
 shape = SubResource("CapsuleShape3D_rqihb")
-
-[node name="ShoreWatch_Lighthouse_Final(kinda)" parent="." unique_id=1327949122 instance=ExtResource("4_jjvhh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29.267881, 0)
 
 [node name="sailboat" parent="." unique_id=275669036 instance=ExtResource("5_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
@@ -165,5 +167,7 @@ autoplay = &"CubeAction"
 transform = Transform3D(0.001256723, 0, -0.99999917, 0, 1, 0, 0.99999917, 0, 0.001256723, -5.6651163, 3.602417, -5.466614)
 pixel_size = 0.055
 
-[editable path="ShoreWatch_Lighthouse_Final(kinda)"]
+[node name="ShoreWatch_Lighthouse_Final(kinda)" parent="." unique_id=299375543 instance=ExtResource("6_6bp64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
+
 [editable path="sailboat"]

@@ -111,20 +111,16 @@ subdivide_depth = 50
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_r5xtw"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1qnfl"]
+render_priority = -128
+shader = ExtResource("4_1qnfl")
+shader_parameter/vignette_strength = 0.9
+shader_parameter/saturation = 0.8
+shader_parameter/color_tint = Color(0.92, 1, 0.94, 1)
+
 [sub_resource type="QuadMesh" id="QuadMesh_urrcd"]
 flip_faces = true
 size = Vector2(10, 10)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_puebw"]
-render_priority = 0
-shader = ExtResource("4_1qnfl")
-shader_parameter/shadows_enabled = true
-shader_parameter/highlights_enabled = true
-shader_parameter/shadow_strength = 0.3999999910592
-shader_parameter/highlight_strength = 0.999999977648
-shader_parameter/highlight_color = Color(0, 0, 0, 1)
-shader_parameter/shadow_color = Color(0, 0, 0, 1)
-shader_parameter/dither_amount = 0.5
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_decfu"]
 height = 1.449707
@@ -154,7 +150,7 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 mesh = SubResource("PlaneMesh_ra47u")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Gameplay" unique_id=1378131516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.49806, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.498, 0)
 light_energy = 20.0
 omni_range = 10.0
 
@@ -175,9 +171,15 @@ target_position = Vector3(0, 0, -2)
 
 [node name="Postprocess" type="MeshInstance3D" parent="SubViewport/Gameplay/player/MeshInstance3D/Camera3D" unique_id=78617147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6082773)
+material_override = SubResource("ShaderMaterial_1qnfl")
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_urrcd")
-surface_material_override/0 = SubResource("ShaderMaterial_puebw")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="SubViewport/Gameplay/player/MeshInstance3D/Camera3D" unique_id=1470281258]
+light_color = Color(1, 1, 0, 1)
+light_energy = 10000.0
+spot_range = 200.0
+spot_angle = 3.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Gameplay/player" unique_id=1430460077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2824541, 0)
