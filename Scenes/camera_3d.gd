@@ -1,9 +1,7 @@
 @tool
 extends Camera3D
-
 @onready var ray = $RayCast3D
-@onready var flashlight: SpotLight3D = $SpotLight3D
-
+@onready var spotlight: SpotLight3D = $"../../../LighthouseViewPivot/LighthouseCamera/LighthouseSpotlight"
 @export var post_processing := true:
 	set(p):
 		if p:
@@ -16,16 +14,22 @@ extends Camera3D
 			$Postprocess.hide()
 			post_processing = p
 
+func _ready() -> void:
+	if not Engine.is_editor_hint():
+		ViewManager.register_player_camera(self)
+
 func _process(delta):
 	if ray.is_colliding() and Input.is_action_just_pressed("interact"):
 		var collider = ray.get_collider()
-		
+
 		# Check by name or by group
 		if collider.name == "RadarMonitor":
 			get_tree().change_scene_to_file("res://scenes/RadarView.tscn")
 		elif collider.name == "EyepieceMonitor":
-			get_tree().change_scene_to_file("res://Scenes/lightview.tscn")
+			var lighthouse_view = get_tree().get_first_node_in_group("lighthouse_view")
+			if lighthouse_view:
+				lighthouse_view.activate()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("flashlight_toggle"):
-		flashlight.visible = !flashlight.visible
+	if event.is_action_pressed("spotlight_toggle"):
+		spotlight.visible = !spotlight.visible
