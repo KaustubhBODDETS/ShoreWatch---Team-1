@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://blrtmot3lqt64" path="res://Scenes/beam_area.gd" id="10_6iyac"]
 [ext_resource type="PackedScene" uid="uid://d00e40w8qk86b" path="res://fog_patch.tscn" id="10_d1ilt"]
 [ext_resource type="Script" uid="uid://dk5gufn4hye43" path="res://Scenes/fog_manager.gd" id="11_6iyac"]
+[ext_resource type="Script" uid="uid://dl2v7s0fsqaff" path="res://canvas_layer2.gd" id="13_fdnlq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjvhh"]
 sky_top_color = Color(0.17655286, 0.21884465, 0.27518398, 1)
@@ -137,6 +138,9 @@ shader_parameter/speed = 0.03
 height = 300.0
 radius = 10.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkdf5"]
+bg_color = Color(0.21807289, 0.16281301, 0.08732612, 1)
+
 [node name="Main" type="Node3D" unique_id=1287289884]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1864822112]
@@ -182,7 +186,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
 script = ExtResource("6_21xkr")
 boat_scene = ExtResource("5_kry3j")
 
-[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=301055901]
+[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=568021474]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=141115592]
@@ -225,6 +229,60 @@ spot_range = 500.0
 [node name="FogManager" type="Node3D" parent="." unique_id=1740204185]
 script = ExtResource("11_6iyac")
 fog_scene = ExtResource("10_d1ilt")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1751170503]
+script = ExtResource("13_fdnlq")
+
+[node name="ManualButton" type="Button" parent="CanvasLayer" unique_id=875609477]
+offset_left = 918.0
+offset_top = 12.0
+offset_right = 1129.0
+offset_bottom = 125.0
+theme_override_font_sizes/font_size = 32
+text = "Manual"
+
+[node name="ManualPanel" type="Panel" parent="CanvasLayer" unique_id=1011540520]
+anchors_preset = -1
+anchor_left = 0.65
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jkdf5")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/ManualPanel" unique_id=991188485]
+layout_mode = 0
+offset_left = 94.20001
+offset_top = 1.0
+offset_right = 242.20001
+offset_bottom = 89.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ManualPanel/MarginContainer" unique_id=1817077855]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/ManualPanel/MarginContainer/VBoxContainer" unique_id=608698720]
+layout_mode = 2
+text = "Lighthouse Manual
+"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/ManualPanel/MarginContainer/VBoxContainer" unique_id=1245168528]
+layout_mode = 2
+text = "Edit it accordingly
+"
+fit_content = true
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/ManualPanel" unique_id=1833767657]
+layout_mode = 0
+offset_left = 255.20001
+offset_top = 13.0
+offset_right = 403.2
+offset_bottom = 44.0
+text = "Close
+"
+
+[connection signal="pressed" from="CanvasLayer/ManualButton" to="CanvasLayer" method="_on_manual_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ManualPanel/CloseButton" to="CanvasLayer" method="_on_close_button_pressed"]
 
 [editable path="ShoreWatch_Lighthouse_Final(kinda)"]
 [editable path="sailboat"]
