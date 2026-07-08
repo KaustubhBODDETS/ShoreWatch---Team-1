@@ -1,57 +1,94 @@
 extends Node3D
-# Place this directly in your MAIN scene (not a separate scene file).
-# Structure:
-# OrbitPivot (this script)
-# └── PitchPivot (Node3D)
-#     └── Camera3D
-#
-# Add this node to the group "boat_orbit".
 
-@onready var pitch_pivot: Node3D = $PitchPivot
-@onready var camera: Camera3D = $PitchPivot/Camera3D
+@onready var camera: Camera3D = $Camera3D
+@onready var cursor_light: SpotLight3D = $Camera3D/CursorLight
 
-@export var orbit_radius: float = 20.0
+@export var inner_radius: float = 10.0
+@export var outer_radius: float = 40.0
 @export var zoom_start_radius: float = 20.0
 @export var zoom_duration: float = 0.8
+@export var zoom_step: float = 1.0
 @export var sensitivity: float = 0.005
-@export var pitch_limit: float = 80.0
+@export var pitch_max: float = 80.0  # degrees, how far you can look down from above
+@export var height_offset: float = 10.0  # how far above the boat's origin the orbit center sits
+@export var light_aim_distance: float = 50.0
 
 var yaw: float = 0.0
-var pitch: float = 0.0
+var pitch: float = 0.0  # 0 = level with the boat; clamped to never go negative (below water)
+var current_radius: float = 10.0
 var active: bool = false
+var dragging: bool = false
 var target: Node3D = null
+
+func _get_center() -> Vector3:
+	return target.global_position + Vector3(0, height_offset, 0)
 
 func activate(boat: Node3D) -> void:
 	target = boat
 	active = true
-	global_position = target.global_position
-	camera.position = Vector3(0, 0, zoom_start_radius)
+	yaw = 0.0
+	pitch = deg_to_rad(20.0)  # start slightly above the horizon
+	current_radius = clamp((inner_radius + outer_radius) * 0.5, inner_radius, outer_radius)
+	global_position = _get_center()
 	camera.current = true
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	cursor_light.visible = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	_update_camera_transform()
 
+	var start_radius = zoom_start_radius
+	var end_radius = current_radius
 	var tween = create_tween()
-	tween.tween_property(camera, "position", Vector3(0, 0, orbit_radius), zoom_duration) \
+	tween.tween_method(_set_radius, start_radius, end_radius, zoom_duration) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func deactivate() -> void:
 	active = false
 	target = null
+	cursor_light.visible = false
 	ViewManager.return_to_player()
 
+func _set_radius(r: float) -> void:
+	current_radius = r
+	_update_camera_transform()
+
 func _process(_delta: float) -> void:
-	# Keep the pivot centered on the boat in case it drifts/moves.
-	if active and target:
-		global_position = target.global_position
+	if not active or not target:
+		return
+
+	global_position = _get_center()  # keep centered above the boat if it drifts
+	_update_camera_transform()
+	_update_cursor_light()
+
+func _update_camera_transform() -> void:
+	var pos = Vector3(
+		current_radius * cos(pitch) * sin(yaw),
+		current_radius * sin(pitch),
+		current_radius * cos(pitch) * cos(yaw)
+	)
+	camera.position = pos
+	camera.look_at(global_position, Vector3.UP)
+
+func _update_cursor_light() -> void:
+	var mouse_pos = get_viewport().get_mouse_position()
+	var dir = camera.project_ray_normal(mouse_pos)
+	var look_target = camera.global_position + dir * light_aim_distance
+	cursor_light.global_transform = cursor_light.global_transform.looking_at(look_target, Vector3.UP)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not active:
 		return
 
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			dragging = event.pressed
+		elif event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+			current_radius = clamp(current_radius - zoom_step, inner_radius, outer_radius)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+			current_radius = clamp(current_radius + zoom_step, inner_radius, outer_radius)
+
+	if event is InputEventMouseMotion and dragging:
 		yaw -= event.relative.x * sensitivity
-		pitch = clamp(pitch - event.relative.y * sensitivity, deg_to_rad(-pitch_limit), deg_to_rad(pitch_limit))
-		rotation.y = yaw
-		pitch_pivot.rotation.x = pitch
+		pitch = clamp(pitch - event.relative.y * sensitivity, 0.0, deg_to_rad(pitch_max))
 
 	if event.is_action_pressed("ui_cancel"):
 		deactivate()

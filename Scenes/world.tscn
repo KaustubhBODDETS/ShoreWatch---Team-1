@@ -217,8 +217,12 @@ shape = SubResource("CylinderShape3D_k7acu")
 [node name="OrbitPivot" type="Node3D" parent="." unique_id=2110263509 groups=["boat_orbit"]]
 script = ExtResource("9_5v1tr")
 
-[node name="PitchPivot" type="Node3D" parent="OrbitPivot" unique_id=58327560]
+[node name="Camera3D" type="Camera3D" parent="OrbitPivot" unique_id=348380690]
 
-[node name="Camera3D" type="Camera3D" parent="OrbitPivot/PitchPivot" unique_id=348380690]
+[node name="CursorLight" type="SpotLight3D" parent="OrbitPivot/Camera3D" unique_id=573006516]
+light_color = Color(1, 1, 0, 1)
+light_energy = 10000.0
+spot_range = 60.0
+spot_angle = 2.0
 
 [editable path="sailboat"]
