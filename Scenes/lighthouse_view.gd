@@ -1,7 +1,9 @@
 extends Node3D
+# Attach to LighthouseViewPivot.
 
 @onready var camera: Camera3D = $LighthouseCamera
 @onready var spotlight: SpotLight3D = $LighthouseCamera/LighthouseSpotlight
+@onready var ship_ray: RayCast3D = $LighthouseCamera/ShipRay
 
 @export var sensitivity: float = 0.003
 @export var pitch_limit: float = 60.0  # degrees
@@ -34,3 +36,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("ui_cancel"):  # Escape by default
 		deactivate()
+
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if ship_ray.is_colliding():
+			var target = ship_ray.get_collider()
+			if target and target.is_in_group("ship"):
+				print("boat clicked")
+				var boat_root = target.get_meta("boat_root", null)
+				if boat_root:
+					var orbit = get_tree().get_first_node_in_group("boat_orbit")
+					if orbit:
+						deactivate()
+						orbit.activate(boat_root)

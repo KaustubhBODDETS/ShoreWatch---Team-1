@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://djkdhf6wje4mu" path="res://Scenes/sailboat.glb" id="5_0fj1v"]
 [ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/sailboat.gd" id="6_ikia7"]
 [ext_resource type="Script" uid="uid://cwqd6f1qxl21s" path="res://Scenes/lighthouse_view.gd" id="8_k7acu"]
+[ext_resource type="Script" uid="uid://dnwt145r2c0gi" path="res://Scenes/boat_orbit.gd" id="9_5v1tr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg35f"]
 sky_top_color = Color(0.17655286, 0.21884465, 0.27518398, 1)
@@ -181,7 +182,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
 script = ExtResource("6_ikia7")
 boat_scene = ExtResource("5_0fj1v")
 
-[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=422629740]
+[node name="StaticBody3D" parent="sailboat/Cube" parent_id_path=PackedInt32Array(1139792521, 1226064777) index="0" unique_id=1571892094 groups=["ship"]]
+
+[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=626748330]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=1324004520]
@@ -201,11 +204,21 @@ light_energy = 10000.0
 spot_range = 250.0
 spot_angle = 2.0
 
+[node name="ShipRay" type="RayCast3D" parent="LighthouseViewPivot/LighthouseCamera" unique_id=1601344795]
+target_position = Vector3(0, 0, -200)
+
 [node name="EyepieceMonitor" type="StaticBody3D" parent="." unique_id=612234026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.39719, 0)
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EyepieceMonitor" unique_id=357690419]
 shape = SubResource("CylinderShape3D_k7acu")
+
+[node name="OrbitPivot" type="Node3D" parent="." unique_id=2110263509 groups=["boat_orbit"]]
+script = ExtResource("9_5v1tr")
+
+[node name="PitchPivot" type="Node3D" parent="OrbitPivot" unique_id=58327560]
+
+[node name="Camera3D" type="Camera3D" parent="OrbitPivot/PitchPivot" unique_id=348380690]
 
 [editable path="sailboat"]

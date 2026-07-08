@@ -26771,12 +26771,12 @@ _subresources={
 "materials": {
 "Ship_Color": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Ship_Color.tres",
+"use_external/fallback_path": "res://Materials_Lighthouse/Ship_Color.tres",
 "use_external/path": "uid://drt0odo5u1gdh"
 },
 "Ship_Stripe_1": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Lighthouse_Keeper_Assets/Ship_Stripe_1.tres",
+"use_external/fallback_path": "res://Materials_Lighthouse/Ship_Stripe_1.tres",
 "use_external/path": "uid://oqlockw06wr5"
 }
 }

@@ -1,5 +1,4 @@
 extends Node3D
-
 @export var boat_scene: PackedScene
 @export var spawn_radius: float = 175.0
 @export var boat_count: int = 5
@@ -36,6 +35,13 @@ func _spawn_single_boat() -> void:
 	boat.global_position = spawn_pos
 	boat.look_at(Vector3.ZERO, Vector3.UP)
 	boat.rotation.y = angle + PI / 2
+	
+	var body = boat.find_child("StaticBody3D", true, false)
+	if body:
+		body.add_to_group("ship")
+		body.set_meta("boat_root", boat)
+	else:
+		push_warning("No StaticBody3D found on spawned boat!")
 	
 	# Apply random color to all meshes
 	var random_color = Color.from_hsv(randf(), 0.7, 0.9)
