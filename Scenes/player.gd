@@ -14,6 +14,9 @@ func _ready() -> void:
 	look_rotation.x = camera.rotation.x
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not ViewManager.player_in_control:
+		return
+
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		capture_mouse()
 	if Input.is_key_pressed(KEY_ESCAPE):

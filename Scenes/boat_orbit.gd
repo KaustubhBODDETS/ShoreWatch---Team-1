@@ -1,16 +1,23 @@
 extends Node3D
+# Place this directly in your MAIN scene (not a separate scene file).
+# Structure:
+# OrbitPivot (this script)
+# └── Camera3D
+#     └── CursorLight (SpotLight3D)
+#
+# Add this node to the group "boat_orbit".
 
 @onready var camera: Camera3D = $Camera3D
 @onready var cursor_light: SpotLight3D = $Camera3D/CursorLight
 
 @export var inner_radius: float = 10.0
 @export var outer_radius: float = 40.0
-@export var zoom_start_radius: float = 20.0
+@export var zoom_start_radius: float = 30.0
 @export var zoom_duration: float = 0.8
 @export var zoom_step: float = 1.0
-@export var sensitivity: float = 0.005
+@export var sensitivity: float = 0.01
 @export var pitch_max: float = 80.0  # degrees, how far you can look down from above
-@export var height_offset: float = 10.0  # how far above the boat's origin the orbit center sits
+@export var height_offset: float = 3.0  # how far above the boat's origin the orbit center sits
 @export var light_aim_distance: float = 50.0
 
 var yaw: float = 0.0
@@ -23,6 +30,12 @@ var target: Node3D = null
 func _get_center() -> Vector3:
 	return target.global_position + Vector3(0, height_offset, 0)
 
+func _min_pitch() -> float:
+	# Camera height = center_y + radius * sin(pitch). Water sits height_offset
+	# below the center, so solve for the pitch where camera height == water level.
+	var ratio = clamp(height_offset / max(current_radius, 0.001), -1.0, 1.0)
+	return -asin(ratio)
+
 func activate(boat: Node3D) -> void:
 	target = boat
 	active = true
@@ -33,6 +46,7 @@ func activate(boat: Node3D) -> void:
 	camera.current = true
 	cursor_light.visible = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	ViewManager.player_in_control = false
 	_update_camera_transform()
 
 	var start_radius = zoom_start_radius
@@ -83,12 +97,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			dragging = event.pressed
 		elif event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
 			current_radius = clamp(current_radius - zoom_step, inner_radius, outer_radius)
+			pitch = clamp(pitch, _min_pitch(), deg_to_rad(pitch_max))
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
 			current_radius = clamp(current_radius + zoom_step, inner_radius, outer_radius)
+			pitch = clamp(pitch, _min_pitch(), deg_to_rad(pitch_max))
 
 	if event is InputEventMouseMotion and dragging:
 		yaw -= event.relative.x * sensitivity
-		pitch = clamp(pitch - event.relative.y * sensitivity, 0.0, deg_to_rad(pitch_max))
+		pitch = clamp(pitch + event.relative.y * sensitivity, _min_pitch(), deg_to_rad(pitch_max))
 
 	if event.is_action_pressed("ui_cancel"):
 		deactivate()

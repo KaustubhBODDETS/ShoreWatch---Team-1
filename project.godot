@@ -21,7 +21,6 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 [autoload]
 
 ViewManager="*uid://c7wauugmg20p2"
-ShipData="*uid://bn7iwnjhdncql"
 
 [display]
 
