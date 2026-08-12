@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dmtt4gr35orh3"]
 
 [ext_resource type="PackedScene" uid="uid://cemulpmhbua1w" path="res://Scenes/cruise.glb" id="1_nwe8y"]
+[ext_resource type="Script" uid="uid://c4bpikmql8hu6" path="res://Scenes/cruise.gd" id="2_d2tm0"]
 
 [node name="cruise" unique_id=1384896345 instance=ExtResource("1_nwe8y")]
+script = ExtResource("2_d2tm0")

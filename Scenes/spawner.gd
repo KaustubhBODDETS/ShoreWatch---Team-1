@@ -2,18 +2,26 @@ extends Node3D
 
 @export var ship_scenes: Array[PackedScene]
 @export var spawn_points: Array[Marker3D] # Leave this at Size: 0 in the Inspector for Test Mode!
-@export var spawn_radius: float = 100.0 # Used for testing mode to spawn in a circle
-@export var min_spawn_distance: float = 30.0 # How far away ships need to be from each other
+@export var spawn_radius: float =100.0 # Used for testing mode to spawn in a circle
+@export var min_spawn_distance: float = 0.0 # How far away ships need to be from each other
 @export var boat_count: int = 3
-@export var spawn_interval: float = 1.0 
+@export var spawn_interval: float = 10.0 
 
 func _ready() -> void:
 	randomize()
 	var timer = Timer.new()
-	add_child(timer)
+	
+	# SET UP THE TIMER FIRST
 	timer.wait_time = spawn_interval
 	timer.autostart = true
 	timer.timeout.connect(_spawn_single_boat)
+	
+	# THEN ADD IT TO THE TREE AND FORCE IT TO START
+	add_child(timer)
+	timer.start() 
+	
+	for i in boat_count:
+		_spawn_single_boat()
 	
 	for i in boat_count:
 		_spawn_single_boat()

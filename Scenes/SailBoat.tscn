@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dw1d3upecmjtg" path="res://Scenes/sail_boat.gd" id="2_28ruk"]
 
 [node name="sailboat" unique_id=556923698 instance=ExtResource("1_qe5jn")]
+transform = Transform3D(0.99382925, 0.110921, 0, -0.110921, 0.99382925, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("2_28ruk")
 
 [node name="Cube" parent="." index="0"]
