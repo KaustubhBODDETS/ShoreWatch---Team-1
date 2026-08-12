@@ -1,5 +1,5 @@
 [gd_scene format=3 uid="uid://btv23p6g43vcr"]
 
-[ext_resource type="PackedScene" uid="uid://kdii8y02nc0j" path="res://Scenes/rowboat.glb" id="1_udpru"]
+[ext_resource type="PackedScene" uid="uid://kdii8y02nc0j" path="res://Scenes/rowboat.glb" id="1_qqmue"]
 
-[node name="rowboat" unique_id=1786697712 instance=ExtResource("1_udpru")]
+[node name="rowboat" unique_id=1948351333 instance=ExtResource("1_qqmue")]
