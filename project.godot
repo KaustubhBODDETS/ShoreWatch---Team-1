@@ -37,6 +37,7 @@ import/blender/enabled=false
 lighthouse_view=""
 ship=""
 boat_orbit=""
+boat_ui=""
 
 [input]
 

@@ -12,12 +12,12 @@ extends Node3D
 
 @export var inner_radius: float = 10.0
 @export var outer_radius: float = 40.0
-@export var zoom_start_radius: float = 30.0
+@export var zoom_start_radius: float = 20.0
 @export var zoom_duration: float = 0.8
 @export var zoom_step: float = 1.0
 @export var sensitivity: float = 0.01
 @export var pitch_max: float = 80.0  # degrees, how far you can look down from above
-@export var height_offset: float = 3.0  # how far above the boat's origin the orbit center sits
+@export var height_offset: float = 8.0  # how far above the boat's origin the orbit center sits
 @export var light_aim_distance: float = 50.0
 
 var yaw: float = 0.0
@@ -47,6 +47,10 @@ func activate(boat: Node3D) -> void:
 	cursor_light.visible = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	ViewManager.player_in_control = false
+
+	var ui = get_tree().get_first_node_in_group("boat_ui")
+	if ui:
+		ui.show_info(boat)
 	_update_camera_transform()
 
 	var start_radius = zoom_start_radius
@@ -59,6 +63,9 @@ func deactivate() -> void:
 	active = false
 	target = null
 	cursor_light.visible = false
+	var ui = get_tree().get_first_node_in_group("boat_ui")
+	if ui:
+		ui.hide_info()
 	ViewManager.return_to_player()
 
 func _set_radius(r: float) -> void:

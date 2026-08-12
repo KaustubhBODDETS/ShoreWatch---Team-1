@@ -4,12 +4,14 @@
 
 [node name="sailboat" unique_id=556923698 instance=ExtResource("1_vndyw")]
 
-[node name="Cube" parent="." index="0" unique_id=1226064777]
+[node name="Cube" parent="." index="0" unique_id=378696745]
 transform = Transform3D(4.9014173, -0.9627333, -0.74115974, 0.98740685, 4.7350154, 4.230371, -0.033736136, -1.2856029, 16.13594, 0.20791458, 0.1323539, -0.0040393462)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=626748330]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1239319748]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="." index="2" unique_id=646984551]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5661335, 4.4999104, 0)
-pixel_size = 0.145
+transform = Transform3D(0.14901757, 0, 0.98883456, 0, 1, 0, -0.98883456, 0, 0.14901757, 5.682889, 4.846401, 7.466241)
+pixel_size = 0.095
+text = "HEYYYYY"
+font_size = 12
