@@ -3,7 +3,6 @@
 [ext_resource type="Shader" uid="uid://c6thbpbswbyox" path="res://shader/water.gdshader" id="1_5ukr8"]
 [ext_resource type="PackedScene" uid="uid://cb7ti36x88l3r" path="res://Scenes/ShoreWatch_Lighthouse_Final(kinda).glb" id="1_o06y3"]
 [ext_resource type="Script" uid="uid://d1gcrcek3qbcy" path="res://Scenes/player.gd" id="2_o06y3"]
-[ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="test_nigga"]
 [ext_resource type="Shader" uid="uid://jtet8c74hym0" path="res://shader/pixelart_stylizer.gdshader" id="4_5v1tr"]
 [ext_resource type="PackedScene" uid="uid://djkdhf6wje4mu" path="res://Scenes/sailboat.glb" id="5_0fj1v"]
 [ext_resource type="Script" uid="uid://cwqd6f1qxl21s" path="res://Scenes/lighthouse_view.gd" id="8_k7acu"]
@@ -11,7 +10,10 @@
 [ext_resource type="Script" uid="uid://dnwt145r2c0gi" path="res://Scenes/boat_orbit.gd" id="9_5v1tr"]
 [ext_resource type="PackedScene" uid="uid://10ls83h7uqx0" path="res://Scenes/SailBoat.tscn" id="10_ikia7"]
 [ext_resource type="Script" uid="uid://fx5ins30ybhk" path="res://Scenes/boat_ui.gd" id="11_7yui6"]
+[ext_resource type="PackedScene" uid="uid://dmtt4gr35orh3" path="res://Scenes/cruise.tscn" id="11_e0ngr"]
 [ext_resource type="Script" uid="uid://wvd4tmuk070v" path="res://Scenes/manual_window.gd" id="11_ikia7"]
+[ext_resource type="PackedScene" uid="uid://btv23p6g43vcr" path="res://Scenes/rowboat.tscn" id="12_kn0ld"]
+[ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="test_nigga"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg35f"]
 sky_top_color = Color(0.17655286, 0.21884465, 0.27518398, 1)
@@ -186,9 +188,9 @@ shape = SubResource("CapsuleShape3D_decfu")
 [node name="sailboat" parent="." unique_id=1139792521 instance=ExtResource("5_0fj1v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, -54.04599, 0)
 
-[node name="StaticBody3D" parent="sailboat/Cube" parent_id_path=PackedInt32Array(1139792521, 378696745) index="0" unique_id=610019747 groups=["ship"]]
+[node name="StaticBody3D" parent="sailboat/Cube" index="0" groups=["ship"]]
 
-[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=1239319748]
+[node name="AnimationPlayer" parent="sailboat" index="1"]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=1324004520]
@@ -230,7 +232,7 @@ spot_angle = 2.0
 
 [node name="ShipSpawner" type="Node3D" parent="." unique_id=134971667]
 script = ExtResource("9_0fj1v")
-ship_scenes = Array[PackedScene]([ExtResource("10_ikia7")])
+ship_scenes = Array[PackedScene]([ExtResource("10_ikia7"), ExtResource("11_e0ngr"), ExtResource("12_kn0ld")])
 
 [node name="BoatUI" type="CanvasLayer" parent="." unique_id=1453702081 groups=["boat_ui"]]
 script = ExtResource("11_7yui6")

@@ -56,10 +56,13 @@ func _spawn_single_boat() -> void:
 	boat.global_position = chosen_spawn.global_position
 	boat.look_at(Vector3.ZERO, Vector3.UP)
 	
+	# Add the actual ship root to the ship group
+	boat.add_to_group("ship")
+
 	var body = boat.find_child("StaticBody3D", true, false)
-	if body:
-		body.add_to_group("ship")
-		body.set_meta("boat_root", boat)
+
+	if body == null:
+		push_warning("No StaticBody3D found on spawned ship!")
 		
 	# --- AUTO-DETECT HULL TYPE ---
 	# We look at the actual file path of the scene to figure out what hull this is!
