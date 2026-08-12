@@ -116,6 +116,9 @@ size = Vector2(200, 200)
 subdivide_width = 100
 subdivide_depth = 100
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0ngr"]
+size = Vector3(200, 1, 200)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_r5xtw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1qnfl"]
@@ -155,6 +158,12 @@ autoplay = &"Cycle"
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.08922577, 0.2235012, -0.03160858)
 mesh = SubResource("PlaneMesh_ra47u")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Water" unique_id=874869502]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Water/StaticBody3D" unique_id=1431880828]
+shape = SubResource("BoxShape3D_e0ngr")
+disabled = true
+
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1007683068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.498, 0)
 light_energy = 20.0
@@ -188,9 +197,9 @@ shape = SubResource("CapsuleShape3D_decfu")
 [node name="sailboat" parent="." unique_id=1139792521 instance=ExtResource("5_0fj1v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, -54.04599, 0)
 
-[node name="StaticBody3D" parent="sailboat/Cube" index="0" groups=["ship"]]
+[node name="StaticBody3D" parent="sailboat/Cube" parent_id_path=PackedInt32Array(1139792521, 436396434) index="0" unique_id=142644621 groups=["ship"]]
 
-[node name="AnimationPlayer" parent="sailboat" index="1"]
+[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=1505624400]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=1324004520]
@@ -226,9 +235,11 @@ script = ExtResource("9_5v1tr")
 [node name="Camera3D" type="Camera3D" parent="OrbitPivot" unique_id=348380690]
 
 [node name="CursorLight" type="SpotLight3D" parent="OrbitPivot/Camera3D" unique_id=573006516]
-light_energy = 1000.0
-spot_range = 60.0
-spot_angle = 2.0
+light_energy = 50.0
+shadow_enabled = true
+spot_range = 50.0
+spot_attenuation = 0.5
+spot_angle = 25.0
 
 [node name="ShipSpawner" type="Node3D" parent="." unique_id=134971667]
 script = ExtResource("9_0fj1v")

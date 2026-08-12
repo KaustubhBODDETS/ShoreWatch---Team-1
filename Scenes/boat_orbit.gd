@@ -91,9 +91,12 @@ func _update_camera_transform() -> void:
 
 func _update_cursor_light() -> void:
 	var mouse_pos = get_viewport().get_mouse_position()
+
 	var dir = camera.project_ray_normal(mouse_pos)
-	var look_target = camera.global_position + dir * light_aim_distance
-	cursor_light.global_transform = cursor_light.global_transform.looking_at(look_target, Vector3.UP)
+
+	var look_target = cursor_light.global_position + dir * light_aim_distance
+
+	cursor_light.look_at(look_target, Vector3.UP)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not active:
