@@ -183,9 +183,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
 script = ExtResource("6_ikia7")
 boat_scene = ExtResource("8_0fj1v")
 
-[node name="StaticBody3D" parent="sailboat/Cube" parent_id_path=PackedInt32Array(1139792521, 1226064777) index="0" unique_id=1571892094 groups=["ship"]]
+[node name="StaticBody3D" parent="sailboat/Cube" index="0" groups=["ship"]]
 
-[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=626748330]
+[node name="AnimationPlayer" parent="sailboat" index="1"]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=1324004520]

@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
-@export var look_speed : float = 0.002
+# This is your mouse sensitivity! 
+# I increased it to 0.005. Make it higher for a faster mouse, or lower for slower.
+@export var look_speed : float = 0.005
 @export var move_speed : float = 7.0
 @export var jump_velocity : float = 4.5
 
@@ -47,6 +49,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func rotate_look(rot_input : Vector2):
+	# look_speed acts as the multiplier here to determine how fast the camera turns
 	look_rotation.x -= rot_input.y * look_speed
 	look_rotation.x = clamp(look_rotation.x, deg_to_rad(-85), deg_to_rad(85))
 	look_rotation.y -= rot_input.x * look_speed
@@ -62,5 +65,3 @@ func capture_mouse():
 func release_mouse():
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	mouse_captured = false
-
-#this is a comment 
