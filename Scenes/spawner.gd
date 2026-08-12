@@ -107,3 +107,4 @@ func _spawn_single_boat() -> void:
 	var label = boat.find_child("ShipNumber", true, false)
 	if label:
 		label.text = chosen_mark
+		

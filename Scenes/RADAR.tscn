@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://byyjrjn6yenc"]
 
-[ext_resource type="Texture2D" uid="uid://bqaxa1k28ksrr" path="res://shader/Screenshot (332).png" id="1_njhd4"]
 [ext_resource type="Script" uid="uid://dwuxpb7iln5r7" path="res://Scenes/radar.gd" id="1_psfxk"]
 [ext_resource type="PackedScene" uid="uid://hncq3oyogpmv" path="res://Scenes/ShipMarker.tscn" id="2_k0726"]
 
@@ -14,14 +13,12 @@ script = ExtResource("1_psfxk")
 marker_scene = ExtResource("2_k0726")
 
 [node name="BG" type="TextureRect" parent="." unique_id=1040261347]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_njhd4")
 
 [node name="RadarCenter" type="ColorRect" parent="." unique_id=553264222]
 layout_mode = 1

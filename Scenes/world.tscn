@@ -188,9 +188,9 @@ shape = SubResource("CapsuleShape3D_decfu")
 [node name="sailboat" parent="." unique_id=1139792521 instance=ExtResource("5_0fj1v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, -54.04599, 0)
 
-[node name="StaticBody3D" parent="sailboat/Cube" index="0" groups=["ship"]]
+[node name="StaticBody3D" parent="sailboat/Cube" parent_id_path=PackedInt32Array(1139792521, 543020861) index="0" unique_id=97680679 groups=["ship"]]
 
-[node name="AnimationPlayer" parent="sailboat" index="1"]
+[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=555979203]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=1324004520]
