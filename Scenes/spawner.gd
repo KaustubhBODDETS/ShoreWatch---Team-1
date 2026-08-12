@@ -1,18 +1,27 @@
 extends Node3D
 
 @export var ship_scenes: Array[PackedScene]
-@export var spawn_points: Array[Marker3D] # Drag your Marker3D nodes into this array in the Inspector
-@export var min_spawn_distance: float = 30.0 # How far away ships need to be from each other
+@export var spawn_points: Array[Marker3D] # Leave this at Size: 0 in the Inspector for Test Mode!
+@export var spawn_radius: float =100.0 # Used for testing mode to spawn in a circle
+@export var min_spawn_distance: float = 0.0 # How far away ships need to be from each other
 @export var boat_count: int = 3
-@export var spawn_interval: float = 5.0 
+@export var spawn_interval: float = 10.0 
 
 func _ready() -> void:
 	randomize()
 	var timer = Timer.new()
-	add_child(timer)
+	
+	# SET UP THE TIMER FIRST
 	timer.wait_time = spawn_interval
 	timer.autostart = true
 	timer.timeout.connect(_spawn_single_boat)
+	
+	# THEN ADD IT TO THE TREE AND FORCE IT TO START
+	add_child(timer)
+	timer.start() 
+	
+	for i in boat_count:
+		_spawn_single_boat()
 	
 	for i in boat_count:
 		_spawn_single_boat()
@@ -28,32 +37,45 @@ func is_spawn_safe(check_pos: Vector3) -> bool:
 
 func _spawn_single_boat() -> void:
 	if ship_scenes.is_empty():
-		push_error("No ship scenes assigned!")
-		return
-	if spawn_points.is_empty():
-		push_error("No spawn points assigned! Add Marker3D nodes to the array.")
+		push_error("No ship scenes assigned in the Inspector!")
 		return
 		
-	# 1. Find all spawn points that are currently empty
-	var safe_spawns = []
-	for point in spawn_points:
-		if is_spawn_safe(point.global_position):
-			safe_spawns.append(point)
-			
-	# 2. If all points are blocked by ships, wait for the next timer tick
-	if safe_spawns.is_empty():
-		print("All spawns blocked! Waiting...")
-		return
-		
-	# 3. Pick a random SAFE spawn point
-	var chosen_spawn = safe_spawns.pick_random()
+	var final_spawn_pos = Vector3.ZERO
+	var found_safe_spot = false
 	
+	# --- TEST MODE vs FINAL MODE ---
+	if spawn_points.is_empty():
+		# TEST MODE: Map isn't ready. Pick random safe points on a circle based on spawn_radius.
+		for attempt in 10: # Try 10 random angles to find an empty spot
+			var angle = randf_range(0, TAU)
+			var test_pos = Vector3(cos(angle) * spawn_radius, 0, sin(angle) * spawn_radius)
+			if is_spawn_safe(test_pos):
+				final_spawn_pos = test_pos
+				found_safe_spot = true
+				break
+	else:
+		# FINAL MODE: Map is ready. Use the Marker3Ds.
+		var safe_spawns = []
+		for point in spawn_points:
+			if is_spawn_safe(point.global_position):
+				safe_spawns.append(point)
+		
+		if not safe_spawns.is_empty():
+			final_spawn_pos = safe_spawns.pick_random().global_position
+			found_safe_spot = true
+			
+	# If no safe spot was found anywhere, wait for the next timer tick
+	if not found_safe_spot:
+		print("All spawns blocked or too crowded! Waiting...")
+		return
+		
+	# --- SPAWN THE BOAT ---
 	var random_ship_scene = ship_scenes.pick_random()
 	var boat = random_ship_scene.instantiate()
 	add_child(boat)
 	
 	# Put the boat exactly at the safe marker's position
-	boat.global_position = chosen_spawn.global_position
+	boat.global_position = final_spawn_pos
 	boat.look_at(Vector3.ZERO, Vector3.UP)
 	
 	# Add the actual ship root to the ship group
@@ -107,3 +129,4 @@ func _spawn_single_boat() -> void:
 	var label = boat.find_child("ShipNumber", true, false)
 	if label:
 		label.text = chosen_mark
+		
