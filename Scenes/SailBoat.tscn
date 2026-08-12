@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://10ls83h7uqx0"]
+
+[ext_resource type="PackedScene" uid="uid://djkdhf6wje4mu" path="res://Scenes/sailboat.glb" id="1_qe5jn"]
+[ext_resource type="Script" uid="uid://dw1d3upecmjtg" path="res://Scenes/sail_boat.gd" id="2_28ruk"]
+
+[node name="sailboat" unique_id=556923698 instance=ExtResource("1_qe5jn")]
+script = ExtResource("2_28ruk")
+
+[node name="Cube" parent="." index="0"]
+transform = Transform3D(4.9014173, -0.9627333, -0.74115974, 0.98740685, 4.7350154, 4.230371, -0.033736136, -1.2856029, 16.13594, 0.20791458, 0.1323539, -0.0040393462)
+
+[node name="AnimationPlayer" parent="." index="1"]
+autoplay = &"CubeAction"
+
+[node name="ShipNumber" type="Label3D" parent="." index="2" unique_id=646984551]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5661335, 4.4999104, 0)
+pixel_size = 0.145
