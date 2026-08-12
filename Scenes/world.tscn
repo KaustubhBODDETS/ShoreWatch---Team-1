@@ -6,10 +6,10 @@
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="3_k7acu"]
 [ext_resource type="Shader" uid="uid://jtet8c74hym0" path="res://shader/pixelart_stylizer.gdshader" id="4_5v1tr"]
 [ext_resource type="PackedScene" uid="uid://djkdhf6wje4mu" path="res://Scenes/sailboat.glb" id="5_0fj1v"]
-[ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/sailboat.gd" id="6_ikia7"]
-[ext_resource type="PackedScene" uid="uid://10ls83h7uqx0" path="res://Scenes/BoatScene.tscn" id="8_0fj1v"]
 [ext_resource type="Script" uid="uid://cwqd6f1qxl21s" path="res://Scenes/lighthouse_view.gd" id="8_k7acu"]
+[ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/spawner.gd" id="9_0fj1v"]
 [ext_resource type="Script" uid="uid://dnwt145r2c0gi" path="res://Scenes/boat_orbit.gd" id="9_5v1tr"]
+[ext_resource type="PackedScene" uid="uid://10ls83h7uqx0" path="res://Scenes/SailBoat.tscn" id="10_ikia7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg35f"]
 sky_top_color = Color(0.17655286, 0.21884465, 0.27518398, 1)
@@ -180,8 +180,6 @@ shape = SubResource("CapsuleShape3D_decfu")
 
 [node name="sailboat" parent="." unique_id=1139792521 instance=ExtResource("5_0fj1v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
-script = ExtResource("6_ikia7")
-boat_scene = ExtResource("8_0fj1v")
 
 [node name="StaticBody3D" parent="sailboat/Cube" index="0" groups=["ship"]]
 
@@ -225,5 +223,9 @@ light_color = Color(1, 1, 0, 1)
 light_energy = 10000.0
 spot_range = 60.0
 spot_angle = 2.0
+
+[node name="ShipSpawner" type="Node3D" parent="." unique_id=134971667]
+script = ExtResource("9_0fj1v")
+ship_scenes = Array[PackedScene]([ExtResource("10_ikia7")])
 
 [editable path="sailboat"]
