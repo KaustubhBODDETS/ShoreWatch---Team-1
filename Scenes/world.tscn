@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/spawner.gd" id="9_0fj1v"]
 [ext_resource type="Script" uid="uid://dnwt145r2c0gi" path="res://Scenes/boat_orbit.gd" id="9_5v1tr"]
 [ext_resource type="PackedScene" uid="uid://10ls83h7uqx0" path="res://Scenes/SailBoat.tscn" id="10_ikia7"]
+[ext_resource type="Script" uid="uid://fx5ins30ybhk" path="res://Scenes/boat_ui.gd" id="11_7yui6"]
+[ext_resource type="Script" uid="uid://wvd4tmuk070v" path="res://Scenes/manual_window.gd" id="11_ikia7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg35f"]
 sky_top_color = Color(0.17655286, 0.21884465, 0.27518398, 1)
@@ -108,9 +110,9 @@ shader_parameter/amount = 0.60000002198023
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ra47u"]
 material = SubResource("ShaderMaterial_yp4wr")
-size = Vector2(100, 100)
-subdivide_width = 50
-subdivide_depth = 50
+size = Vector2(200, 200)
+subdivide_width = 100
+subdivide_depth = 100
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_r5xtw"]
 
@@ -132,6 +134,9 @@ height = 1.449707
 height = 0.5
 radius = 1.5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5t2i"]
+bg_color = Color(0.86036915, 0.8603692, 0.8603691, 1)
+
 [node name="Gameplay" type="Node3D" unique_id=1990958158]
 
 [node name="ShoreWatch_Lighthouse_Final(kinda)" parent="." unique_id=1614761069 instance=ExtResource("1_o06y3")]
@@ -145,7 +150,7 @@ libraries/ = SubResource("AnimationLibrary_5i20n")
 autoplay = &"Cycle"
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=1827899870]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.08922577, 0.2235012, -0.03160858)
 mesh = SubResource("PlaneMesh_ra47u")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1007683068]
@@ -180,10 +185,13 @@ shape = SubResource("CapsuleShape3D_decfu")
 
 [node name="sailboat" parent="." unique_id=1139792521 instance=ExtResource("5_0fj1v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, -54.04599, 0)
+script = ExtResource("6_ikia7")
+boat_scene = ExtResource("8_0fj1v")
 
-[node name="StaticBody3D" parent="sailboat/Cube" index="0" groups=["ship"]]
+[node name="StaticBody3D" parent="sailboat/Cube" parent_id_path=PackedInt32Array(1139792521, 378696745) index="0" unique_id=610019747 groups=["ship"]]
 
-[node name="AnimationPlayer" parent="sailboat" index="1"]
+[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=1239319748]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=1324004520]
@@ -219,13 +227,44 @@ script = ExtResource("9_5v1tr")
 [node name="Camera3D" type="Camera3D" parent="OrbitPivot" unique_id=348380690]
 
 [node name="CursorLight" type="SpotLight3D" parent="OrbitPivot/Camera3D" unique_id=573006516]
-light_color = Color(1, 1, 0, 1)
-light_energy = 10000.0
+light_energy = 1000.0
 spot_range = 60.0
 spot_angle = 2.0
 
 [node name="ShipSpawner" type="Node3D" parent="." unique_id=134971667]
 script = ExtResource("9_0fj1v")
 ship_scenes = Array[PackedScene]([ExtResource("10_ikia7")])
+[node name="BoatUI" type="CanvasLayer" parent="." unique_id=1453702081 groups=["boat_ui"]]
+script = ExtResource("11_7yui6")
+
+[node name="Control" type="Control" parent="BoatUI" unique_id=1619973124]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ManualWindow" type="Panel" parent="BoatUI/Control" unique_id=2028783086]
+layout_mode = 0
+offset_right = 75.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c5t2i")
+script = ExtResource("11_ikia7")
+
+[node name="MarginContainer" type="MarginContainer" parent="BoatUI/Control/ManualWindow" unique_id=1493259429]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BoatUI/Control/ManualWindow/MarginContainer" unique_id=293545092]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="BoatUI/Control/ManualWindow/MarginContainer/VBoxContainer" unique_id=1619870414]
+layout_mode = 2
+
+[node name="BodyLabel" type="Label" parent="BoatUI/Control/ManualWindow/MarginContainer/VBoxContainer" unique_id=1328129171]
+layout_mode = 2
 
 [editable path="sailboat"]

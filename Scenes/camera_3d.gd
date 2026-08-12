@@ -13,12 +13,12 @@ extends Camera3D
 		else:
 			$Postprocess.hide()
 			post_processing = p
-
+			
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		ViewManager.register_player_camera(self)
 
-func _process(delta):
+func _process(_delta):
 	if ray.is_colliding() and Input.is_action_just_pressed("interact"):
 		var collider = ray.get_collider()
 
@@ -30,6 +30,7 @@ func _process(delta):
 			if lighthouse_view:
 				lighthouse_view.activate()
 
+#this should come up
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("spotlight_toggle"):
 		spotlight.visible = !spotlight.visible
