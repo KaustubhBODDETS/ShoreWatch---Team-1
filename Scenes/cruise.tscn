@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://dmtt4gr35orh3"]
 
 [ext_resource type="PackedScene" uid="uid://cemulpmhbua1w" path="res://Scenes/cruise.glb" id="1_nwe8y"]
+[ext_resource type="Script" uid="uid://c4bpikmql8hu6" path="res://Scenes/cruise.gd" id="2_d2tm0"]
 
 [node name="cruise" unique_id=1384896345 instance=ExtResource("1_nwe8y")]
+script = ExtResource("2_d2tm0")
+
+[node name="Cube" parent="." index="0" unique_id=1010096168]
+transform = Transform3D(4.7337832, 0, 0, 0, 6.4646716, 0, 0, 0, 14.868067, 0, 4.983254, 0)
