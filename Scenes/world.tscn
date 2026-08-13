@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dmtt4gr35orh3" path="res://Scenes/cruise.tscn" id="11_e0ngr"]
 [ext_resource type="Script" uid="uid://wvd4tmuk070v" path="res://Scenes/manual_window.gd" id="11_ikia7"]
 [ext_resource type="PackedScene" uid="uid://btv23p6g43vcr" path="res://Scenes/rowboat.tscn" id="12_kn0ld"]
+[ext_resource type="PackedScene" uid="uid://byyjrjn6yenc" path="res://Scenes/RADAR.tscn" id="15_kn0ld"]
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="test_nigga"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg35f"]
@@ -232,7 +233,7 @@ spot_angle = 2.0
 
 [node name="ShipSpawner" type="Node3D" parent="." unique_id=134971667]
 script = ExtResource("9_0fj1v")
-ship_scenes = Array[PackedScene]([ExtResource("10_ikia7"), ExtResource("11_e0ngr"), ExtResource("12_kn0ld")])
+ship_scenes = Array[PackedScene]([ExtResource("11_e0ngr"), ExtResource("12_kn0ld"), ExtResource("10_ikia7")])
 
 [node name="BoatUI" type="CanvasLayer" parent="." unique_id=1453702081 groups=["boat_ui"]]
 script = ExtResource("11_7yui6")
@@ -266,5 +267,7 @@ layout_mode = 2
 
 [node name="BodyLabel" type="Label" parent="BoatUI/Control/ManualWindow/MarginContainer/VBoxContainer" unique_id=1328129171]
 layout_mode = 2
+
+[node name="Radar" parent="." unique_id=11329892 instance=ExtResource("15_kn0ld")]
 
 [editable path="sailboat"]
