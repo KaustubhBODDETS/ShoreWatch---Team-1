@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c8hx6jkhso3i2"]
+
+[resource]
+resource_name = "Floor"
+cull_mode = 2
+albedo_color = Color(0.09683076, 0.1679709, 0.17587636, 1)
+roughness = 0.5
