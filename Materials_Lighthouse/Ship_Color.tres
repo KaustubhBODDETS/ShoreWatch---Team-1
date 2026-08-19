@@ -3,5 +3,5 @@
 [resource]
 resource_name = "Ship_Color"
 cull_mode = 2
-albedo_color = Color(0.6582854, 0.25414604, 0.24466541, 1)
+albedo_color = Color(0.6296419, 0.2402524, 0.22926661, 1)
 roughness = 0.5

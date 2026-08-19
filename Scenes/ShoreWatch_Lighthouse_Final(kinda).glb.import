@@ -39,20 +39,30 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"Brown": {
+"Floor": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Materials_Lighthouse/Brown.tres",
-"use_external/path": "uid://dhkjqfrmkl0w3"
+"use_external/fallback_path": "res://Materials_Lighthouse/Floor.tres",
+"use_external/path": "uid://c8hx6jkhso3i2"
 },
-"Glowy": {
+"Glowy pt2": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Materials_Lighthouse/Glowy.tres",
-"use_external/path": "uid://xwyvgx7smns7"
+"use_external/fallback_path": "res://Materials_Lighthouse/Glowy pt2.tres",
+"use_external/path": "uid://hpkoon3lkkdj"
+},
+"InsideTable": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Materials_Lighthouse/InsideTable.tres",
+"use_external/path": "uid://bub46aq2bit73"
 },
 "Lantern": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://Materials_Lighthouse/Lantern.tres",
 "use_external/path": "uid://dk5gt78h0miof"
+},
+"Railing": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Materials_Lighthouse/Railing.tres",
+"use_external/path": "uid://c8wjihu5jymgh"
 },
 "Red": {
 "use_external/enabled": true,
