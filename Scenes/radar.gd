@@ -2,6 +2,7 @@ extends Control
 
 @export var radar_range: float = 200.0
 @export var marker_scene: PackedScene
+@export var radar_radius_ratio: float = 0.385
 
 @onready var ship_markers: Control = $ShipMarkers
 @onready var radar_center: ColorRect = $RadarCenter
@@ -39,9 +40,22 @@ func create_marker_for_ship(ship: Node3D) -> Control:
 
 	ship_markers.add_child(marker)
 
-	marker.setup(ship)
-
 	ship_markers_map[ship] = marker
+
+
+	# Give the marker a reference to the actual ship
+	if marker.has_method("setup"):
+		marker.setup(ship)
+
+
+	# Listen for this ship finishing its route
+	if ship.has_signal("route_completed"):
+
+		if not ship.route_completed.is_connected(ship_route_completed):
+
+			ship.route_completed.connect(
+				ship_route_completed
+			)
 
 	return marker
 
@@ -127,8 +141,13 @@ func update_ship_marker(ship: Node3D) -> void:
 		
 func ship_marker_clicked(ship: Node3D) -> void:
 
-	# Clicking the currently selected ship
-	# deselects it.
+	print("SHIP MARKER CLICKED FOR: ", ship.name)
+
+
+	# -----------------------------------------
+	# CLICK SELECTED SHIP AGAIN
+	# -----------------------------------------
+
 	if selected_ship == ship:
 
 		deselect_ship()
@@ -136,52 +155,44 @@ func ship_marker_clicked(ship: Node3D) -> void:
 		return
 
 
-	# A ship with an active route cannot be selected.
+	# -----------------------------------------
+	# SHIP ALREADY HAS A FIXED ROUTE
+	# -----------------------------------------
+
 	if active_routes.has(ship):
 
-		print("Ship already has an active route.")
+		print("Ship already has a route.")
 
 		return
 
 
-	# Deselect current ship.
-	deselect_ship()
+	# -----------------------------------------
+	# DESELECT PREVIOUS SHIP
+	# -----------------------------------------
+
+	if selected_ship != null:
+
+		deselect_ship()
 
 
-	# Select new ship.
+	# -----------------------------------------
+	# SELECT NEW SHIP
+	# -----------------------------------------
+
 	selected_ship = ship
 
 	var marker = ship_markers_map[ship]
 
 	marker.set_selected(true)
 
-	print("Selected ship: ", ship.name)
 
-	update_route_visual()
+	# STOP ACTUAL 3D SHIP
+	if ship.has_method("set_radar_selected"):
 
-	if active_routes.has(ship):
-
-		print("Ship already has an active route.")
-
-		return
+		ship.set_radar_selected(true)
 
 
-	# --------------------------------
-	# Deselect previous ship
-	# --------------------------------
-
-	deselect_ship()
-
-
-	# --------------------------------
-	# Select new ship
-	# --------------------------------
-
-	selected_ship = ship
-
-	marker.set_selected(true)
-
-	print("Selected ship: ", ship.name)
+	print("SELECTED SHIP: ", ship.name)
 
 	update_route_visual()
 	
@@ -195,13 +206,20 @@ func deselect_ship() -> void:
 
 			marker.set_selected(false)
 
+
+		# Resume normal movement if the ship
+		# does not already have an active route.
+		if not active_routes.has(selected_ship):
+
+			if selected_ship.has_method("resume_normal_movement"):
+
+				selected_ship.resume_normal_movement()
+
+
 	selected_ship = null
 
-	# Clear ONLY the route currently being drawn.
+	# Clear ONLY the unfinished route.
 	current_route_points.clear()
-
-	# IMPORTANT:
-	# Do NOT clear active_routes here.
 
 	update_route_visual()
 
@@ -419,10 +437,48 @@ func start_ship_route(ship: Node3D) -> void:
 
 	var route = active_routes[ship]
 
-	var points: Array = route["points"]
+	var radar_points: Array = route["points"]
 
-	print("Starting route for: ", ship.name)
+	var world_points: Array[Vector3] = []
 
-	for point in points:
 
-		print("Radar waypoint: ", point)
+	for radar_point in radar_points:
+
+		var world_point = radar_to_world(
+			radar_point
+		)
+
+		world_points.append(world_point)
+
+		print(
+			"Radar point: ",
+			radar_point,
+			" → World point: ",
+			world_point
+		)
+
+
+	# Give the route to the actual ship.
+	if ship.has_method("start_route"):
+
+		ship.start_route(world_points)
+		
+		
+		
+func radar_to_world(radar_position: Vector2) -> Vector3:
+
+	var center = size / 2.0
+
+	var offset = radar_position - center
+
+	var normalized_offset = offset / radar_radius
+
+	var world_x = normalized_offset.x * radar_range
+
+	var world_z = -normalized_offset.y * radar_range
+
+	return Vector3(
+		world_x,
+		0.0,
+		world_z
+	)

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwuxpb7iln5r7" path="res://Scenes/radar.gd" id="1_psfxk"]
 [ext_resource type="PackedScene" uid="uid://hncq3oyogpmv" path="res://Scenes/ShipMarker.tscn" id="2_k0726"]
-[ext_resource type="Texture2D" uid="uid://bb0dyltmngl5i" path="res://shader/Final_radar_transparent.png" id="3_psfxk"]
+[ext_resource type="Texture2D" uid="uid://71gy7qulrwd1" path="res://shader/Final_radar copy.png" id="3_k0726"]
 [ext_resource type="Script" uid="uid://b2wi56vexpcq1" path="res://Scenes/route_drawer.gd" id="4_k0726"]
 
 [node name="Radar" type="Control" unique_id=11329892]
@@ -22,7 +22,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("3_psfxk")
+texture = ExtResource("3_k0726")
 
 [node name="RouteDrawer" type="Control" parent="." unique_id=1413335393]
 layout_mode = 1
