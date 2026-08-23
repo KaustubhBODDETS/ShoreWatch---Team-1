@@ -2,10 +2,10 @@ extends Node3D
 
 @export var ship_scenes: Array[PackedScene]
 @export var spawn_points: Array[Marker3D] # Leave this at Size: 0 in the Inspector for Test Mode!
-@export var spawn_radius: float =100.0 # Used for testing mode to spawn in a circle
-@export var min_spawn_distance: float = 0.0 # How far away ships need to be from each other
-@export var boat_count: int = 3
-@export var spawn_interval: float = 10.0 
+@export var spawn_radius: float = 300.0 # Increased so they spawn far away
+@export var min_spawn_distance: float = 50.0 # Keeps ships from spawning on top of each other
+@export var boat_count: int = 1 # Start with just 1 boat initially
+@export var spawn_interval: float = 5
 
 func _ready() -> void:
 	randomize()
@@ -20,9 +20,7 @@ func _ready() -> void:
 	add_child(timer)
 	timer.start() 
 	
-	for i in boat_count:
-		_spawn_single_boat()
-	
+	# Spawn just the initial starting boat
 	for i in boat_count:
 		_spawn_single_boat()
 
@@ -46,7 +44,7 @@ func _spawn_single_boat() -> void:
 	# --- TEST MODE vs FINAL MODE ---
 	if spawn_points.is_empty():
 		# TEST MODE: Map isn't ready. Pick random safe points on a circle based on spawn_radius.
-		for attempt in 10: # Try 10 random angles to find an empty spot
+		for attempt in 20: # Increased attempts to find a clear spot far away
 			var angle = randf_range(0, TAU)
 			var test_pos = Vector3(cos(angle) * spawn_radius, 0, sin(angle) * spawn_radius)
 			if is_spawn_safe(test_pos):
@@ -87,7 +85,6 @@ func _spawn_single_boat() -> void:
 		push_warning("No StaticBody3D found on spawned ship!")
 		
 	# --- AUTO-DETECT HULL TYPE ---
-	# We look at the actual file path of the scene to figure out what hull this is!
 	var scene_path = random_ship_scene.resource_path.to_lower()
 	var detected_hull = "Sailboat" # Default fallback
 	if "cruise" in scene_path:
@@ -104,7 +101,6 @@ func _spawn_single_boat() -> void:
 	var chosen_stripe = valid_stripes.pick_random()
 	var chosen_flag = valid_flags.pick_random()
 	
-	# Assign ALL 4 vital features directly to the ship's script
 	if "stripe_color" in boat:
 		boat.hull_type = detected_hull
 		boat.stripe_color = chosen_stripe
@@ -129,4 +125,3 @@ func _spawn_single_boat() -> void:
 	var label = boat.find_child("ShipNumber", true, false)
 	if label:
 		label.text = chosen_mark
-		

@@ -3,16 +3,32 @@
 [ext_resource type="Script" uid="uid://dxrhdwxdj1jl3" path="res://Scenes/ship_marker.gd" id="1_b66tg"]
 
 [node name="ShipMarker" type="Control" unique_id=645378308]
+custom_minimum_size = Vector2(15, 15)
 layout_mode = 3
 anchor_right = 0.008
 anchor_bottom = 0.021000002
-offset_right = -0.24000072
+offset_left = -2.5
+offset_right = 2.2599993
 offset_bottom = -0.16000175
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(5, 12)
 script = ExtResource("1_b66tg")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=2070190738]
 position = Vector2(5, 8)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(0, -8, 5, 12, -5, 12)
+
+[node name="Button" type="Button" parent="." unique_id=1732648513]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.5
+offset_right = -1.5
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

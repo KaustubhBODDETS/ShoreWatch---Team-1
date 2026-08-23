@@ -1,31 +1,15 @@
 extends Control
-@onready var polygon: Polygon2D = $Polygon2D
-var ship: Node3D = null
-var selected: bool = false
 
+var my_ship: Node3D
 
-func setup(target_ship: Node3D) -> void:
-	ship = target_ship
+func setup(ship: Node3D) -> void:
+	my_ship = ship
 
-
-func set_selected(value: bool) -> void:
-	selected = value
-
-	if selected:
-		scale = Vector2(1.5, 1.5)
-		polygon.color = Color.YELLOW
+func _on_button_pressed() -> void:
+	print("--- SUCCESS: SHIP BUTTON WAS CLICKED! ---")
+	
+	var radar = get_tree().get_first_node_in_group("radar_ui")
+	if radar and radar.has_method("ship_marker_clicked"):
+		radar.ship_marker_clicked(my_ship)
 	else:
-		scale = Vector2.ONE
-		polygon.color = Color.BLUE
-
-
-func _gui_input(event: InputEvent) -> void:
-
-	if event is InputEventMouseButton:
-
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-
-			if ship != null:
-				get_parent().get_parent().ship_marker_clicked(ship)
-
-				accept_event()
+		print("ERROR: Radar UI group or method not found!")
