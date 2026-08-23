@@ -21,6 +21,18 @@ func _ready() -> void:
 		ViewManager.register_player_camera(self)
 
 func _process(_delta):
+	# SAFETY LOCK 1: If the UI is open and the player isn't in control, completely ignore interactions.
+	if not ViewManager.player_in_control:
+		return
+		
+	# SAFETY LOCK 2: If the mouse is NOT captured yet, ignore interactions.
+	# This stops your "click to unfreeze" from accidentally clicking the monitor again!
+	var player = get_parent().get_parent()
+	if player and "mouse_captured" in player:
+		if not player.mouse_captured:
+			return
+
+	# If both locks pass, THEN we allow the raycast to check for the monitor.
 	if ray.is_colliding() and Input.is_action_just_pressed("interact"):
 		var collider = ray.get_collider()
 
@@ -28,32 +40,21 @@ func _process(_delta):
 		if collider.name == "RadarMonitor":
 			get_tree().change_scene_to_file("res://scenes/RadarView.tscn")
 		elif collider.name == "EyepieceMonitor":
-			print("Monitor clicked! Looking for Radar...")
-			
 			var radar = get_tree().get_first_node_in_group("radar_ui")
 			if radar:
-				print("Radar found! Forcing it to show.")
-				
-				# 1. Force the radar to show and push it to the front of the UI stack
 				radar.visible = true
 				radar.move_to_front()
 				
-				# 2. BULLETPROOFING: Make sure the BoatUI (its parent) isn't hidden!
 				var ui_parent = radar.get_parent()
 				if ui_parent and "visible" in ui_parent:
 					ui_parent.visible = true
 				
-				# 3. Freeze player movement
 				ViewManager.player_in_control = false
 				
-				# 4. Un-capture the mouse cursor so you can click the UI
-				var player = get_parent().get_parent() 
 				if player.has_method("release_mouse"):
 					player.release_mouse()
 				else:
 					Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-			else:
-				print("ERROR: I could not find the radar_ui group!")
 
 #this should come up
 func _unhandled_input(event: InputEvent) -> void:
