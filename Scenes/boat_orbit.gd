@@ -91,11 +91,8 @@ func _update_camera_transform() -> void:
 
 func _update_cursor_light() -> void:
 	var mouse_pos = get_viewport().get_mouse_position()
-
 	var dir = camera.project_ray_normal(mouse_pos)
-
 	var look_target = cursor_light.global_position + dir * light_aim_distance
-
 	cursor_light.look_at(look_target, Vector3.UP)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -116,5 +113,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		yaw -= event.relative.x * sensitivity
 		pitch = clamp(pitch + event.relative.y * sensitivity, _min_pitch(), deg_to_rad(pitch_max))
 
+	# This is where your Escape key press gets registered and closes the view!
 	if event.is_action_pressed("ui_cancel"):
 		deactivate()

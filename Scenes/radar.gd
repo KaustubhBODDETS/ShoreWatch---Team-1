@@ -153,61 +153,27 @@ func update_ship_marker(ship: Node3D) -> void:
 		)
 		
 func ship_marker_clicked(ship: Node3D) -> void:
-
 	print("SHIP MARKER CLICKED FOR: ", ship.name)
 
+	# [ ... KEEP YOUR EXISTING SELECTION CODE HERE ... ]
+	# (The stuff handling selected_ship = ship and update_route_visual())
 
-	# -----------------------------------------
-	# CLICK SELECTED SHIP AGAIN
-	# -----------------------------------------
-
-	if selected_ship == ship:
-
-		deselect_ship()
-
-		return
-
-
-	# -----------------------------------------
-	# SHIP ALREADY HAS A FIXED ROUTE
-	# -----------------------------------------
-
-	if active_routes.has(ship):
-
-		print("Ship already has a route.")
-
-		return
-
-
-	# -----------------------------------------
-	# DESELECT PREVIOUS SHIP
-	# -----------------------------------------
-
-	if selected_ship != null:
-
-		deselect_ship()
-
-
-	# -----------------------------------------
-	# SELECT NEW SHIP
-	# -----------------------------------------
-
-	selected_ship = ship
-
-	var marker = ship_markers_map[ship]
-
-	marker.set_selected(true)
-
-
-	# STOP ACTUAL 3D SHIP
-	if ship.has_method("set_radar_selected"):
-
-		ship.set_radar_selected(true)
-
-
-	print("SELECTED SHIP: ", ship.name)
-
-	update_route_visual()
+	# =========================================
+	# JUMP TO 3D SHIP VIEW
+	# =========================================
+	
+	# 1. Close the radar UI screen
+	self.visible = false
+	
+	# 2. Lock the mouse cursor back to the game window 
+	# (Assuming your orbit camera lets you move the mouse to look around)
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+	# 3. Find the Orbit Pivot we just grouped and activate it
+	var orbit = get_tree().get_first_node_in_group("boat_orbit")
+	if orbit and orbit.has_method("activate"):
+		# We pass the exact 'ship' you clicked straight to the camera!
+		orbit.activate(ship)
 	
 func deselect_ship() -> void:
 
@@ -531,6 +497,21 @@ func radar_to_world(radar_position: Vector2) -> Vector3:
 		0.0,
 		world_z
 	)
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("ui_cancel"):
+		visible = false
+		ViewManager.return_to_player()
+		
+		# Automatically force the player script to recapture the mouse!
+		# No more left-clicking to unfreeze.
+		var player = get_tree().get_root().find_child("player", true, false)
+		if player and player.has_method("capture_mouse"):
+			player.capture_mouse()
+		else:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			
+		get_viewport().set_input_as_handled()
 
 
 func get_radar_center() -> Vector2:
