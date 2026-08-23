@@ -2,10 +2,10 @@ extends Node3D
 
 @export var ship_scenes: Array[PackedScene]
 @export var spawn_points: Array[Marker3D] # Leave this at Size: 0 in the Inspector for Test Mode!
-@export var spawn_radius: float = 175.0 # Used for testing mode to spawn in a circle
-@export var min_spawn_distance: float = 30.0 # How far away ships need to be from each other
+@export var spawn_radius: float =100.0 # Used for testing mode to spawn in a circle
+@export var min_spawn_distance: float = 0.0 # How far away ships need to be from each other
 @export var boat_count: int = 3
-@export var spawn_interval: float = 5.0 
+@export var spawn_interval: float = 10.0 
 
 func _ready() -> void:
 	randomize()
@@ -19,6 +19,9 @@ func _ready() -> void:
 	# THEN ADD IT TO THE TREE AND FORCE IT TO START
 	add_child(timer)
 	timer.start() 
+	
+	for i in boat_count:
+		_spawn_single_boat()
 	
 	for i in boat_count:
 		_spawn_single_boat()
@@ -75,15 +78,13 @@ func _spawn_single_boat() -> void:
 	boat.global_position = final_spawn_pos
 	boat.look_at(Vector3.ZERO, Vector3.UP)
 	
-	# Add the StaticBody3D (not the root) to the ship group, since that's
-	# what the raycast actually returns on collision. Stash a reference back
-	# to the boat root so click handlers can find the whole boat from it.
+	# Add the actual ship root to the ship group
+	boat.add_to_group("ship")
+
 	var body = boat.find_child("StaticBody3D", true, false)
-	if body:
-		body.add_to_group("ship")
-		body.set_meta("boat_root", boat)
-	else:
-		push_warning("No StaticBody3D found on spawned ship!")	
+
+	if body == null:
+		push_warning("No StaticBody3D found on spawned ship!")
 		
 	# --- AUTO-DETECT HULL TYPE ---
 	# We look at the actual file path of the scene to figure out what hull this is!
@@ -128,3 +129,4 @@ func _spawn_single_boat() -> void:
 	var label = boat.find_child("ShipNumber", true, false)
 	if label:
 		label.text = chosen_mark
+		

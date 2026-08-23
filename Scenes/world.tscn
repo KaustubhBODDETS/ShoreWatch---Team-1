@@ -10,15 +10,10 @@
 [ext_resource type="Script" uid="uid://dnwt145r2c0gi" path="res://Scenes/boat_orbit.gd" id="9_5v1tr"]
 [ext_resource type="PackedScene" uid="uid://10ls83h7uqx0" path="res://Scenes/SailBoat.tscn" id="10_ikia7"]
 [ext_resource type="Script" uid="uid://fx5ins30ybhk" path="res://Scenes/boat_ui.gd" id="11_7yui6"]
+[ext_resource type="PackedScene" uid="uid://dmtt4gr35orh3" path="res://Scenes/cruise.tscn" id="11_e0ngr"]
 [ext_resource type="Script" uid="uid://wvd4tmuk070v" path="res://Scenes/manual_window.gd" id="11_ikia7"]
-[ext_resource type="PackedScene" uid="uid://cemulpmhbua1w" path="res://Scenes/cruise.glb" id="12_e0ngr"]
 [ext_resource type="PackedScene" uid="uid://btv23p6g43vcr" path="res://Scenes/rowboat.tscn" id="12_kn0ld"]
-[ext_resource type="Texture2D" uid="uid://l0s04nycxbuh" path="res://Images/Manual_Introduction.png" id="15_1cojt"]
-[ext_resource type="Texture2D" uid="uid://bbdkul3c35vgo" path="res://Images/Manual_8.png" id="15_kn0ld"]
-[ext_resource type="Texture2D" uid="uid://d2rocim0eltmu" path="res://Images/Manual_BasicRules.png" id="16_yq1aw"]
-[ext_resource type="Texture2D" uid="uid://dd4aluj51aimy" path="res://Images/Manual_Destination.png" id="17_pyn1s"]
-[ext_resource type="Texture2D" uid="uid://doje2gjeiqjim" path="res://Images/Manual_Numbers.png" id="18_no8kt"]
-[ext_resource type="Texture2D" uid="uid://6fdy1lyo2c6x" path="res://Images/Manual_Flags.png" id="19_xbk3s"]
+[ext_resource type="PackedScene" uid="uid://byyjrjn6yenc" path="res://Scenes/RADAR.tscn" id="15_kn0ld"]
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="test_nigga"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg35f"]
@@ -122,6 +117,9 @@ size = Vector2(200, 200)
 subdivide_width = 100
 subdivide_depth = 100
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0ngr"]
+size = Vector3(200, 1, 200)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_r5xtw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1qnfl"]
@@ -161,15 +159,16 @@ autoplay = &"Cycle"
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.08922577, 0.2235012, -0.03160858)
 mesh = SubResource("PlaneMesh_ra47u")
 
-[node name="LanternLight" type="OmniLight3D" parent="." unique_id=1007683068]
+[node name="StaticBody3D" type="StaticBody3D" parent="Water" unique_id=874869502]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Water/StaticBody3D" unique_id=1431880828]
+shape = SubResource("BoxShape3D_e0ngr")
+disabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1007683068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.498, 0)
 light_energy = 20.0
 omni_range = 10.0
-
-[node name="TableLight" type="OmniLight3D" parent="." unique_id=606591753]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.334152, -0.14612341)
-light_energy = 5.0
-omni_range = 2.0
 
 [node name="player" type="CharacterBody3D" parent="." unique_id=1321430936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.522404, 6.3200483)
@@ -199,9 +198,9 @@ shape = SubResource("CapsuleShape3D_decfu")
 [node name="sailboat" parent="." unique_id=1139792521 instance=ExtResource("5_0fj1v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, -54.04599, 0)
 
-[node name="StaticBody3D" parent="sailboat/Cube" parent_id_path=PackedInt32Array(1139792521, 378696745) index="0" unique_id=610019747 groups=["ship"]]
+[node name="StaticBody3D" parent="sailboat/Cube" parent_id_path=PackedInt32Array(1139792521, 543020861) index="0" unique_id=97680679 groups=["ship"]]
 
-[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=1239319748]
+[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=555979203]
 autoplay = &"CubeAction"
 
 [node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=1324004520]
@@ -237,14 +236,15 @@ script = ExtResource("9_5v1tr")
 [node name="Camera3D" type="Camera3D" parent="OrbitPivot" unique_id=348380690]
 
 [node name="CursorLight" type="SpotLight3D" parent="OrbitPivot/Camera3D" unique_id=573006516]
-light_energy = 1000.0
-spot_range = 60.0
-spot_angle = 2.0
-spot_angle_attenuation = 6.276671
+light_energy = 50.0
+shadow_enabled = true
+spot_range = 50.0
+spot_attenuation = 0.5
+spot_angle = 25.0
 
 [node name="ShipSpawner" type="Node3D" parent="." unique_id=134971667]
 script = ExtResource("9_0fj1v")
-ship_scenes = Array[PackedScene]([ExtResource("10_ikia7"), ExtResource("12_kn0ld"), ExtResource("12_e0ngr")])
+ship_scenes = Array[PackedScene]([ExtResource("10_ikia7"), ExtResource("11_e0ngr"), ExtResource("12_kn0ld")])
 
 [node name="BoatUI" type="CanvasLayer" parent="." unique_id=1453702081 groups=["boat_ui"]]
 script = ExtResource("11_7yui6")
@@ -308,33 +308,6 @@ offset_top = 2.0
 offset_right = 402.0
 offset_bottom = 18.0
 
-[node name="AmbientLight" type="Node3D" parent="." unique_id=1846346072]
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="AmbientLight" unique_id=2113018862]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6452413, 31.34246, -2.5061584)
-
-[node name="OmniLight3D3" type="OmniLight3D" parent="AmbientLight" unique_id=648463105]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6743565, 31.34246, -5.567279)
-
-[node name="OmniLight3D4" type="OmniLight3D" parent="AmbientLight" unique_id=595420489]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64369774, 31.34246, -7.155707)
-
-[node name="OmniLight3D5" type="OmniLight3D" parent="AmbientLight" unique_id=1551179091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8432837, 31.34246, -5.991743)
-
-[node name="OmniLight3D6" type="OmniLight3D" parent="AmbientLight" unique_id=1768951540]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.123817, 31.34246, -2.6725054)
-
-[node name="OmniLight3D7" type="OmniLight3D" parent="AmbientLight" unique_id=1564162670]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.71031, 31.34246, 0.95723724)
-
-[node name="OmniLight3D8" type="OmniLight3D" parent="AmbientLight" unique_id=607204674]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8436198, 31.34246, 5.365292)
-
-[node name="OmniLight3D9" type="OmniLight3D" parent="AmbientLight" unique_id=1078824936]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68573046, 31.34246, 7.1059327)
-
-[node name="OmniLight3D10" type="OmniLight3D" parent="AmbientLight" unique_id=364399945]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3044796, 31.34246, 3.9433885)
+[node name="Radar" parent="." unique_id=11329892 instance=ExtResource("15_kn0ld")]
 
 [editable path="sailboat"]

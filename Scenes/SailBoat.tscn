@@ -4,10 +4,11 @@
 [ext_resource type="Script" uid="uid://dw1d3upecmjtg" path="res://Scenes/sail_boat.gd" id="2_28ruk"]
 
 [node name="sailboat" unique_id=556923698 instance=ExtResource("1_qe5jn")]
+transform = Transform3D(0.99382925, 0.110921, 0, -0.110921, 0.99382925, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("2_28ruk")
 
 [node name="Cube" parent="." index="0"]
-transform = Transform3D(4.99703, 0.15464677, 0.2539295, -0.14953026, 4.9876857, -1.059444, -0.08566194, 0.31477988, 16.662144, 0.20791458, 0.1323539, -0.0040393462)
+transform = Transform3D(4.901417, -0.9627332, -0.7411596, 0.95188177, 4.9024754, -0.8156786, 0.2646348, 0.19718158, 16.66131, 0.20791458, 1.3988162, -0.0040393462)
 
 [node name="AnimationPlayer" parent="." index="1"]
 autoplay = &"CubeAction"
