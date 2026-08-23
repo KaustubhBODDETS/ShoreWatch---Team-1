@@ -17,7 +17,7 @@ extends Node3D
 @export var zoom_step: float = 1.0
 @export var sensitivity: float = 0.01
 @export var pitch_max: float = 80.0  # degrees, how far you can look down from above
-@export var height_offset: float = 8.0  # how far above the boat's origin the orbit center sits
+@export var height_offset: float = 10.0  # how far above the boat's origin the orbit center sits
 @export var light_aim_distance: float = 50.0
 
 var yaw: float = 0.0

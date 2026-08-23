@@ -13,6 +13,12 @@
 [ext_resource type="Script" uid="uid://wvd4tmuk070v" path="res://Scenes/manual_window.gd" id="11_ikia7"]
 [ext_resource type="PackedScene" uid="uid://cemulpmhbua1w" path="res://Scenes/cruise.glb" id="12_e0ngr"]
 [ext_resource type="PackedScene" uid="uid://btv23p6g43vcr" path="res://Scenes/rowboat.tscn" id="12_kn0ld"]
+[ext_resource type="Texture2D" uid="uid://l0s04nycxbuh" path="res://Images/Manual_Introduction.png" id="15_1cojt"]
+[ext_resource type="Texture2D" uid="uid://bbdkul3c35vgo" path="res://Images/Manual_8.png" id="15_kn0ld"]
+[ext_resource type="Texture2D" uid="uid://d2rocim0eltmu" path="res://Images/Manual_BasicRules.png" id="16_yq1aw"]
+[ext_resource type="Texture2D" uid="uid://dd4aluj51aimy" path="res://Images/Manual_Destination.png" id="17_pyn1s"]
+[ext_resource type="Texture2D" uid="uid://doje2gjeiqjim" path="res://Images/Manual_Numbers.png" id="18_no8kt"]
+[ext_resource type="Texture2D" uid="uid://6fdy1lyo2c6x" path="res://Images/Manual_Flags.png" id="19_xbk3s"]
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="test_nigga"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg35f"]
@@ -234,6 +240,7 @@ script = ExtResource("9_5v1tr")
 light_energy = 1000.0
 spot_range = 60.0
 spot_angle = 2.0
+spot_angle_attenuation = 6.276671
 
 [node name="ShipSpawner" type="Node3D" parent="." unique_id=134971667]
 script = ExtResource("9_0fj1v")
@@ -251,26 +258,55 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ManualWindow" type="Panel" parent="BoatUI/Control" unique_id=2028783086]
+[node name="ManualWindow" type="Panel" parent="BoatUI/Control" unique_id=2028783086 node_paths=PackedStringArray("tab_buttons")]
 layout_mode = 0
-offset_right = 75.0
-offset_bottom = 100.0
+offset_right = 100.0
+offset_bottom = 60.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_c5t2i")
 script = ExtResource("11_ikia7")
+pages = Array[Texture2D]([ExtResource("15_1cojt"), ExtResource("16_yq1aw"), ExtResource("17_pyn1s"), ExtResource("18_no8kt"), ExtResource("19_xbk3s")])
+tab_buttons = [NodePath("Introduction"), NodePath("Basic Rules"), NodePath("Destination"), NodePath("Numbers"), NodePath("Flags")]
 
-[node name="MarginContainer" type="MarginContainer" parent="BoatUI/Control/ManualWindow" unique_id=1493259429]
+[node name="PageDisplay" type="TextureRect" parent="BoatUI/Control/ManualWindow" unique_id=647593223]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 450.0
+offset_bottom = 270.0
+texture = ExtResource("15_kn0ld")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="BoatUI/Control/ManualWindow/MarginContainer" unique_id=293545092]
-layout_mode = 2
+[node name="Introduction" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=904254503]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 82.0
+offset_bottom = 18.0
 
-[node name="TitleLabel" type="Label" parent="BoatUI/Control/ManualWindow/MarginContainer/VBoxContainer" unique_id=1619870414]
-layout_mode = 2
+[node name="Basic Rules" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=684865552]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 2.0
+offset_right = 162.0
+offset_bottom = 18.0
 
-[node name="BodyLabel" type="Label" parent="BoatUI/Control/ManualWindow/MarginContainer/VBoxContainer" unique_id=1328129171]
-layout_mode = 2
+[node name="Destination" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=230082920]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 2.0
+offset_right = 242.0
+offset_bottom = 18.0
+
+[node name="Numbers" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=1544190922]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 2.0
+offset_right = 322.0
+offset_bottom = 18.0
+
+[node name="Flags" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=1615804315]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 2.0
+offset_right = 402.0
+offset_bottom = 18.0
 
 [node name="AmbientLight" type="Node3D" parent="." unique_id=1846346072]
 

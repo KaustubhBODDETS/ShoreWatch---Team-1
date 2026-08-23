@@ -1,6 +1,33 @@
 extends Panel
+# Attach directly to the ManualWindow Panel node.
+
+@export var pages: Array[Texture2D] = []
+@export var tab_buttons: Array[Button] = []  # same order as pages, one button per page
+
+@onready var page_display: TextureRect = $PageDisplay
+
+var current_page: int = 0
 var dragging: bool = false
 var drag_offset: Vector2 = Vector2.ZERO
+
+func _ready() -> void:
+	for i in tab_buttons.size():
+		tab_buttons[i].pressed.connect(_go_to_page.bind(i))
+	_update_page()
+
+func _go_to_page(index: int) -> void:
+	current_page = clamp(index, 0, max(pages.size() - 1, 0))
+	_update_page()
+
+func _update_page() -> void:
+	if pages.is_empty():
+		return
+	page_display.texture = pages[current_page]
+	# Disable the tab for whichever page is currently showing, as a simple
+	# "you are here" indicator. Swap for a modulate/color change instead
+	# if you'd rather keep every tab clickable.
+	for i in tab_buttons.size():
+		tab_buttons[i].disabled = (i == current_page)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
