@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://cb7ti36x88l3r" path="res://Scenes/ShoreWatch_Lighthouse_Final(kinda).glb" id="1_o06y3"]
 [ext_resource type="Script" uid="uid://d1gcrcek3qbcy" path="res://Scenes/player.gd" id="2_o06y3"]
 [ext_resource type="Shader" uid="uid://jtet8c74hym0" path="res://shader/pixelart_stylizer.gdshader" id="4_5v1tr"]
-[ext_resource type="PackedScene" uid="uid://djkdhf6wje4mu" path="res://Scenes/sailboat.glb" id="5_0fj1v"]
 [ext_resource type="Script" uid="uid://djkn2nan37tfd" path="res://Scenes/eyepiece_monitor.gd" id="8_hgpy0"]
 [ext_resource type="Script" uid="uid://cwqd6f1qxl21s" path="res://Scenes/lighthouse_view.gd" id="8_k7acu"]
 [ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/spawner.gd" id="9_0fj1v"]
@@ -196,18 +195,6 @@ mesh = SubResource("QuadMesh_urrcd")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2824541, 0)
 shape = SubResource("CapsuleShape3D_decfu")
 
-[node name="sailboat" parent="." unique_id=1139792521 instance=ExtResource("5_0fj1v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, -54.04599, 0)
-
-[node name="StaticBody3D" parent="sailboat/Cube" index="0" groups=["ship"]]
-
-[node name="AnimationPlayer" parent="sailboat" index="1"]
-autoplay = &"CubeAction"
-
-[node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=1324004520]
-transform = Transform3D(0.001256723, 0, -0.99999917, 0, 1, 0, 0.99999917, 0, 0.001256723, -5.6651163, 3.602417, -5.466614)
-pixel_size = 0.055
-
 [node name="LighthouseViewPivot" type="Node3D" parent="." unique_id=147068777 groups=["lighthouse_view"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 43, 0)
 script = ExtResource("8_k7acu")
@@ -283,5 +270,3 @@ layout_mode = 2
 
 [node name="Radar" parent="BoatUI" unique_id=11329892 groups=["radar_ui"] instance=ExtResource("15_kn0ld")]
 visible = false
-
-[editable path="sailboat"]

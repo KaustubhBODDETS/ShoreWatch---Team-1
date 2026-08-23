@@ -22,6 +22,20 @@ func deactivate() -> void:
 	active = false
 	spotlight.visible = false
 	ViewManager.return_to_player()
+	
+func aim_at_ship(target_ship: Node3D) -> void:
+	activate() # This takes control from the player, just like before
+	
+	# Calculate the radial angle (yaw) to the ship
+	var direction = target_ship.global_position - global_position
+	
+	# Godot uses atan2(x, z) to find the Y-axis rotation angle
+	yaw = atan2(direction.x, direction.z) 
+	rotation.y = yaw
+	
+	# Reset the pitch so the telescope looks straight out at the horizon
+	pitch = 0.0 
+	camera.rotation.x = pitch
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not active:
