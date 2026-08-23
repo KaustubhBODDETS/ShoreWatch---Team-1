@@ -1,5 +1,6 @@
 extends Node3D
 
+
 signal route_completed(ship: Node3D)
 
 # --- MANUAL DATA ---

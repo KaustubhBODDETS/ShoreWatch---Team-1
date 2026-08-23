@@ -72,7 +72,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotation.y = yaw       # Rotates the whole telescope pivot horizontally
 		if camera:
 			camera.rotation.x = pitch  # Tilts only the camera vertically (avoids weird camera roll)
-
+			
 	# --- MOUSE WHEEL ZOOM LOGIC ---
 	if event is InputEventMouseButton and camera:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
