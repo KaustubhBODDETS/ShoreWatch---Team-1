@@ -16,11 +16,10 @@ script = ExtResource("2_28ruk")
 transform = Transform3D(4.9999995, 0, 0, 0, 5, 0, 0, 0, 16.697721, 0, 0, 0)
 
 [node name="ShipNumber" type="Label3D" parent="Cube" index="0" unique_id=646984551]
-transform = Transform3D(0.061198756, -1.8626451e-09, 0, -4.656613e-10, 0.19978394, 0, 0, 0, 0.19982167, -0.19017056, 1.6029531, 0.97235084)
+transform = Transform3D(-2.6750862e-09, 0, -0.19982201, 0, 0.19978434, 0, 0.061198838, 0, -8.734498e-09, -1.004, 0.79, -0.159)
 pixel_size = 0.04
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(1, 1, 1, 1)
-text = "HEYY"
 font = SubResource("FontVariation_28ruk")
 
 [node name="LabelSpawns" type="Node3D" parent="Cube" index="2" unique_id=1203016793]
@@ -35,10 +34,10 @@ transform = Transform3D(1, 7.609e-09, 0, -7.609e-09, 1, 0, 0, 0, 1, -0.19017044,
 transform = Transform3D(-0.8461565, -0.24043074, 0.47561774, -0.27059674, 0.96267855, 0.005235964, -0.45912588, -0.124270156, -0.8796365, 0.362, 1.423, -1.162)
 
 [node name="OnFrontest" type="Marker3D" parent="Cube/LabelSpawns" index="3" unique_id=1055950524]
-transform = Transform3D(-0.8461565, -0.24043074, 0.47561774, -0.27059674, 0.96267855, 0.005235964, -0.45912588, -0.124270156, -0.8796365, 0.068450585, 1.3301373, -1.2354867)
+transform = Transform3D(-0.9999992, 0.00023304726, 0.0011657478, -6.330683e-06, 0.9795394, -0.2012525, -0.0011887971, -0.20125237, -0.9795387, 0.071702644, 1.9565657, -0.16917282)
 
 [node name="OnFront2" type="Marker3D" parent="Cube/LabelSpawns" index="4" unique_id=1748173584]
-transform = Transform3D(-0.8461565, -0.24043074, 0.47561774, -0.27059674, 0.96267855, 0.005235964, -0.45912588, -0.124270156, -0.8796365, -0.851292, 1.5291641, 0.78307545)
+transform = Transform3D(0.70748967, 0.12455859, -0.6956604, -0.12328089, 0.9910052, 0.052063104, 0.69588786, 0.04892753, 0.7164817, -0.8617203, 1.5280002, 0.78307575)
 
 [node name="OnDeck" type="Marker3D" parent="Cube/LabelSpawns" index="5" unique_id=1660807242]
 transform = Transform3D(-0.99991894, 0.012241294, 0.003490507, 0.012216702, 0.999901, -0.00698126, -0.0035756207, -0.006938052, -0.99996954, 0.383, 1.236, 0.453)
