@@ -248,6 +248,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ManualWindow" type="Panel" parent="BoatUI/Control" unique_id=2028783086 node_paths=PackedStringArray("tab_buttons")]
+visible = false
 layout_mode = 0
 offset_right = 75.0
 offset_bottom = 100.0
