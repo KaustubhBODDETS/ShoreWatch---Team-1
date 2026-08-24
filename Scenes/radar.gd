@@ -439,22 +439,3 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func get_radar_center() -> Vector2:
 	return radar_center.position + radar_center.size / 2.0
-	
-# ==========================================
-# LEFT CLICK: LOOK THROUGH TELESCOPE
-# ==========================================
-func view_ship(ship: Node3D) -> void:
-	print("4. Radar caught Left Click: Switching to Telescope")
-	
-	var lighthouse_pivot = get_tree().get_first_node_in_group("lighthouse_view")
-	if lighthouse_pivot and lighthouse_pivot.has_method("aim_at_ship"):
-		lighthouse_pivot.aim_at_ship(ship)
-		self.visible = false # Hides the radar while you look through the lens
-
-# ==========================================
-# RIGHT CLICK: START DRAWING ROUTE
-# ==========================================
-func route_ship(ship: Node3D) -> void:
-	print("4. Radar caught Right Click: Routing mode")
-	if ship.has_method("set_radar_selected"):
-		ship.set_radar_selected(true)
