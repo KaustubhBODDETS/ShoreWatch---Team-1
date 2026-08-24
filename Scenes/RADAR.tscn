@@ -7,10 +7,11 @@
 
 [node name="Radar" type="Control" unique_id=11329892 groups=["radar_ui"]]
 layout_mode = 3
-anchor_right = 0.9990001
-anchor_bottom = 0.998
-offset_right = -7.720093
-offset_bottom = 5.919983
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_psfxk")
 radar_range = 200.0
 marker_scene = ExtResource("2_k0726")
@@ -38,7 +39,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 script = ExtResource("4_k0726")
 
 [node name="RadarCenter" type="ColorRect" parent="." unique_id=553264222]
@@ -47,7 +47,6 @@ offset_left = 650.0
 offset_top = 481.0
 offset_right = 655.0
 offset_bottom = 486.0
-mouse_filter = 2
 
 [node name="ShipMarkers" type="Control" parent="." unique_id=301134317]
 layout_mode = 1

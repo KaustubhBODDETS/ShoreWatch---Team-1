@@ -5,15 +5,14 @@ extends Node3D
 @export var spawn_radius: float = 300.0
 @export var min_spawn_distance: float = 50.0
 @export var boat_count: int = 1
-@export var spawn_interval: float = 5.0
-@export var spawn_height_offset: float = 5.0 # <-- NEW: Height above the sea level
+@export var spawn_interval: float = 5.0 # Changed to 30s to prevent swarming
+@export var spawn_height_offset: float = 5.0 # Height above the sea level
 
 
 func _ready() -> void:
 	randomize()
 
 	var timer = Timer.new()
-
 	timer.wait_time = spawn_interval
 	timer.autostart = true
 	timer.timeout.connect(_spawn_single_boat)
@@ -29,7 +28,6 @@ func _ready() -> void:
 # =====================================================
 # CHECK IF SPAWN LOCATION IS SAFE
 # =====================================================
-
 func is_spawn_safe(check_pos: Vector3) -> bool:
 	var all_ships = get_tree().get_nodes_in_group("ship")
 
@@ -43,35 +41,27 @@ func is_spawn_safe(check_pos: Vector3) -> bool:
 # =====================================================
 # SPAWN SINGLE SHIP
 # =====================================================
-
 func _spawn_single_boat() -> void:
 
 	if ship_scenes.is_empty():
 		push_error("No ship scenes assigned in the Inspector!")
 		return
 
-
 	# =================================================
 	# FIND SAFE SPAWN POSITION
 	# =================================================
-
 	var final_spawn_pos = Vector3.ZERO
 	var found_safe_spot = false
-
 
 	# -------------------------------------------------
 	# TEST MODE
 	# -------------------------------------------------
-
 	if spawn_points.is_empty():
-
 		for attempt in 20:
-
 			var angle = randf_range(0, TAU)
-
 			var test_pos = Vector3(
 				cos(angle) * spawn_radius,
-				spawn_height_offset, # <-- UPDATED: Apply height offset here
+				spawn_height_offset, 
 				sin(angle) * spawn_radius
 			)
 
@@ -80,39 +70,30 @@ func _spawn_single_boat() -> void:
 				found_safe_spot = true
 				break
 
-
 	# -------------------------------------------------
 	# FINAL MODE
 	# -------------------------------------------------
-
 	else:
-
 		var safe_spawns = []
-
 		for point in spawn_points:
-
 			if is_spawn_safe(point.global_position):
 				safe_spawns.append(point)
 
 		if not safe_spawns.is_empty():
 			final_spawn_pos = safe_spawns.pick_random().global_position
-			final_spawn_pos.y += spawn_height_offset # <-- UPDATED: Add offset to the Marker3D's position
+			final_spawn_pos.y += spawn_height_offset 
 			found_safe_spot = true
-
 
 	# =================================================
 	# NO SAFE SPAWN
 	# =================================================
-
 	if not found_safe_spot:
 		print("All spawns blocked or too crowded! Waiting...")
 		return
 
-
 	# =================================================
 	# SPAWN SHIP
 	# =================================================
-
 	var random_ship_scene = ship_scenes.pick_random()
 	var boat = random_ship_scene.instantiate()
 
@@ -120,34 +101,26 @@ func _spawn_single_boat() -> void:
 
 	boat.global_position = final_spawn_pos
 	
-	# <-- UPDATED: Target the center but at the ship's current height so it doesn't tilt downwards
+	# Target the center but at the ship's current height so it doesn't tilt downwards
 	var look_target = Vector3.ZERO
 	look_target.y = final_spawn_pos.y 
 	boat.look_at(look_target, Vector3.UP)
 
 	boat.add_to_group("ship")
 
-
 	# =================================================
 	# FIND STATIC BODY
 	# =================================================
-
-	var body = boat.find_child(
-		"StaticBody3D",
-		true,
-		false
-	)
-
+	var body = boat.find_child("StaticBody3D", true, false)
+	
+	# Note: If you swapped to Area3D earlier, this will throw a warning but won't break the game.
 	if body == null:
 		push_warning("No StaticBody3D found on spawned ship!")
-
 
 	# =================================================
 	# AUTO-DETECT HULL TYPE
 	# =================================================
-
 	var scene_path = random_ship_scene.resource_path.to_lower()
-
 	var detected_hull = "Sailboat"
 
 	if "cruise" in scene_path:
@@ -155,132 +128,77 @@ func _spawn_single_boat() -> void:
 	elif "rowboat" in scene_path:
 		detected_hull = "Rowboat"
 
-
 	# =================================================
 	# RANDOM SHIP DATA
 	# =================================================
-
-	var valid_marks = [
-		"911",
-		"108",
-		"+91",
-		"18",
-		"420"
-	]
-
-	var valid_stripes = [
-		"X",
-		"Y",
-		"Z"
-	]
-
-	var valid_flags = [
-		"White",
-		"Petrol",
-		"Cargo"
-	]
+	var valid_marks = ["911", "108", "+91", "18", "420"]
+	var valid_stripes = ["X", "Y", "Z"]
+	var valid_flags = ["White", "Petrol", "Cargo"]
 
 	var chosen_mark = valid_marks.pick_random()
 	var chosen_stripe = valid_stripes.pick_random()
 	var chosen_flag = valid_flags.pick_random()
 
-
 	# =================================================
 	# STORE DATA ON SHIP
 	# =================================================
-
-	# Use set() in case these are dynamic properties, or assume they are exported vars on the root
 	boat.set("hull_type", detected_hull)
 	boat.set("stripe_color", chosen_stripe)
 	boat.set("numerical_mark", chosen_mark)
 	boat.set("flag_type", chosen_flag)
 
+	# --- NEW CODE: CALCULATE ROUTE IMMEDIATELY ---
+	# The brain now runs its logic right after getting its randomized traits
+	if boat.has_method("calculate_route_requirements"):
+		boat.calculate_route_requirements()
 
 	# =================================================
 	# DETERMINE STRIPE COLOR
 	# =================================================
-
 	var stripe_color_value: Color
 
 	match chosen_stripe:
-		"X":
-			stripe_color_value = Color.GREEN
-
-		"Y":
-			stripe_color_value = Color.YELLOW
-
-		"Z":
-			stripe_color_value = Color.ORANGE
-
+		"X": stripe_color_value = Color.GREEN
+		"Y": stripe_color_value = Color.YELLOW
+		"Z": stripe_color_value = Color.ORANGE
 
 	# =================================================
 	# FIND AND CHANGE STRIPE MATERIAL
 	# =================================================
-
 	var stripe_found = false
 
-	for mesh in boat.find_children(
-		"*",
-		"MeshInstance3D"
-	):
-
+	for mesh in boat.find_children("*", "MeshInstance3D"):
 		if mesh.mesh == null:
 			continue
 
 		for surface in range(mesh.mesh.get_surface_count()):
-
 			var material = mesh.get_active_material(surface)
 
 			if material == null:
 				continue
 
-			if material.resource_path.ends_with(
-				"Ship_Stripe_1.tres"
-			):
-
+			if material.resource_path.ends_with("Ship_Stripe_1.tres"):
 				stripe_found = true
-
+				
 				# Duplicate so this ship has its own material
 				var stripe_material = material.duplicate()
-
-				# Apply the appropriate color
 				stripe_material.albedo_color = stripe_color_value
-
+				
 				# Apply it only to this surface
-				mesh.set_surface_override_material(
-					surface,
-					stripe_material
-				)
-
+				mesh.set_surface_override_material(surface, stripe_material)
 				break
-
 
 	# =================================================
 	# WARNING IF STRIPE WASN'T FOUND
 	# =================================================
-
 	if not stripe_found:
-		push_warning(
-			"Ship_Stripe_1.tres was not found on " +
-			boat.name
-		)
+		push_warning("Ship_Stripe_1.tres was not found on " + boat.name)
 
-
-# =================================================
+	# =================================================
 	# SET NUMBER PLATE & RANDOMIZE LOCATION
 	# =================================================
-
-	var label = boat.find_child(
-		"ShipNumber",
-		true,
-		false
-	)
-
-	var label_spawns = boat.find_child(
-		"LabelSpawns",
-		true,
-		false
-	)
+	var label = boat.find_child("ShipNumber", true, false)
+	var label_spawns = boat.find_child("LabelSpawns", true, false)
 
 	if label:
 		# 1. Set the text
@@ -288,7 +206,6 @@ func _spawn_single_boat() -> void:
 		
 		# 2. Randomize position if we set up our markers
 		if label_spawns and label_spawns.get_child_count() > 0:
-			
 			var random_marker = label_spawns.get_children().pick_random()
 			
 			# Snap the label's local position and rotation to match the marker

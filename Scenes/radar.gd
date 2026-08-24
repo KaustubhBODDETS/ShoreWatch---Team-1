@@ -137,7 +137,6 @@ func ship_marker_clicked(ship: Node3D) -> void:
 	# -----------------------------------------
 	if active_routes.has(ship):
 		print("Ship already has a route.")
-		# We skip returning here so you can still view ships that are moving!
 
 	# -----------------------------------------
 	# DESELECT PREVIOUS SHIP
@@ -175,7 +174,48 @@ func ship_marker_clicked(ship: Node3D) -> void:
 	var lighthouse = get_tree().get_first_node_in_group("lighthouse_view")
 	if lighthouse and lighthouse.has_method("aim_at_ship"):
 		lighthouse.aim_at_ship(ship)
-	
+	else:
+		push_warning("lighthouse_view group node not found -- returning control to player instead of freezing.")
+		ViewManager.return_to_player()
+		var player = get_tree().get_root().find_child("player", true, false)
+		if player and player.has_method("capture_mouse"):
+			player.capture_mouse()
+
+
+# ==========================================
+# LEFT CLICK: LOOK THROUGH TELESCOPE
+# ==========================================
+func view_ship(ship: Node3D) -> void:
+	print("Radar caught Left Click: Switching to Telescope for ", ship.name)
+	ship_marker_clicked(ship)
+
+
+# ==========================================
+# RIGHT CLICK: START DRAWING ROUTE
+# ==========================================
+func route_ship(ship: Node3D) -> void:
+	print("Radar caught Right Click: Routing mode for ", ship.name)
+	if selected_ship == ship:
+		return
+
+	if active_routes.has(ship):
+		print("Ship already has a route.")
+
+	if selected_ship != null:
+		deselect_ship()
+
+	selected_ship = ship
+	var marker = ship_markers_map[ship]
+
+	if marker.has_method("set_selected"):
+		marker.set_selected(true)
+
+	if ship.has_method("set_radar_selected"):
+		ship.set_radar_selected(true)
+
+	print("SELECTED FOR ROUTING: ", ship.name)
+	update_route_visual()
+
 	
 func deselect_ship() -> void:
 	if selected_ship != null:
@@ -184,8 +224,7 @@ func deselect_ship() -> void:
 			if marker.has_method("set_selected"):
 				marker.set_selected(false)
 
-		# Resume normal movement if the ship
-		# does not already have an active route.
+		# Resume normal movement if the ship does not already have an active route.
 		if not active_routes.has(selected_ship):
 			if selected_ship.has_method("resume_normal_movement"):
 				selected_ship.resume_normal_movement()
@@ -255,7 +294,8 @@ func update_route_visual() -> void:
 	route_drawer.set_routes(routes_to_draw)
 
 
-func _gui_input(event: InputEvent) -> void:
+# Global input listener to handle map waypoint clicking smoothly
+func _input(event: InputEvent) -> void:
 	if selected_ship == null:
 		return
 
@@ -275,6 +315,8 @@ func _gui_input(event: InputEvent) -> void:
 		if not is_inside_radar(click_position):
 			return
 
+		print("MAP CLICKED SUCCESSFULLY AT: ", click_position)
+
 		# -------------------------------
 		# DOUBLE CLICK = FINISH ROUTE
 		# -------------------------------
@@ -285,6 +327,7 @@ func _gui_input(event: InputEvent) -> void:
 				current_route_points.append(click_position)
 
 			finish_route()
+			get_viewport().set_input_as_handled()
 			return
 
 		# -------------------------------
@@ -295,6 +338,7 @@ func _gui_input(event: InputEvent) -> void:
 
 		current_route_points.append(click_position)
 		update_route_visual()
+		get_viewport().set_input_as_handled()
 		
 		
 func is_inside_radar(point: Vector2) -> bool:
@@ -390,6 +434,26 @@ func radar_to_world(radar_position: Vector2) -> Vector3:
 	)
 	
 	
+func update_ship_route_progress(ship: Node3D, remaining_points_count: int) -> void:
+	if not active_routes.has(ship):
+		return
+		
+	var route = active_routes[ship]
+	var points_array: Array = route["points"]
+	
+	if not points_array.is_empty():
+		points_array.pop_front()
+		
+		# Update start position anchor to ship's live marker position to prevent snapping bugs
+		if ship_markers_map.has(ship):
+			var marker = ship_markers_map[ship]
+			var marker_global_center = marker.get_global_transform_with_canvas() * (marker.size / 2.0)
+			var ship_center = route_drawer.get_global_transform_with_canvas().affine_inverse() * marker_global_center
+			route["start"] = ship_center
+			
+		update_route_visual()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
 		visible = false
@@ -407,22 +471,3 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func get_radar_center() -> Vector2:
 	return radar_center.position + radar_center.size / 2.0
-	
-# ==========================================
-# LEFT CLICK: LOOK THROUGH TELESCOPE
-# ==========================================
-func view_ship(ship: Node3D) -> void:
-	print("4. Radar caught Left Click: Switching to Telescope")
-	
-	var lighthouse_pivot = get_tree().get_first_node_in_group("lighthouse_view")
-	if lighthouse_pivot and lighthouse_pivot.has_method("aim_at_ship"):
-		lighthouse_pivot.aim_at_ship(ship)
-		self.visible = false # Hides the radar while you look through the lens
-
-# ==========================================
-# RIGHT CLICK: START DRAWING ROUTE
-# ==========================================
-func route_ship(ship: Node3D) -> void:
-	print("4. Radar caught Right Click: Routing mode")
-	if ship.has_method("set_radar_selected"):
-		ship.set_radar_selected(true)

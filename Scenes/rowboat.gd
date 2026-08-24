@@ -1,26 +1,30 @@
 extends Node3D
 
+signal route_completed(ship: Node3D)
+
 # --- MANUAL DATA ---
 @export var hull_type: String = "Rowboat" 
 @export var stripe_color: String
 @export var numerical_mark: String
 @export var flag_type: String
+@export var speed: float = 5.0
 
 # --- VALIDATION VARIABLES ---
 var target_final_destination: String = ""
 var mandatory_waypoints: Array[String] = []
 var valid_flag_options: Array[String] = []
-var visited_locations: Array[String] = [] # The 2D radar marker will fill this!
+var visited_locations: Array[String] = []
 var has_finished_voyage: bool = false
 
-# --- MOVEMENT VARIABLES ---
-@export var speed: float = 5.0 
-var path_points: Array[Vector3] = [] 
+# --- RADAR MOVEMENT VARIABLES ---
+var path_points: Array[Vector3] = []
+var following_route: bool = false
+var radar_selected: bool = false
 
-
-# 1. THE BRAIN: Called by the Spawner right after traits are assigned
+# =====================================================
+# 1. THE BRAIN (Call this from the Spawner when created)
+# =====================================================
 func calculate_route_requirements() -> void:
-	# Calculate Final Destination[cite: 1]
 	if hull_type == "Sailboat" and stripe_color == "X": target_final_destination = "Trading Port"
 	elif hull_type == "Cruise" and stripe_color == "Y": target_final_destination = "Trading Port"
 	elif hull_type == "Cruise" and stripe_color == "Z": target_final_destination = "Military Outpost"
@@ -29,7 +33,6 @@ func calculate_route_requirements() -> void:
 	elif hull_type == "Sailboat" and (stripe_color == "Y" or stripe_color == "Z"): target_final_destination = "Bay Harbour"
 	elif hull_type == "Cruise" and stripe_color == "X": target_final_destination = "Bay Harbour"
 
-	# Calculate Plate Mandates[cite: 1]
 	match numerical_mark:
 		"911": mandatory_waypoints = ["Pirate Area", "Sea Gates"]
 		"108": mandatory_waypoints = ["Storm", "Refuelling Dock"]
@@ -37,7 +40,6 @@ func calculate_route_requirements() -> void:
 		"18": mandatory_waypoints = ["Short Islands", "Storm"]
 		"420": mandatory_waypoints = ["Short Islands", "Sea Gates"]
 
-	# Calculate Flag Mandates[cite: 1]
 	var flag_opts: Array[String] = []
 	match flag_type:
 		"White": flag_opts = ["Pirate Area", "Short Islands"]
@@ -49,35 +51,81 @@ func calculate_route_requirements() -> void:
 			valid_flag_options.append(opt)
 
 
-# 2. THE MUSCLE: Driving the ship
+# =====================================================
+# 2. THE MUSCLE (Physics & Driving)
+# =====================================================
 func _physics_process(delta: float) -> void:
-	if path_points.size() > 0:
-		var target = path_points[0]
-		var look_pos = Vector3(target.x, global_position.y, target.z)
-		
-		# Added a safety check: Godot throws an error if you look_at your exact current position
-		if not global_position.is_equal_approx(look_pos):
-			look_at(look_pos, Vector3.UP)
-			
-		global_position = global_position.move_toward(target, speed * delta)
-		
-		# If we reached the dot, remove it
-		if global_position.distance_to(target) < 0.5:
-			path_points.pop_front()
-			
-			# Check if that was the VERY LAST dot on the radar
-			if path_points.is_empty() and not has_finished_voyage:
-				has_finished_voyage = true
+
+	if following_route:
+		if path_points.size() > 0:
+			var target = path_points[0]
+			var look_pos = Vector3(target.x, global_position.y, target.z)
+
+			if not global_position.is_equal_approx(look_pos):
+				look_at(look_pos, Vector3.UP)
+
+			global_position = global_position.move_toward(target, speed * delta)
+
+			if global_position.distance_to(target) < 0.5:
+				path_points.pop_front()
 				
-				# For testing, we will just pretend the last dot was the correct port
-				# Later, you can check what physical Area3D port the ship is actually parked in!
-				grade_voyage(target_final_destination) 
-	else:
-		# Keep your original drifting logic if no points exist
-		global_transform.origin += -global_transform.basis.z * speed * delta
+				# --- DYNAMIC LINE ERASURE TRIGGER ---
+				# Tell the radar (parent container) to slice off the reached point from the drawing
+				var radar_node = get_tree().get_first_node_in_group("radar_ui")
+				if radar_node and radar_node.has_method("update_ship_route_progress"):
+					radar_node.update_ship_route_progress(self, path_points.size())
+
+		else:
+			# Route is completely finished.
+			following_route = false
+			route_completed.emit(self)
+			resume_normal_movement()
+		return
+
+	# RIGHT-CLICK PAUSE: Stop moving completely while waiting for drawn route
+	if radar_selected:
+		return 
+
+	# NORMAL MOVEMENT: Drift forward if no route and not selected
+	global_transform.origin += -global_transform.basis.z * speed * delta
 
 
-# 3. THE JUDGE: Grading the final result
+# =====================================================
+# 3. RADAR CONTROLS (Called by radar.gd)
+# =====================================================
+func set_radar_selected(value: bool) -> void:
+	radar_selected = value
+	print(name, " radar selected = ", radar_selected)
+	
+func start_route(points: Array[Vector3]) -> void:
+	path_points.clear()
+	for point in points:
+		path_points.append(point)
+
+	if path_points.is_empty():
+		following_route = false
+		return
+
+	following_route = true
+	radar_selected = false
+	has_finished_voyage = false # Reset in case they are re-routed
+
+	print("Starting route for ", name, " with ", points.size(), " points.")
+	
+func resume_normal_movement() -> void:
+	following_route = false
+	radar_selected = false
+	print(name, " finished route and resumed normal movement.")
+	
+	# THE TRIGGER: When the route finishes, automatically grade the voyage!
+	if not has_finished_voyage:
+		has_finished_voyage = true
+		grade_voyage(target_final_destination) # Assumes they landed correctly for testing
+
+
+# =====================================================
+# 4. THE JUDGE (Validation)
+# =====================================================
 func grade_voyage(port_arrived_at: String) -> bool:
 	print("\n--- GRADING VOYAGE FOR ", hull_type.to_upper(), " [", numerical_mark, "] ---")
 	
@@ -106,9 +154,3 @@ func grade_voyage(port_arrived_at: String) -> bool:
 		
 	print("SUCCESS: Route was perfect!")
 	return true
-
-
-# 4. THE CONSEQUENCE: Ready for when you want to add crashing
-func sink_ship(reason: String) -> void:
-	print("DISASTER: ", reason)
-	set_physics_process(false)
