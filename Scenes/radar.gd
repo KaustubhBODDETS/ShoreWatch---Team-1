@@ -181,7 +181,33 @@ func ship_marker_clicked(ship: Node3D) -> void:
 		var player = get_tree().get_root().find_child("player", true, false)
 		if player and player.has_method("capture_mouse"):
 			player.capture_mouse()
-	
+
+func view_ship(ship: Node3D) -> void:
+	# Left-click: full existing flow (select ship + jump to lighthouse view).
+	ship_marker_clicked(ship)
+
+func route_ship(ship: Node3D) -> void:
+	# Right-click: select the ship for route-drawing only, no lighthouse jump.
+	if selected_ship == ship:
+		return
+
+	if active_routes.has(ship):
+		print("Ship already has a route.")
+
+	if selected_ship != null:
+		deselect_ship()
+
+	selected_ship = ship
+	var marker = ship_markers_map[ship]
+
+	if marker.has_method("set_selected"):
+		marker.set_selected(true)
+
+	if ship.has_method("set_radar_selected"):
+		ship.set_radar_selected(true)
+
+	print("SELECTED FOR ROUTING: ", ship.name)
+	update_route_visual()
 	
 func deselect_ship() -> void:
 	if selected_ship != null:

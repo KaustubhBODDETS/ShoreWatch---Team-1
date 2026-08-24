@@ -10,7 +10,7 @@ data = PackedVector3Array(-0.0896, -0.097399995, -0.9946, -0.17909999, -0.097399
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
 script = ExtResource("2_d2tm0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube" parent_id_path=PackedInt32Array(1876401879) index="0" unique_id=1207198002]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" parent_id_path=PackedInt32Array(366512168) index="0" unique_id=1207198002]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=1354060145]
 shape = SubResource("ConcavePolygonShape3D_d2tm0")
