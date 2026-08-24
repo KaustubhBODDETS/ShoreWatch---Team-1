@@ -1,5 +1,4 @@
 extends Node3D
-
 @export var sensitivity: float = 0.003
 @export var pitch_limit: float = 60.0
 @export var min_fov: float = 10.0   # Max zoom-in (telescope view)
@@ -23,7 +22,6 @@ func _ready() -> void:
 		camera.current = false
 	if spotlight:
 		spotlight.visible = false
-
 
 func activate() -> void:
 	active = true
@@ -73,7 +71,6 @@ func aim_at_ship(target_ship: Node3D) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not active:
 		return
-
 	# --- MOUSE LOOK LOGIC ---
 	if event is InputEventMouseMotion:
 		yaw -= event.relative.x * sensitivity

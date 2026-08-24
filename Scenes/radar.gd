@@ -215,7 +215,6 @@ func route_ship(ship: Node3D) -> void:
 
 	print("SELECTED FOR ROUTING: ", ship.name)
 	update_route_visual()
-
 	
 func deselect_ship() -> void:
 	if selected_ship != null:
