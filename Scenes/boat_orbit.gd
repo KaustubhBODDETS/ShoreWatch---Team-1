@@ -17,7 +17,7 @@ extends Node3D
 @export var zoom_step: float = 1.0
 @export var sensitivity: float = 0.01
 @export var pitch_max: float = 80.0  # degrees, how far you can look down from above
-@export var height_offset: float = 8.0  # how far above the boat's origin the orbit center sits
+@export var height_offset: float = 10.0  # how far above the boat's origin the orbit center sits
 @export var light_aim_distance: float = 50.0
 
 var yaw: float = 0.0
@@ -91,11 +91,8 @@ func _update_camera_transform() -> void:
 
 func _update_cursor_light() -> void:
 	var mouse_pos = get_viewport().get_mouse_position()
-
 	var dir = camera.project_ray_normal(mouse_pos)
-
 	var look_target = cursor_light.global_position + dir * light_aim_distance
-
 	cursor_light.look_at(look_target, Vector3.UP)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -116,5 +113,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		yaw -= event.relative.x * sensitivity
 		pitch = clamp(pitch + event.relative.y * sensitivity, _min_pitch(), deg_to_rad(pitch_max))
 
+	# This is where your Escape key press gets registered and closes the view!
 	if event.is_action_pressed("ui_cancel"):
 		deactivate()

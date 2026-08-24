@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cb7ti36x88l3r" path="res://Scenes/ShoreWatch_Lighthouse_Final(kinda).glb" id="1_o06y3"]
 [ext_resource type="Script" uid="uid://d1gcrcek3qbcy" path="res://Scenes/player.gd" id="2_o06y3"]
 [ext_resource type="Shader" uid="uid://jtet8c74hym0" path="res://shader/pixelart_stylizer.gdshader" id="4_5v1tr"]
-[ext_resource type="PackedScene" uid="uid://djkdhf6wje4mu" path="res://Scenes/sailboat.glb" id="5_0fj1v"]
+[ext_resource type="Script" uid="uid://djkn2nan37tfd" path="res://Scenes/eyepiece_monitor.gd" id="8_hgpy0"]
 [ext_resource type="Script" uid="uid://cwqd6f1qxl21s" path="res://Scenes/lighthouse_view.gd" id="8_k7acu"]
 [ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/spawner.gd" id="9_0fj1v"]
 [ext_resource type="Script" uid="uid://dnwt145r2c0gi" path="res://Scenes/boat_orbit.gd" id="9_5v1tr"]
@@ -14,18 +14,62 @@
 [ext_resource type="Script" uid="uid://wvd4tmuk070v" path="res://Scenes/manual_window.gd" id="11_ikia7"]
 [ext_resource type="PackedScene" uid="uid://btv23p6g43vcr" path="res://Scenes/rowboat.tscn" id="12_kn0ld"]
 [ext_resource type="PackedScene" uid="uid://byyjrjn6yenc" path="res://Scenes/RADAR.tscn" id="15_kn0ld"]
+[ext_resource type="Texture2D" uid="uid://l0s04nycxbuh" path="res://Images/Manual_Introduction.png" id="15_yq1aw"]
+[ext_resource type="Texture2D" uid="uid://d2rocim0eltmu" path="res://Images/Manual_BasicRules.png" id="16_pyn1s"]
+[ext_resource type="Texture2D" uid="uid://dd4aluj51aimy" path="res://Images/Manual_Destination.png" id="17_no8kt"]
+[ext_resource type="Texture2D" uid="uid://doje2gjeiqjim" path="res://Images/Manual_Numbers.png" id="18_xbk3s"]
+[ext_resource type="Texture2D" uid="uid://6fdy1lyo2c6x" path="res://Images/Manual_Flags.png" id="19_i4fjy"]
+[ext_resource type="Texture2D" uid="uid://bbdkul3c35vgo" path="res://Images/Manual_8.png" id="20_pt3ps"]
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="test_nigga"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg35f"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yp4wr"]
+render_priority = 0
+shader = ExtResource("1_5ukr8")
+shader_parameter/out_color = Color(0, 0.3321586, 0.58501047, 1)
+shader_parameter/amount = 0.60000002198023
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ra47u"]
+material = SubResource("ShaderMaterial_yp4wr")
+size = Vector2(200, 200)
+subdivide_width = 100
+subdivide_depth = 100
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0ngr"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_r5xtw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1qnfl"]
+render_priority = -128
+shader = ExtResource("4_5v1tr")
+shader_parameter/vignette_strength = 0.9
+shader_parameter/saturation = 0.8
+shader_parameter/color_tint = Color(0.92, 1, 0.94, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_urrcd"]
+flip_faces = true
+size = Vector2(10, 10)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_decfu"]
+height = 1.449707
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k7acu"]
+height = 0.5
+radius = 1.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5t2i"]
+bg_color = Color(0.86036915, 0.8603692, 0.8603691, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yq1aw"]
 sky_top_color = Color(0.17655286, 0.21884465, 0.27518398, 1)
 sky_horizon_color = Color(0.19351676, 0.1982162, 0.20762596, 1)
 ground_bottom_color = Color(0, 0, 0, 1)
 ground_horizon_color = Color(0.81922764, 0.81922776, 0.8192278, 1)
 
 [sub_resource type="Sky" id="Sky_kry3j"]
-sky_material = SubResource("ProceduralSkyMaterial_rg35f")
+sky_material = SubResource("ProceduralSkyMaterial_yq1aw")
 
-[sub_resource type="Environment" id="Environment_jb71e"]
+[sub_resource type="Environment" id="Environment_pyn1s"]
 background_mode = 2
 sky = SubResource("Sky_kry3j")
 tonemap_mode = 3
@@ -99,61 +143,16 @@ tracks/1/keys = {
 "values": [Color(0, 0, 0, 1)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_5i20n"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_no8kt"]
 _data = {
 &"Cycle": SubResource("Animation_jjvhh"),
 &"RESET": SubResource("Animation_kry3j")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_yp4wr"]
-render_priority = 0
-shader = ExtResource("1_5ukr8")
-shader_parameter/out_color = Color(0, 0.3321586, 0.58501047, 1)
-shader_parameter/amount = 0.60000002198023
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_ra47u"]
-material = SubResource("ShaderMaterial_yp4wr")
-size = Vector2(200, 200)
-subdivide_width = 100
-subdivide_depth = 100
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_e0ngr"]
-size = Vector3(200, 1, 200)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_r5xtw"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1qnfl"]
-render_priority = -128
-shader = ExtResource("4_5v1tr")
-shader_parameter/vignette_strength = 0.9
-shader_parameter/saturation = 0.8
-shader_parameter/color_tint = Color(0.92, 1, 0.94, 1)
-
-[sub_resource type="QuadMesh" id="QuadMesh_urrcd"]
-flip_faces = true
-size = Vector2(10, 10)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_decfu"]
-height = 1.449707
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_k7acu"]
-height = 0.5
-radius = 1.5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5t2i"]
-bg_color = Color(0.86036915, 0.8603692, 0.8603691, 1)
-
 [node name="Gameplay" type="Node3D" unique_id=1990958158]
 
 [node name="ShoreWatch_Lighthouse_Final(kinda)" parent="." unique_id=1614761069 instance=ExtResource("1_o06y3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1271713500]
-environment = SubResource("Environment_jb71e")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment" unique_id=441992504]
-libraries/ = SubResource("AnimationLibrary_5i20n")
-autoplay = &"Cycle"
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=1827899870]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.08922577, 0.2235012, -0.03160858)
@@ -195,18 +194,6 @@ mesh = SubResource("QuadMesh_urrcd")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2824541, 0)
 shape = SubResource("CapsuleShape3D_decfu")
 
-[node name="sailboat" parent="." unique_id=1139792521 instance=ExtResource("5_0fj1v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, -54.04599, 0)
-
-[node name="StaticBody3D" parent="sailboat/Cube" parent_id_path=PackedInt32Array(1139792521, 436396434) index="0" unique_id=142644621 groups=["ship"]]
-
-[node name="AnimationPlayer" parent="sailboat" index="1" unique_id=1505624400]
-autoplay = &"CubeAction"
-
-[node name="ShipNumber" type="Label3D" parent="sailboat" unique_id=1324004520]
-transform = Transform3D(0.001256723, 0, -0.99999917, 0, 1, 0, 0.99999917, 0, 0.001256723, -5.6651163, 3.602417, -5.466614)
-pixel_size = 0.055
-
 [node name="LighthouseViewPivot" type="Node3D" parent="." unique_id=147068777 groups=["lighthouse_view"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 43, 0)
 script = ExtResource("8_k7acu")
@@ -226,6 +213,7 @@ target_position = Vector3(0, 0, -200)
 [node name="EyepieceMonitor" type="StaticBody3D" parent="." unique_id=612234026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.39719, 0)
 collision_mask = 0
+script = ExtResource("8_hgpy0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EyepieceMonitor" unique_id=357690419]
 shape = SubResource("CylinderShape3D_k7acu")
@@ -245,6 +233,7 @@ spot_angle = 25.0
 [node name="ShipSpawner" type="Node3D" parent="." unique_id=134971667]
 script = ExtResource("9_0fj1v")
 ship_scenes = Array[PackedScene]([ExtResource("10_ikia7"), ExtResource("11_e0ngr"), ExtResource("12_kn0ld")])
+spawn_interval = 1.0
 
 [node name="BoatUI" type="CanvasLayer" parent="." unique_id=1453702081 groups=["boat_ui"]]
 script = ExtResource("11_7yui6")
@@ -258,27 +247,60 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ManualWindow" type="Panel" parent="BoatUI/Control" unique_id=2028783086]
+[node name="ManualWindow" type="Panel" parent="BoatUI/Control" unique_id=2028783086 node_paths=PackedStringArray("tab_buttons")]
 layout_mode = 0
 offset_right = 75.0
 offset_bottom = 100.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_c5t2i")
 script = ExtResource("11_ikia7")
+pages = Array[Texture2D]([ExtResource("15_yq1aw"), ExtResource("16_pyn1s"), ExtResource("17_no8kt"), ExtResource("18_xbk3s"), ExtResource("19_i4fjy")])
+tab_buttons = [NodePath("Introduction_Button"), NodePath("Basic_Rules_Button"), NodePath("Destination_Button"), NodePath("Numbers_Button"), NodePath("Flags_Button")]
 
-[node name="MarginContainer" type="MarginContainer" parent="BoatUI/Control/ManualWindow" unique_id=1493259429]
+[node name="PageDisplay" type="TextureRect" parent="BoatUI/Control/ManualWindow" unique_id=1623129149]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+texture = ExtResource("20_pt3ps")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="BoatUI/Control/ManualWindow/MarginContainer" unique_id=293545092]
-layout_mode = 2
+[node name="Introduction_Button" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=2058506295]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 82.0
+offset_bottom = 18.0
 
-[node name="TitleLabel" type="Label" parent="BoatUI/Control/ManualWindow/MarginContainer/VBoxContainer" unique_id=1619870414]
-layout_mode = 2
+[node name="Basic_Rules_Button" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=551366974]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 2.0
+offset_right = 162.0
+offset_bottom = 18.0
 
-[node name="BodyLabel" type="Label" parent="BoatUI/Control/ManualWindow/MarginContainer/VBoxContainer" unique_id=1328129171]
-layout_mode = 2
+[node name="Destination_Button" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=23155201]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 2.0
+offset_right = 242.0
+offset_bottom = 18.0
 
-[node name="Radar" parent="." unique_id=11329892 instance=ExtResource("15_kn0ld")]
+[node name="Numbers_Button" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=71998912]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 2.0
+offset_right = 322.0
+offset_bottom = 18.0
 
-[editable path="sailboat"]
+[node name="Flags_Button" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=205895729]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 2.0
+offset_right = 402.0
+offset_bottom = 18.0
+
+[node name="Radar" parent="BoatUI" unique_id=11329892 groups=["radar_ui"] instance=ExtResource("15_kn0ld")]
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1566515355]
+environment = SubResource("Environment_pyn1s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment" unique_id=2016241364]
+libraries/ = SubResource("AnimationLibrary_no8kt")
+autoplay = &"Cycle"
