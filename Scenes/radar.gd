@@ -1,6 +1,6 @@
 extends Control
 
-@export var radar_range: float = 200.0
+@export var radar_range: float = 50.0
 @export var marker_scene: PackedScene
 @export var radar_radius_ratio: float = 0.385
 
