@@ -296,7 +296,7 @@ offset_top = 2.0
 offset_right = 402.0
 offset_bottom = 18.0
 
-[node name="Radar" parent="BoatUI" unique_id=11329892 groups=["radar_ui"] instance=ExtResource("15_kn0ld")]
+[node name="Radar" parent="BoatUI" unique_id=11329892 instance=ExtResource("15_kn0ld")]
 visible = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1566515355]
