@@ -4,27 +4,47 @@
 [ext_resource type="Script" uid="uid://dw1d3upecmjtg" path="res://Scenes/sail_boat.gd" id="2_28ruk"]
 [ext_resource type="FontFile" uid="uid://dx23auiwl52ei" path="res://fonts/Black Goth - Reguler.otf" id="3_28ruk"]
 
+[sub_resource type="FontVariation" id="FontVariation_28ruk"]
+base_font = ExtResource("3_28ruk")
+spacing_glyph = 6
+
 [node name="sailboat" unique_id=556923698 instance=ExtResource("1_qe5jn")]
 transform = Transform3D(0.99382925, 0.110921, 0, -0.110921, 0.99382925, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("2_28ruk")
 
 [node name="Cube" parent="." index="0" unique_id=378696745]
-transform = Transform3D(4.901417, -0.9627332, -0.7411596, 0.95188177, 4.9024754, -0.8156786, 0.2646348, 0.19718158, 16.66131, 0.20791458, 1.3988162, -0.0040393462)
+transform = Transform3D(4.9999995, 0, 0, 0, 5, 0, 0, 0, 16.697721, 0, 0, 0)
 
 [node name="ShipNumber" type="Label3D" parent="Cube" index="0" unique_id=646984551]
-transform = Transform3D(-0.039408278, -0.0009059742, 0.16762406, -0.009956821, 0.199743, -0.0017556464, -0.04575051, -0.0038948911, -0.10875384, 0.37815425, 1.4251981, -1.1616292)
+transform = Transform3D(0.061198756, -1.8626451e-09, 0, -4.656613e-10, 0.19978394, 0, 0, 0, 0.19982167, -0.19017056, 1.6029531, 0.97235084)
 pixel_size = 0.04
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(1, 1, 1, 1)
-font = ExtResource("3_28ruk")
+text = "HEYY"
+font = SubResource("FontVariation_28ruk")
 
 [node name="LabelSpawns" type="Node3D" parent="Cube" index="2" unique_id=1203016793]
 
 [node name="OnStripe" type="Marker3D" parent="Cube/LabelSpawns" index="0" unique_id=1485051861]
-transform = Transform3D(0.8007636, 0.14837286, 0.58031297, -0.15632941, 0.987025, -0.036643706, -0.57822037, -0.061377037, 0.8135688, 0.67, 0.465, 0.902)
+transform = Transform3D(0.8332395, 0.07726472, 0.5474871, -0.05046071, 0.9966823, -0.06385999, -0.5506048, 0.025584076, 0.83437383, 0.6642489, 0.46435827, 0.9020004)
 
-[node name="OnFront" type="Marker3D" parent="Cube/LabelSpawns" index="1" unique_id=748066085]
-transform = Transform3D(-0.6444227, -0.09997755, 0.75810546, -0.16331975, 0.9865346, -0.008726535, -0.7470248, -0.12943716, -0.65207356, 0.378, 1.425, -1.162)
+[node name="OnBack" type="Marker3D" parent="Cube/LabelSpawns" index="1" unique_id=1825195437]
+transform = Transform3D(1, 7.609e-09, 0, -7.609e-09, 1, 0, 0, 0, 1, -0.19017044, 1.6029521, 0.97302204)
+
+[node name="OnFront" type="Marker3D" parent="Cube/LabelSpawns" index="2" unique_id=748066085]
+transform = Transform3D(-0.8461565, -0.24043074, 0.47561774, -0.27059674, 0.96267855, 0.005235964, -0.45912588, -0.124270156, -0.8796365, 0.362, 1.423, -1.162)
+
+[node name="OnFrontest" type="Marker3D" parent="Cube/LabelSpawns" index="3" unique_id=1055950524]
+transform = Transform3D(-0.8461565, -0.24043074, 0.47561774, -0.27059674, 0.96267855, 0.005235964, -0.45912588, -0.124270156, -0.8796365, 0.068450585, 1.3301373, -1.2354867)
+
+[node name="OnFront2" type="Marker3D" parent="Cube/LabelSpawns" index="4" unique_id=1748173584]
+transform = Transform3D(-0.8461565, -0.24043074, 0.47561774, -0.27059674, 0.96267855, 0.005235964, -0.45912588, -0.124270156, -0.8796365, -0.851292, 1.5291641, 0.78307545)
+
+[node name="OnDeck" type="Marker3D" parent="Cube/LabelSpawns" index="5" unique_id=1660807242]
+transform = Transform3D(-0.99991894, 0.012241294, 0.003490507, 0.012216702, 0.999901, -0.00698126, -0.0035756207, -0.006938052, -0.99996954, 0.383, 1.236, 0.453)
+
+[node name="OnMiddle" type="Marker3D" parent="Cube/LabelSpawns" index="6" unique_id=1176373492]
+transform = Transform3D(-4.3711385e-08, 0, -1, 0, 1, 0, 0.99999994, 0, -4.371139e-08, -1.004, 0.79, -0.159)
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1239319748]
 autoplay = &"CubeAction"

@@ -125,22 +125,12 @@ func _spawn_single_boat() -> void:
 	look_target.y = final_spawn_pos.y 
 	boat.look_at(look_target, Vector3.UP)
 
-	boat.add_to_group("ship")
-
-
-	# =================================================
-	# FIND STATIC BODY
-	# =================================================
-
-	var body = boat.find_child(
-		"StaticBody3D",
-		true,
-		false
-	)
-
-	if body == null:
+	var body = boat.find_child("StaticBody3D", true, false)
+	if body:
+		body.add_to_group("ship")
+		body.set_meta("boat_root", boat)
+	else:
 		push_warning("No StaticBody3D found on spawned ship!")
-
 
 	# =================================================
 	# AUTO-DETECT HULL TYPE

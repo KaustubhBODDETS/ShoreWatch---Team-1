@@ -175,6 +175,12 @@ func ship_marker_clicked(ship: Node3D) -> void:
 	var lighthouse = get_tree().get_first_node_in_group("lighthouse_view")
 	if lighthouse and lighthouse.has_method("aim_at_ship"):
 		lighthouse.aim_at_ship(ship)
+	else:
+		push_warning("lighthouse_view group node not found -- returning control to player instead of freezing.")
+		ViewManager.return_to_player()
+		var player = get_tree().get_root().find_child("player", true, false)
+		if player and player.has_method("capture_mouse"):
+			player.capture_mouse()
 	
 	
 func deselect_ship() -> void:
