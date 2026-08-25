@@ -5,7 +5,7 @@ extends Node3D
 @export var spawn_radius: float = 300.0
 @export var min_spawn_distance: float = 50.0
 @export var boat_count: int = 1
-@export var spawn_interval: float = 5.0 # Changed to 30s to prevent swarming
+@export var spawn_interval: float = 15 # Changed to 30s to prevent swarming
 @export var spawn_height_offset: float = 5.0 # Height above the sea level
 
 
@@ -106,12 +106,17 @@ func _spawn_single_boat() -> void:
 	look_target.y = final_spawn_pos.y 
 	boat.look_at(look_target, Vector3.UP)
 
+	# --- FIX: GIVE THE ROOT BOAT ITS GROUP BACK FOR THE RADAR ---
+	boat.add_to_group("ship")
+
 	var body = boat.find_child("StaticBody3D", true, false)
 	if body:
-		body.add_to_group("ship")
+		# --- FIX: GIVE THE COLLIDER A DIFFERENT GROUP FOR THE RAYCAST ---
+		body.add_to_group("ship_body")
 		body.set_meta("boat_root", boat)
 	else:
 		push_warning("No StaticBody3D found on spawned ship!")
+
 
 	# =================================================
 	# AUTO-DETECT HULL TYPE
@@ -124,6 +129,7 @@ func _spawn_single_boat() -> void:
 	elif "rowboat" in scene_path:
 		detected_hull = "Rowboat"
 
+
 	# =================================================
 	# RANDOM SHIP DATA
 	# =================================================
@@ -135,6 +141,7 @@ func _spawn_single_boat() -> void:
 	var chosen_stripe = valid_stripes.pick_random()
 	var chosen_flag = valid_flags.pick_random()
 
+
 	# =================================================
 	# STORE DATA ON SHIP
 	# =================================================
@@ -144,9 +151,9 @@ func _spawn_single_boat() -> void:
 	boat.set("flag_type", chosen_flag)
 
 	# --- NEW CODE: CALCULATE ROUTE IMMEDIATELY ---
-	# The brain now runs its logic right after getting its randomized traits
 	if boat.has_method("calculate_route_requirements"):
 		boat.calculate_route_requirements()
+
 
 	# =================================================
 	# DETERMINE STRIPE COLOR
@@ -157,6 +164,7 @@ func _spawn_single_boat() -> void:
 		"X": stripe_color_value = Color.GREEN
 		"Y": stripe_color_value = Color.YELLOW
 		"Z": stripe_color_value = Color.ORANGE
+
 
 	# =================================================
 	# FIND AND CHANGE STRIPE MATERIAL
@@ -184,11 +192,13 @@ func _spawn_single_boat() -> void:
 				mesh.set_surface_override_material(surface, stripe_material)
 				break
 
+
 	# =================================================
 	# WARNING IF STRIPE WASN'T FOUND
 	# =================================================
 	if not stripe_found:
 		push_warning("Ship_Stripe_1.tres was not found on " + boat.name)
+
 
 	# =================================================
 	# SET NUMBER PLATE & RANDOMIZE LOCATION
