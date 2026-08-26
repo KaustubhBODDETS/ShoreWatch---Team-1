@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://btv23p6g43vcr" path="res://Scenes/rowboat.tscn" id="12_kn0ld"]
 [ext_resource type="Texture2D" uid="uid://kfgxjdroiaiw" path="res://Images/petrol_icon.png" id="14_kn0ld"]
 [ext_resource type="Texture2D" uid="uid://db3dgkgbvmtkq" path="res://Images/cargo_icon.png" id="15_hgpy0"]
+[ext_resource type="Script" uid="uid://c1yi2f4blai3b" path="res://Scenes/score_manager.gd" id="16_hgpy0"]
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="test_nigga"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yp4wr"]
@@ -290,3 +291,6 @@ mesh = SubResource("BoxMesh_nkxsg")
 [node name="Bay Harbour" type="MeshInstance3D" parent="." unique_id=28229478 groups=["final_destination"]]
 transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, -413.93982, 0, -2.368164)
 mesh = SubResource("BoxMesh_r5vjg")
+
+[node name="ScoreManager" type="Node" parent="." unique_id=1517138109 groups=["score_manager"]]
+script = ExtResource("16_hgpy0")

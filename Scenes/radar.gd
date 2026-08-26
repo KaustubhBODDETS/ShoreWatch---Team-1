@@ -569,6 +569,9 @@ func check_final_destinations(ship: Node3D) -> void:
 				print("REACHED DESTINATION: ", dest_name)
 				print("********************************")
 				
+				if ship.has_method("grade_voyage"):
+					ship.grade_voyage(dest_name)
+				
 				# --- OPTIONAL ---
 				# If you want the ship to automatically stop moving 
 				# when it hits the final destination, you can trigger 

@@ -5,7 +5,7 @@ extends Node3D
 @export var spawn_radius: float = 300.0
 @export var min_spawn_distance: float = 50.0
 @export var boat_count: int = 1
-@export var spawn_interval: float = 15 # Changed to 30s to prevent swarming
+@export var spawn_interval: float = 150 # Changed to 30s to prevent swarming
 @export var flag_textures: Array[Texture2D] = []  # order must match valid_flags: White, Petrol, Cargo
 
 

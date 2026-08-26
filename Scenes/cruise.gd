@@ -1,13 +1,14 @@
 extends Node3D
 
 signal route_completed(ship: Node3D)
+const BASE_POINTS: int = 100
 
 # --- MANUAL DATA ---
 @export var hull_type: String = "Cruise" 
 @export var stripe_color: String
 @export var numerical_mark: String
 @export var flag_type: String
-@export var speed: float = 2
+@export var speed: float = 10
 
 # --- CAMERA / ORBIT SETTINGS ---
 @export var orbit_inner_radius: float = 20.0
@@ -21,6 +22,7 @@ var mandatory_waypoints: Array[String] = []
 var valid_flag_options: Array[String] = []
 var visited_locations: Array[String] = []
 var has_finished_voyage: bool = false
+var has_been_scored: bool = false
 
 # --- RADAR MOVEMENT VARIABLES ---
 var path_points: Array[Vector3] = []
@@ -40,17 +42,17 @@ func calculate_route_requirements() -> void:
 	elif hull_type == "Cruise" and stripe_color == "X": target_final_destination = "Bay Harbour"
 
 	match numerical_mark:
-		"911": mandatory_waypoints = ["Pirate Area", "Sea Gates"]
-		"108": mandatory_waypoints = ["Storm", "Refuelling Dock"]
-		"+91": mandatory_waypoints = ["Short Islands", "Refuelling Dock"]
-		"18": mandatory_waypoints = ["Short Islands", "Storm"]
-		"420": mandatory_waypoints = ["Short Islands", "Sea Gates"]
+		"911": mandatory_waypoints = ["Sea Gates"]
+		"108": mandatory_waypoints = ["Refuelling Dock"]
+		"+91": mandatory_waypoints = ["Refuelling Dock"]
+		"18": mandatory_waypoints = []
+		"420": mandatory_waypoints = ["Sea Gates"]
 
 	var flag_opts: Array[String] = []
 	match flag_type:
-		"White": flag_opts = ["Pirate Area", "Short Islands"]
+		"White": flag_opts = []
 		"Petrol": flag_opts = ["Sea Gates", "Refuelling Dock"]
-		"Cargo": flag_opts = ["Sea Gates", "Storm"]
+		"Cargo": flag_opts = ["Sea Gates",]
 
 	for opt in flag_opts:
 		if not mandatory_waypoints.has(opt):
@@ -124,39 +126,79 @@ func resume_normal_movement() -> void:
 	print(name, " finished route and resumed normal movement.")
 	
 	# THE TRIGGER: When the route finishes, automatically grade the voyage!
-	if not has_finished_voyage:
-		has_finished_voyage = true
-		grade_voyage(target_final_destination) # Assumes they landed correctly for testing
+	 # Assumes they landed correctly for testing
 
 
 # =====================================================
 # 4. THE JUDGE (Validation)
 # =====================================================
 func grade_voyage(port_arrived_at: String) -> bool:
+
+	# Prevent scoring the same ship twice
+	if has_been_scored:
+		return false
+
+
 	print("\n--- GRADING VOYAGE FOR ", hull_type.to_upper(), " [", numerical_mark, "] ---")
-	
+
+
+	# =========================================
+	# 1. CHECK CORRECT FINAL DESTINATION
+	# =========================================
 	if port_arrived_at != target_final_destination:
-		push_error("FAILED: Arrived at " + port_arrived_at + " but needed " + target_final_destination)
+
+		print("FAILED!")
+		print("Wrong final destination.")
+		print("Arrived at: ", port_arrived_at)
+		print("Needed: ", target_final_destination)
+
 		return false
-		
-	if visited_locations.size() != 3:
-		push_error("FAILED: Visited " + str(visited_locations.size()) + " zones. Must be exactly 3.")
-		return false
-		
+
+
+	# =========================================
+	# 2. CHECK ALL REQUIRED MID DESTINATIONS
+	# =========================================
 	for req in mandatory_waypoints:
+
 		if not visited_locations.has(req):
-			push_error("FAILED: Missed mandatory plate zone: " + req)
+
+			print("FAILED!")
+			print("Missed required destination: ", req)
+
 			return false
-			
-	var met_flag = false
+
+
+	# =========================================
+	# 3. CHECK FLAG REQUIREMENTS
+	# =========================================
 	for opt in valid_flag_options:
-		if visited_locations.has(opt):
-			met_flag = true
-			break
-			
-	if not met_flag and valid_flag_options.size() > 0:
-		push_error("FAILED: Did not visit a valid flag zone.")
-		return false
-		
-	print("SUCCESS: Route was perfect!")
+
+		if not visited_locations.has(opt):
+
+			print("FAILED!")
+			print("Missed required flag destination: ", opt)
+
+			return false
+
+
+	# =========================================
+	# 4. SUCCESS - GIVE BASE POINTS
+	# =========================================
+	has_been_scored = true
+	has_finished_voyage = true
+
+	var score_manager = get_tree().get_first_node_in_group("score_manager")
+
+	if score_manager:
+		score_manager.add_points(BASE_POINTS)
+	else:
+		push_warning("ScoreManager not found!")
+
+
+	print("================================")
+	print("VOYAGE SUCCESS!")
+	print("SHIP: ", name)
+	print("POINTS AWARDED: ", BASE_POINTS)
+	print("================================")
+
 	return true
