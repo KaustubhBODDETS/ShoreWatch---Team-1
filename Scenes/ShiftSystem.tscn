@@ -33,6 +33,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="DayStartLabel" type="Label" parent="DayStart" unique_id=18761322]
 layout_mode = 1
@@ -59,6 +60,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="ShiftEndLabel" type="Label" parent="ShiftEnd" unique_id=1798376080]
 layout_mode = 1

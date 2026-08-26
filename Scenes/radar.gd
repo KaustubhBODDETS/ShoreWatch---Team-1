@@ -517,8 +517,8 @@ func check_ship_zones(ship: Node3D) -> void:
 		# --- THE SCALE MATH ---
 		# Godot's default cylinder/sphere meshes have a base radius of 0.5.
 		# If you set scale.x to 100, the actual world radius is 50.
-		# If your mesh is custom, you might just need `zone_node.scale.x`.
-		var zone_radius = zone_node.scale.x / 2.0 
+		# If your mesh is custom, you might just need zone_node.scale.x.
+		var zone_radius = zone_node.scale.x 
 		
 		var ship_pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
 		var zone_pos_2d = Vector2(zone_center.x, zone_center.z)
@@ -563,11 +563,11 @@ func check_final_destinations(ship: Node3D) -> void:
 			if not ship.visited_locations.has(dest_name):
 				ship.visited_locations.append(dest_name)
 				
-				print("********************************")
+				print("************")
 				print("SUCCESS!")
 				print("SHIP: ", ship.name)
 				print("REACHED DESTINATION: ", dest_name)
-				print("********************************")
+				print("************")
 				
 				# --- OPTIONAL ---
 				# If you want the ship to automatically stop moving 
