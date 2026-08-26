@@ -106,13 +106,13 @@ Registry 18: The Refugee Ship
 Vessels marked with 18 carry displaced refugees of the outer. Route them immediately to the Short Islands to evacuate stranded families.
 
 Registry 420: The Smuggler Ship 
-Be wary when your light falls upon the number 420, for this is the number of thieves. They must attempt to go to the Short Islands to fence stolen goods in the shallows. However, the authorities are waiting. You are required by law to route them directly through the narrow passageway of the Sea Gates for a heavily armed inspection.", "The White Flag: The Diplomatic Vessel 
+Be wary when your light falls upon the number 420, for this is the number of thieves. They must attempt to go to the Short Islands to fence stolen goods in the shallows. However, the authorities are waiting. You are required by law to route them directly through the narrow passageway of the Sea Gates for a heavily armed inspection.", "Blank Icon: The Diplomatic Vessel 
  Route these peaceful envoys to the Pirate Area to parley for lost treasures, then through the Short Islands to aid the isolated locals.
 
-The Petrol Flag: The Fuel Vessel
+Petrol Icon: The Fuel Vessel
 Route these volatile and heavily regulated carriers through the Sea Gates for strict clearance and to the Refueling Dock to deposit their vital reserves.
 
-The Cargo Flag: The Freight Vessel 
+Cargo Icon: The Freight Vessel 
  Route these heavy freighters with valuable goods through the Sea Gates for mandatory customs and/or around the Storm to recover trapped cargo."])
 tab_buttons = [NodePath("Introduction_Button"), NodePath("Basic_Rules_Button"), NodePath("Destination_Button"), NodePath("Numbers_Button"), NodePath("Flags_Button")]
 
