@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://bhmd1j8q7vvqf"]
+
+[ext_resource type="Script" uid="uid://ca46ehrxxidml" path="res://Scenes/shift_system.gd" id="1_xaqo3"]
+[ext_resource type="FontFile" uid="uid://dx23auiwl52ei" path="res://fonts/Black Goth - Reguler.otf" id="2_opccu"]
+
+[node name="ShiftSystem" type="Control" unique_id=143499812]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_xaqo3")
+
+[node name="ClockLabel" type="Label" parent="." unique_id=734596211]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("2_opccu")
+theme_override_font_sizes/font_size = 80
+text = "DAY 1 - 00:00"
+
+[node name="DayStart" type="TextureRect" parent="." unique_id=1020897073]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DayStartLabel" type="Label" parent="DayStart" unique_id=18761322]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.5
+offset_top = -11.5
+offset_right = 26.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_opccu")
+theme_override_font_sizes/font_size = 80
+text = "Day - 1"
+
+[node name="ShiftEnd" type="TextureRect" parent="." unique_id=697686466]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShiftEndLabel" type="Label" parent="ShiftEnd" unique_id=1798376080]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -24.5
+offset_right = 44.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_opccu")
+theme_override_font_sizes/font_size = 80
+text = "Shift Ended
+"
+
+[node name="PauseMenu" type="ColorRect" parent="." unique_id=125714916]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1.8049032e-08, 0.103193216, 0.16531006, 0.5568628)
+
+[node name="MenuCenter" type="CenterContainer" parent="PauseMenu" unique_id=1781745564]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 200.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBox" type="VBoxContainer" parent="PauseMenu/MenuCenter" unique_id=1950729887]
+custom_minimum_size = Vector2(360, 430)
+layout_mode = 2
+
+[node name="MenuTitle" type="Label" parent="PauseMenu/MenuCenter/MenuBox" unique_id=188519124]
+custom_minimum_size = Vector2(280, 55)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_opccu")
+theme_override_font_sizes/font_size = 50
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="blank" type="Label" parent="PauseMenu/MenuCenter/MenuBox" unique_id=1988073959]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="PauseMenu/MenuCenter/MenuBox" unique_id=636889030]
+custom_minimum_size = Vector2(280, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Resume"
+
+[node name="Restart" type="Button" parent="PauseMenu/MenuCenter/MenuBox" unique_id=1419635712]
+custom_minimum_size = Vector2(280, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Restart"
+
+[node name="Controls" type="Button" parent="PauseMenu/MenuCenter/MenuBox" unique_id=1109291807]
+custom_minimum_size = Vector2(280, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Controls"
+
+[node name="Exit" type="Button" parent="PauseMenu/MenuCenter/MenuBox" unique_id=1798177740]
+custom_minimum_size = Vector2(280, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Exit"
+
+[node name="ControlsPanel" type="ColorRect" parent="PauseMenu" unique_id=1111691840]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ControlsLabel" type="Label" parent="PauseMenu/ControlsPanel" unique_id=231519745]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "control text"

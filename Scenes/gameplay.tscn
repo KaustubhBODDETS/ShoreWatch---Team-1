@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://brbnwvqnxj1b8" path="res://Scenes/world.tscn" id="1_hf1ha"]
 [ext_resource type="Script" uid="uid://ceafs7nlgacy2" path="res://Scenes/crosshair.gd" id="2_wbxth"]
 [ext_resource type="Script" uid="uid://fx5ins30ybhk" path="res://Scenes/boat_ui.gd" id="3_ltefv"]
+[ext_resource type="PackedScene" uid="uid://bhmd1j8q7vvqf" path="res://Scenes/ShiftSystem.tscn" id="3_rg35f"]
 [ext_resource type="Script" uid="uid://wvd4tmuk070v" path="res://Scenes/manual_window.gd" id="4_rg35f"]
 [ext_resource type="Texture2D" uid="uid://cbikvt7d7j7gd" path="res://Images/Manual_Introduction_Final.png" id="5_5h7oy"]
 [ext_resource type="Texture2D" uid="uid://vy34e2fpwfhk" path="res://Images/Manual_BasicRules_Final.png" id="6_ltefv"]
@@ -170,4 +171,7 @@ offset_bottom = 18.0
 
 [node name="Radar" parent="BoatUI" unique_id=11329892 instance=ExtResource("11_v2eey")]
 visible = false
-radar_radius_ratio = null
+
+[node name="ShiftSystem" parent="." unique_id=143499812 instance=ExtResource("3_rg35f")]
+custom_minimum_size = Vector2(1280, 960)
+layout_mode = 2

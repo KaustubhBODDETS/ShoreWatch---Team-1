@@ -7,7 +7,8 @@ extends Node3D
 @export var boat_count: int = 1
 @export var spawn_interval: float = 15 # Changed to 30s to prevent swarming
 @export var flag_textures: Array[Texture2D] = []  # order must match valid_flags: White, Petrol, Cargo
-
+var current_speed_multiplier: float = 1.0
+var spawn_timer: Timer
 
 func _ready() -> void:
 	randomize()
@@ -137,6 +138,9 @@ func _spawn_single_boat() -> void:
 	# --- GROUP ASSIGNMENTS ---
 	boat.add_to_group("ship")
 
+	if boat.has_method("set_speed_multiplier"):
+		boat.set_speed_multiplier(current_speed_multiplier)
+
 	var body = boat.find_child("StaticBody3D", true, false)
 	if body:
 		body.add_to_group("ship_body")
@@ -239,3 +243,11 @@ func _spawn_single_boat() -> void:
 			
 			label.position = random_marker.position
 			label.rotation = random_marker.rotation
+
+
+func set_ship_speed_multiplier(multiplier: float) -> void:
+	current_speed_multiplier = multiplier
+
+	for ship in get_tree().get_nodes_in_group("ship"):
+		if ship.has_method("set_speed_multiplier"):
+			ship.set_speed_multiplier(multiplier)
