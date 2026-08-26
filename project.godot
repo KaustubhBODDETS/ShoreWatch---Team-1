@@ -21,6 +21,7 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 [autoload]
 
 ViewManager="*uid://c7wauugmg20p2"
+BgmManager="*uid://bpfe03o4w40rw"
 
 [display]
 
