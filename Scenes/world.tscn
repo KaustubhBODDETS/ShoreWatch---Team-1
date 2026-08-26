@@ -200,7 +200,7 @@ spot_range = 250.0
 spot_angle = 2.0
 
 [node name="ShipRay" type="RayCast3D" parent="LighthouseViewPivot/LighthouseCamera" unique_id=1601344795]
-target_position = Vector3(0, 0, -200)
+target_position = Vector3(0, 0, -2000)
 
 [node name="EyepieceMonitor" type="StaticBody3D" parent="." unique_id=612234026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.39719, 0)

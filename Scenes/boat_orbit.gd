@@ -43,14 +43,19 @@ func activate(boat: Node3D) -> void:
 	pitch = deg_to_rad(20.0)  # start slightly above the horizon
 	current_radius = clamp((inner_radius + outer_radius) * 0.5, inner_radius, outer_radius)
 	global_position = _get_center()
-	camera.current = true
-	cursor_light.visible = true
+	
+	if camera:
+		camera.current = true
+	if cursor_light:
+		cursor_light.visible = true
+		
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	ViewManager.player_in_control = false
 
 	var ui = get_tree().get_first_node_in_group("boat_ui")
 	if ui:
 		ui.show_info(boat)
+		
 	_update_camera_transform()
 
 	var start_radius = zoom_start_radius
@@ -62,11 +67,20 @@ func activate(boat: Node3D) -> void:
 func deactivate() -> void:
 	active = false
 	target = null
-	cursor_light.visible = false
+	if cursor_light:
+		cursor_light.visible = false
+		
 	var ui = get_tree().get_first_node_in_group("boat_ui")
 	if ui:
 		ui.hide_info()
-	ViewManager.return_to_player()
+		
+	# --- FIX: ROUTE BACK TO TELESCOPE INSTEAD OF PLAYER ---
+	var lighthouse = get_tree().get_first_node_in_group("lighthouse_view")
+	if lighthouse and lighthouse.has_method("activate"):
+		lighthouse.activate()
+	else:
+		# Fallback just in case the lighthouse is missing
+		ViewManager.return_to_player()
 
 func _set_radius(r: float) -> void:
 	current_radius = r
@@ -86,10 +100,13 @@ func _update_camera_transform() -> void:
 		current_radius * sin(pitch),
 		current_radius * cos(pitch) * cos(yaw)
 	)
-	camera.position = pos
-	camera.look_at(global_position, Vector3.UP)
+	if camera:
+		camera.position = pos
+		camera.look_at(global_position, Vector3.UP)
 
 func _update_cursor_light() -> void:
+	if not cursor_light or not camera:
+		return
 	var mouse_pos = get_viewport().get_mouse_position()
 	var dir = camera.project_ray_normal(mouse_pos)
 	var look_target = cursor_light.global_position + dir * light_aim_distance
@@ -113,6 +130,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		yaw -= event.relative.x * sensitivity
 		pitch = clamp(pitch + event.relative.y * sensitivity, _min_pitch(), deg_to_rad(pitch_max))
 
-	# This is where your Escape key press gets registered and closes the view!
+	# --- FIX: PREVENT ESCAPE KEY FROM CASCADING ---
 	if event.is_action_pressed("ui_cancel"):
 		deactivate()
+		get_viewport().set_input_as_handled()

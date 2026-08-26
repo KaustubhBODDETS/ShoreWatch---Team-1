@@ -7,7 +7,7 @@ signal route_completed(ship: Node3D)
 @export var stripe_color: String
 @export var numerical_mark: String
 @export var flag_type: String
-@export var speed: float = 5.0
+@export var speed: float = 2
 
 # --- VALIDATION VARIABLES ---
 var target_final_destination: String = ""

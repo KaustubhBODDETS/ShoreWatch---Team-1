@@ -23,6 +23,10 @@ const MAX_ROUTE_POINTS := 3
 
 
 func _ready() -> void:
+	# --- ADD THESE TWO LINES SO THE TELESCOPE CAN FIND IT ---
+	if not is_in_group("radar_ui"):
+		add_to_group("radar_ui")
+
 	# Radius of the circular radar
 	radar_radius = min(size.x, size.y) * radar_radius_ratio
 
@@ -185,10 +189,28 @@ func ship_marker_clicked(ship: Node3D) -> void:
 # ==========================================
 # LEFT CLICK: LOOK THROUGH TELESCOPE
 # ==========================================
+# ==========================================
+# LEFT CLICK: LOOK THROUGH TELESCOPE
+# ==========================================
 func view_ship(ship: Node3D) -> void:
 	print("Radar caught Left Click: Switching to Telescope for ", ship.name)
-	ship_marker_clicked(ship)
 
+	# 1. Close the radar UI screen
+	self.visible = false
+	
+	# 2. Lock the mouse cursor back to the game window 
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+	# 3. Find the Lighthouse Telescope and aim it radially
+	var lighthouse = get_tree().get_first_node_in_group("lighthouse_view")
+	if lighthouse and lighthouse.has_method("aim_at_ship"):
+		lighthouse.aim_at_ship(ship)
+	else:
+		push_warning("lighthouse_view group node not found -- returning control to player.")
+		ViewManager.return_to_player()
+		var player = get_tree().get_root().find_child("player", true, false)
+		if player and player.has_method("capture_mouse"):
+			player.capture_mouse()
 
 # ==========================================
 # RIGHT CLICK: START DRAWING ROUTE
