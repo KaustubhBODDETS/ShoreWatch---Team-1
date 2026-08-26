@@ -7,7 +7,7 @@ signal route_completed(ship: Node3D)
 @export var stripe_color: String
 @export var numerical_mark: String
 @export var flag_type: String
-@export var speed: float = 2
+@export var speed: float = 2.0
 
 # --- CAMERA / ORBIT SETTINGS ---
 @export var orbit_inner_radius: float = 5.0
