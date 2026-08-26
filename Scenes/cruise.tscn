@@ -19,11 +19,11 @@ script = ExtResource("2_d2tm0")
 transform = Transform3D(0.99999976, 0, 0, 0, 0.7547095, -0.65605885, 0, 0.6560589, 0.75470936, 0, 5.84, 26.502)
 pixel_size = 0.02
 modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(1, 1, 1, 0)
+outline_modulate = Color(1, 1, 1, 1)
 text = "HEYY"
 font = SubResource("FontVariation_8g13e")
 
-[node name="Cube" parent="." index="1" unique_id=20614977]
+[node name="Cube" parent="." index="1" unique_id=1959925948]
 transform = Transform3D(-10.661046, 0, -2.2195886e-06, 0, 2.1534004, 0, 9.320182e-07, 0, -25.389133, 0, 8.418228, 0)
 surface_material_override/3 = ExtResource("3_ruh2p")
 

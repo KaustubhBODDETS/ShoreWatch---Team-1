@@ -39,6 +39,7 @@ lighthouse_view=""
 ship=""
 boat_orbit=""
 boat_ui=""
+score_manager=""
 
 [input]
 

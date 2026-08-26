@@ -8,28 +8,26 @@ extends Control
 @onready var radar_center: ColorRect = $RadarCenter
 @onready var route_drawer: Control = $RouteDrawer
 
-# ==========================================
-# WORLD ZONES (3D Coordinates)
-# ==========================================
-# Replace these Vector3 coordinates with the actual 3D locations in your ocean scene.
-
 
 var radar_radius: float
 var ship_markers_map: Dictionary = {}
 
 var selected_ship: Node3D = null
 
-# Route currently being drawn.
+# Route currently being drawn
 var current_route_points: Array[Vector2] = []
 
-# Routes currently being executed by ships.
+# Routes currently being executed by ships
 var active_routes: Dictionary = {}
 
 const MAX_ROUTE_POINTS := 3
 
 
+# =====================================================
+# READY
+# =====================================================
 func _ready() -> void:
-	# --- ADD THESE TWO LINES SO THE TELESCOPE CAN FIND IT ---
+	# Allow ships to find the radar
 	if not is_in_group("radar_ui"):
 		add_to_group("radar_ui")
 
@@ -43,8 +41,12 @@ func _ready() -> void:
 	)
 
 
+# =====================================================
+# CREATE SHIP MARKER
+# =====================================================
 func create_marker_for_ship(ship: Node3D) -> Control:
 	var marker = marker_scene.instantiate()
+
 	ship_markers.add_child(marker)
 	ship_markers_map[ship] = marker
 
@@ -60,7 +62,25 @@ func create_marker_for_ship(ship: Node3D) -> Control:
 	return marker
 
 
+# =====================================================
+# PROCESS
+# =====================================================
 func _process(_delta: float) -> void:
+
+	# Clean up deleted ships
+	for tracked_ship in ship_markers_map.keys():
+		if not is_instance_valid(tracked_ship):
+
+			if is_instance_valid(ship_markers_map[tracked_ship]):
+				ship_markers_map[tracked_ship].queue_free()
+
+			ship_markers_map.erase(tracked_ship)
+			active_routes.erase(tracked_ship)
+
+			if selected_ship == tracked_ship:
+				selected_ship = null
+
+
 	var ships = get_tree().get_nodes_in_group("ship")
 
 	for ship in ships:
@@ -71,21 +91,23 @@ func _process(_delta: float) -> void:
 			create_marker_for_ship(ship)
 
 		update_ship_marker(ship)
-		
-		# --- EXISTING DANGER CHECK ---
+
+		# Check mid destinations
 		check_ship_zones(ship)
-		
-		# --- NEW DESTINATION CHECK ---
+
+		# Check final destinations
 		check_final_destinations(ship)
 
 
+# =====================================================
+# UPDATE SHIP MARKER
+# =====================================================
 func update_ship_marker(ship: Node3D) -> void:
 	var marker = ship_markers_map[ship]
 
-	# =========================================
-	# SHIP POSITION IN WORLD
-	# =========================================
+	# Ship position in world
 	var relative_position = ship.global_position
+
 	var radar_vector = Vector2(
 		relative_position.x,
 		-relative_position.z
@@ -93,39 +115,34 @@ func update_ship_marker(ship: Node3D) -> void:
 
 	var distance = radar_vector.length()
 
-	# =========================================
-	# SHIP OUTSIDE RADAR RANGE
-	# =========================================
+	# Outside radar range
 	if distance > radar_range:
 		marker.visible = false
 		return
 	else:
 		marker.visible = true
 
-	# =========================================
-	# POSITION INSIDE RADAR
-	# =========================================
+	# Position inside radar
 	var normalized_distance = distance / radar_range
+
 	var radar_position = (
 		radar_vector.normalized()
 		* normalized_distance
 		* radar_radius
 	)
 
-	# =========================================
-	# FINAL MARKER POSITION
-	# =========================================
+	# Final marker position
 	var radar_center_pos = get_radar_center()
+
 	marker.position = (
 		radar_center_pos
 		+ radar_position
 		- marker.size / 2.0
 	)
 
-	# =========================================
-	# SHIP DIRECTION
-	# =========================================
+	# Ship direction
 	var forward_3d = -ship.global_transform.basis.z
+
 	var forward_2d = Vector2(
 		forward_3d.x,
 		-forward_3d.z
@@ -136,109 +153,108 @@ func update_ship_marker(ship: Node3D) -> void:
 			forward_2d.angle()
 			+ PI / 2.0
 		)
-		
-		
+
+
+# =====================================================
+# SHIP MARKER CLICKED
+# =====================================================
 func ship_marker_clicked(ship: Node3D) -> void:
 	print("SHIP MARKER CLICKED FOR: ", ship.name)
 
-	# -----------------------------------------
-	# CLICK SELECTED SHIP AGAIN
-	# -----------------------------------------
+	# Click selected ship again
 	if selected_ship == ship:
 		deselect_ship()
 		return
 
-	# -----------------------------------------
-	# SHIP ALREADY HAS A FIXED ROUTE
-	# -----------------------------------------
+	# Ship already has a route
 	if active_routes.has(ship):
 		print("Ship already has a route.")
 
-	# -----------------------------------------
-	# DESELECT PREVIOUS SHIP
-	# -----------------------------------------
+	# Deselect previous ship
 	if selected_ship != null:
 		deselect_ship()
 
-	# -----------------------------------------
-	# SELECT NEW SHIP
-	# -----------------------------------------
+	# Select new ship
 	selected_ship = ship
+
 	var marker = ship_markers_map[ship]
-	
+
 	if marker.has_method("set_selected"):
 		marker.set_selected(true)
 
-	# STOP ACTUAL 3D SHIP
+	# Stop actual 3D ship
 	if ship.has_method("set_radar_selected"):
 		ship.set_radar_selected(true)
 
 	print("SELECTED SHIP: ", ship.name)
+
 	update_route_visual()
 
-	# =========================================
-	# JUMP TO LIGHTHOUSE TELESCOPE VIEW
-	# =========================================
-	
-	# 1. Close the radar UI screen
+	# Close radar
 	self.visible = false
-	
-	# 2. Lock the mouse cursor back to the game window 
+
+	# Lock mouse
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	
-	# 3. Find the Lighthouse Telescope and aim it radially
+
+	# Telescope view
 	var lighthouse = get_tree().get_first_node_in_group("lighthouse_view")
+
 	if lighthouse and lighthouse.has_method("aim_at_ship"):
 		lighthouse.aim_at_ship(ship)
 	else:
 		push_warning("lighthouse_view group node not found -- returning control to player instead of freezing.")
+
 		ViewManager.return_to_player()
+
 		var player = get_tree().get_root().find_child("player", true, false)
+
 		if player and player.has_method("capture_mouse"):
 			player.capture_mouse()
 
 
-# ==========================================
+# =====================================================
 # LEFT CLICK: LOOK THROUGH TELESCOPE
-# ==========================================
-# ==========================================
-# LEFT CLICK: LOOK THROUGH TELESCOPE
-# ==========================================
+# =====================================================
 func view_ship(ship: Node3D) -> void:
 	print("Radar caught Left Click: Switching to Telescope for ", ship.name)
 
-	# 1. Close the radar UI screen
 	self.visible = false
-	
-	# 2. Lock the mouse cursor back to the game window 
+
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	
-	# 3. Find the Lighthouse Telescope and aim it radially
+
 	var lighthouse = get_tree().get_first_node_in_group("lighthouse_view")
+
 	if lighthouse and lighthouse.has_method("aim_at_ship"):
 		lighthouse.aim_at_ship(ship)
 	else:
 		push_warning("lighthouse_view group node not found -- returning control to player.")
+
 		ViewManager.return_to_player()
+
 		var player = get_tree().get_root().find_child("player", true, false)
+
 		if player and player.has_method("capture_mouse"):
 			player.capture_mouse()
 
-# ==========================================
+
+# =====================================================
 # RIGHT CLICK: START DRAWING ROUTE
-# ==========================================
+# =====================================================
 func route_ship(ship: Node3D) -> void:
 	print("Radar caught Right Click: Routing mode for ", ship.name)
+
 	if selected_ship == ship:
 		return
 
 	if active_routes.has(ship):
 		print("Ship already has a route.")
+		return
 
 	if selected_ship != null:
 		deselect_ship()
 
 	selected_ship = ship
+
 	var marker = ship_markers_map[ship]
 
 	if marker.has_method("set_selected"):
@@ -248,55 +264,62 @@ func route_ship(ship: Node3D) -> void:
 		ship.set_radar_selected(true)
 
 	print("SELECTED FOR ROUTING: ", ship.name)
+
 	update_route_visual()
-	
+
+
+# =====================================================
+# DESELECT SHIP
+# =====================================================
 func deselect_ship() -> void:
 	if selected_ship != null:
+
 		if ship_markers_map.has(selected_ship):
 			var marker = ship_markers_map[selected_ship]
+
 			if marker.has_method("set_selected"):
 				marker.set_selected(false)
 
-		# Resume normal movement if the ship does not already have an active route.
+		# Resume normal movement if ship has no active route
 		if not active_routes.has(selected_ship):
 			if selected_ship.has_method("resume_normal_movement"):
 				selected_ship.resume_normal_movement()
 
 	selected_ship = null
 
-	# Clear ONLY the unfinished route.
+	# Clear unfinished route
 	current_route_points.clear()
+
 	update_route_visual()
 
 
+# =====================================================
+# UPDATE ROUTE VISUAL
+# =====================================================
 func update_route_visual() -> void:
 	var routes_to_draw: Array = []
 
-	# =====================================================
-	# 1. DRAW ALL ACTIVE ROUTES
-	# =====================================================
+	# Draw all active routes
 	for ship in active_routes:
 		if not is_instance_valid(ship):
 			continue
+
 		var route = active_routes[ship]
 		routes_to_draw.append(route)
 
-	# =====================================================
-	# 2. DRAW THE ROUTE CURRENTLY BEING CREATED
-	# =====================================================
+	# Draw route currently being created
 	if selected_ship != null:
 		if not active_routes.has(selected_ship):
 			if not current_route_points.is_empty():
+
 				if ship_markers_map.has(selected_ship):
 					var marker = ship_markers_map[selected_ship]
 
-					# Actual center of marker in global canvas coordinates.
 					var marker_global_center = (
 						marker.get_global_transform_with_canvas()
 						* (marker.size / 2.0)
 					)
 
-					# Convert to RouteDrawer coordinates.
 					var ship_center = (
 						route_drawer.get_global_transform_with_canvas().affine_inverse()
 						* marker_global_center
@@ -305,6 +328,7 @@ func update_route_visual() -> void:
 					var drawer_points: Array[Vector2] = []
 
 					for point in current_route_points:
+
 						var global_point = (
 							get_global_transform_with_canvas()
 							* point
@@ -314,6 +338,7 @@ func update_route_visual() -> void:
 							route_drawer.get_global_transform_with_canvas().affine_inverse()
 							* global_point
 						)
+
 						drawer_points.append(drawer_point)
 
 					routes_to_draw.append({
@@ -321,22 +346,21 @@ func update_route_visual() -> void:
 						"points": drawer_points
 					})
 
-	# =====================================================
-	# 3. GIVE EVERYTHING TO ROUTE DRAWER
-	# =====================================================
 	route_drawer.set_routes(routes_to_draw)
 
 
-# Global input listener to handle map waypoint clicking smoothly
+# =====================================================
+# MAP INPUT
+# =====================================================
 func _input(event: InputEvent) -> void:
 	if selected_ship == null:
 		return
 
-	# Safety check.
 	if active_routes.has(selected_ship):
 		return
 
 	if event is InputEventMouseButton:
+
 		if event.button_index != MOUSE_BUTTON_LEFT:
 			return
 
@@ -345,39 +369,45 @@ func _input(event: InputEvent) -> void:
 
 		var click_position = event.position
 
-
-
 		print("MAP CLICKED SUCCESSFULLY AT: ", click_position)
 
-		# -------------------------------
-		# DOUBLE CLICK = FINISH ROUTE
-		# -------------------------------
+		# Double click = finish route
 		if event.double_click:
+
 			if current_route_points.is_empty():
 				current_route_points.append(click_position)
+
 			elif current_route_points[-1].distance_to(click_position) > 10.0:
 				current_route_points.append(click_position)
 
 			finish_route()
+
 			get_viewport().set_input_as_handled()
 			return
 
-		# -------------------------------
-		# NORMAL CLICK
-		# -------------------------------
+		# Normal click
 		if current_route_points.size() >= MAX_ROUTE_POINTS:
 			return
 
 		current_route_points.append(click_position)
+
 		update_route_visual()
+
 		get_viewport().set_input_as_handled()
-		
-		
+
+
+# =====================================================
+# CHECK IF POINT IS INSIDE RADAR
+# =====================================================
 func is_inside_radar(point: Vector2) -> bool:
 	var center = get_radar_center()
+
 	return point.distance_to(center) <= radar_radius
-	
-	
+
+
+# =====================================================
+# FINISH ROUTE
+# =====================================================
 func finish_route() -> void:
 	if selected_ship == null:
 		return
@@ -401,6 +431,7 @@ func finish_route() -> void:
 	)
 
 	var final_points: Array[Vector2] = []
+
 	for point in current_route_points:
 		final_points.append(point)
 
@@ -410,52 +441,79 @@ func finish_route() -> void:
 	}
 
 	print("ROUTE FIXED FOR: ", selected_ship.name)
+
 	current_route_points.clear()
+
 	start_ship_route(selected_ship)
+
 	update_route_visual()
-	
-	
+
+
+# =====================================================
+# SHIP ROUTE COMPLETED
+# =====================================================
 func ship_route_completed(ship: Node3D) -> void:
 	if not active_routes.has(ship):
 		return
 
 	print("ROUTE COMPLETED: ", ship.name)
+
 	active_routes.erase(ship)
 
 	if selected_ship == ship:
+
 		var marker = ship_markers_map[ship]
+
 		if marker.has_method("set_selected"):
 			marker.set_selected(false)
-		
+
 		if ship.has_method("resume_normal_movement"):
 			ship.resume_normal_movement()
 
 		selected_ship = null
 
 	update_route_visual()
-	
-	
+
+
+# =====================================================
+# START SHIP ROUTE
+# =====================================================
 func start_ship_route(ship: Node3D) -> void:
 	if not active_routes.has(ship):
 		return
 
 	var route = active_routes[ship]
+
 	var radar_points: Array = route["points"]
 	var world_points: Array[Vector3] = []
 
 	for radar_point in radar_points:
+
 		var world_point = radar_to_world(radar_point)
+
 		world_points.append(world_point)
-		print("Radar point: ", radar_point, " → World point: ", world_point)
+
+		print(
+			"Radar point: ",
+			radar_point,
+			" → World point: ",
+			world_point
+		)
 
 	if ship.has_method("start_route"):
 		ship.start_route(world_points)
-		
-		
+
+
+# =====================================================
+# RADAR POSITION -> WORLD POSITION
+# =====================================================
 func radar_to_world(radar_position: Vector2) -> Vector3:
 	var center = get_radar_center()
+
 	var offset = radar_position - center
+
 	var normalized_offset = offset / radar_radius
+
 	var world_x = normalized_offset.x * radar_range
 	var world_z = -normalized_offset.y * radar_range
 
@@ -464,116 +522,197 @@ func radar_to_world(radar_position: Vector2) -> Vector3:
 		0.0,
 		world_z
 	)
-	
-	
-func update_ship_route_progress(ship: Node3D, remaining_points_count: int) -> void:
+
+
+# =====================================================
+# UPDATE ROUTE PROGRESS
+# =====================================================
+func update_ship_route_progress(
+	ship: Node3D,
+	remaining_points_count: int
+) -> void:
+
 	if not active_routes.has(ship):
 		return
-		
+
 	var route = active_routes[ship]
+
 	var points_array: Array = route["points"]
-	
+
 	if not points_array.is_empty():
+
 		points_array.pop_front()
-		
-		# Update start position anchor to ship's live marker position to prevent snapping bugs
+
+		# Update start position to ship's live marker position
 		if ship_markers_map.has(ship):
+
 			var marker = ship_markers_map[ship]
-			var marker_global_center = marker.get_global_transform_with_canvas() * (marker.size / 2.0)
-			var ship_center = route_drawer.get_global_transform_with_canvas().affine_inverse() * marker_global_center
+
+			var marker_global_center = (
+				marker.get_global_transform_with_canvas()
+				* (marker.size / 2.0)
+			)
+
+			var ship_center = (
+				route_drawer.get_global_transform_with_canvas().affine_inverse()
+				* marker_global_center
+			)
+
 			route["start"] = ship_center
-			
+
 		update_route_visual()
 
 
+# =====================================================
+# ESCAPE INPUT
+# =====================================================
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
+
 		visible = false
+
 		ViewManager.return_to_player()
-		
-		# Automatically force the player script to recapture the mouse
-		var player = get_tree().get_root().find_child("player", true, false)
+
+		var player = get_tree().get_root().find_child(
+			"player",
+			true,
+			false
+		)
+
 		if player and player.has_method("capture_mouse"):
 			player.capture_mouse()
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-			
+
 		get_viewport().set_input_as_handled()
-		
+
+
 # =====================================================
-# ZONE DETECTION (Dynamic Scale Reading)
+# MID DESTINATION DETECTION
+# Sea Gates + Refuelling Dock
+# NOTE: They are in the "world_danger_zone" group,
+# but they are NOT treated as danger here.
 # =====================================================
 func check_ship_zones(ship: Node3D) -> void:
 	if not "visited_locations" in ship:
 		return
 
-	# Grab all the 3D meshes you added to the group
-	var danger_nodes = get_tree().get_nodes_in_group("world_danger_zone")
+	var zone_nodes = get_tree().get_nodes_in_group(
+		"world_danger_zone"
+	)
 
-	for zone_node in danger_nodes:
+	for zone_node in zone_nodes:
+
 		var zone_name = zone_node.name
 		var zone_center = zone_node.global_position
-		
-		# --- THE SCALE MATH ---
-		# Godot's default cylinder/sphere meshes have a base radius of 0.5.
-		# If you set scale.x to 100, the actual world radius is 50.
-		# If your mesh is custom, you might just need `zone_node.scale.x`.
-		var zone_radius = zone_node.scale.x 
-		
-		var ship_pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
-		var zone_pos_2d = Vector2(zone_center.x, zone_center.z)
-		
+
+		# Read radius from editor scale
+		var zone_radius = zone_node.scale.x
+
+		var ship_pos_2d = Vector2(
+			ship.global_position.x,
+			ship.global_position.z
+		)
+
+		var zone_pos_2d = Vector2(
+			zone_center.x,
+			zone_center.z
+		)
+
 		var distance = ship_pos_2d.distance_to(zone_pos_2d)
-		
-		# If the ship is inside the scaled radius
+
+		# Ship entered mid destination
 		if distance <= zone_radius:
+
 			if not ship.visited_locations.has(zone_name):
+
 				ship.visited_locations.append(zone_name)
-				
+
 				print("================================")
-				print("DANGER DETECTED!")
+				print("MID DESTINATION REACHED!")
 				print("SHIP: ", ship.name)
-				print("ZONE: ", zone_name)
+				print("DESTINATION: ", zone_name)
+				print("VISITED: ", ship.visited_locations)
 				print("================================")
-				
+
+
 # =====================================================
-# FINAL DESTINATION DETECTION (Dynamic Scale Reading)
+# FINAL DESTINATION DETECTION
 # =====================================================
 func check_final_destinations(ship: Node3D) -> void:
 	if not "visited_locations" in ship:
 		return
 
-	# Grab all the 3D meshes you added to the NEW group
-	var destination_nodes = get_tree().get_nodes_in_group("final_destination")
+	var destination_nodes = get_tree().get_nodes_in_group(
+		"final_destination"
+	)
 
 	for dest_node in destination_nodes:
+
 		var dest_name = dest_node.name
 		var dest_center = dest_node.global_position
-		
-		# Math to read the scale from the Godot editor
-		var dest_radius = dest_node.scale.x / 2.0 
-		
-		var ship_pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
-		var dest_pos_2d = Vector2(dest_center.x, dest_center.z)
-		
-		var distance = ship_pos_2d.distance_to(dest_pos_2d)
-		
-		# If the ship is inside the destination radius
-		if distance <= dest_radius:
-			if not ship.visited_locations.has(dest_name):
-				ship.visited_locations.append(dest_name)
-				
-				print("********************************")
-				print("SUCCESS!")
-				print("SHIP: ", ship.name)
-				print("REACHED DESTINATION: ", dest_name)
-				print("********************************")
-				
-				# --- OPTIONAL ---
-				# If you want the ship to automatically stop moving 
-				# when it hits the final destination, you can trigger 
-				# your active_routes erase logic or a stop method here!
-				
 
+		# Read radius from editor scale
+		var dest_radius = dest_node.scale.x / 2.0
+
+		var ship_pos_2d = Vector2(
+			ship.global_position.x,
+			ship.global_position.z
+		)
+
+		var dest_pos_2d = Vector2(
+			dest_center.x,
+			dest_center.z
+		)
+
+		var distance = ship_pos_2d.distance_to(dest_pos_2d)
+
+		# Ship entered final destination
+		if distance <= dest_radius:
+
+			if not ship.visited_locations.has(dest_name):
+
+				ship.visited_locations.append(dest_name)
+
+				print("************")
+				print("FINAL DESTINATION REACHED!")
+				print("SHIP: ", ship.name)
+				print("DESTINATION: ", dest_name)
+				print("VISITED: ", ship.visited_locations)
+				print("************")
+
+				# Grade the ship and potentially award points
+				if ship.has_method("grade_voyage"):
+					ship.grade_voyage(dest_name)
+
+
+# =====================================================
+# RADAR CENTER
+# =====================================================
 func get_radar_center() -> Vector2:
 	return radar_center.position + radar_center.size / 2.0
+
+
+# =====================================================
+# CLOSE RADAR
+# =====================================================
+func close_radar() -> void:
+	if not visible:
+		return
+
+	visible = false
+
+	deselect_ship()
+
+	ViewManager.return_to_player()
+
+	var player = get_tree().get_root().find_child(
+		"player",
+		true,
+		false
+	)
+
+	if player and player.has_method("capture_mouse"):
+		player.capture_mouse()
+	else:
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)

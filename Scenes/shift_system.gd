@@ -100,6 +100,8 @@ func _ready() -> void:
 
 	# Continue processing even when the game is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	ship_speed_changed.connect(_on_ship_speed_changed)
+	spawn_speed_changed.connect(_on_spawn_speed_changed)
 
 	# --------------------------------------------------------
 	# Initial UI state
@@ -170,6 +172,11 @@ func start_shift() -> void:
 
 	day_start_screen.visible = false
 	shift_end_screen.visible = false
+	var player = get_tree().get_root().find_child("player", true, false)
+	if player and player.has_method("capture_mouse"):
+		player.capture_mouse()
+	else:
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 	clock_label.visible = true
 
@@ -189,6 +196,9 @@ func start_shift() -> void:
 		SPAWN_INTERVALS[index]
 	)
 
+	var spawner = get_tree().get_first_node_in_group("ship_spawner")
+	if spawner and spawner.has_method("clear_and_respawn_boats"):
+		spawner.clear_and_respawn_boats()
 	shift_started.emit(day)
 	shift_changed.emit(day)
 
@@ -243,6 +253,14 @@ func update_clock() -> void:
 # ============================================================
 
 func end_shift() -> void:
+	
+	var radar = get_tree().get_first_node_in_group("radar_ui")
+	if radar and radar.has_method("close_radar"):
+		radar.close_radar()
+	
+	var radar_node = get_tree().get_first_node_in_group("radar_ui")
+	if radar_node:
+		radar_node.visible = false
 
 	if not shift_running:
 		return
@@ -325,36 +343,28 @@ func end_shift() -> void:
 # ============================================================
 
 func _unhandled_key_input(event: InputEvent) -> void:
-
 	if event.is_action_pressed("ui_cancel"):
 
-		# ----------------------------------------------------
-		# If Controls is open:
-		# ESC returns to Pause Menu
-		# ----------------------------------------------------
-
-		if controls_panel.visible:
-
-			controls_panel.visible = false
-			pause_menu.visible = true
-
+		# 1. If Radar is open, close radar and consume ESC
+		var radar = get_tree().get_first_node_in_group("radar_ui")
+		if radar and radar.visible:
+			if radar.has_method("close_radar"):
+				radar.close_radar()
+			else:
+				radar.visible = false
+			get_viewport().set_input_as_handled()
 			return
 
-		# ----------------------------------------------------
-		# If game is paused:
-		# ESC resumes
-		# ----------------------------------------------------
+		# 2. If Controls panel is open, return to Pause Menu
+		if controls_panel.visible:
+			controls_panel.visible = false
+			pause_menu.visible = true
+			return
 
+		# 3. Pause / Resume Toggle
 		if game_paused:
-
 			resume_game()
-
-		# ----------------------------------------------------
-		# Otherwise pause the game
-		# ----------------------------------------------------
-
 		else:
-
 			pause_game()
 
 
@@ -363,6 +373,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 # ============================================================
 
 func pause_game() -> void:
+	
+	var radar_node = get_tree().get_first_node_in_group("radar_ui")
+	if radar_node:
+		radar_node.visible = false
 
 	game_paused = true
 
@@ -418,3 +432,14 @@ func _on_exit_pressed() -> void:
 
 	get_tree().paused = false
 	get_tree().quit()
+
+
+func _on_ship_speed_changed(multiplier: float) -> void:
+	var spawner = get_tree().get_first_node_in_group("ship_spawner")
+	if spawner and spawner.has_method("set_ship_speed_multiplier"):
+		spawner.set_ship_speed_multiplier(multiplier)
+
+func _on_spawn_speed_changed(interval: float) -> void:
+	var spawner = get_tree().get_first_node_in_group("ship_spawner")
+	if spawner and spawner.has_method("set_spawn_interval"):
+		spawner.set_spawn_interval(interval)
