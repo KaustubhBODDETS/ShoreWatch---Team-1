@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cb7ti36x88l3r" path="res://Scenes/ShoreWatch_Lighthouse_Final(kinda).glb" id="1_o06y3"]
 [ext_resource type="Script" uid="uid://d1gcrcek3qbcy" path="res://Scenes/player.gd" id="2_o06y3"]
 [ext_resource type="Shader" uid="uid://jtet8c74hym0" path="res://shader/pixelart_stylizer.gdshader" id="4_5v1tr"]
-[ext_resource type="AudioStream" uid="uid://d1i2sgc3bpub6" path="res://sfx and music/Sound Effects - Walking on Solid Metal [6ecU_5sUdqY] (1).mp3" id="6_c5t2i"]
+[ext_resource type="AudioStream" uid="uid://d1i2sgc3bpub6" path="res://sfx and music/Walking.mp3" id="6_c5t2i"]
 [ext_resource type="Script" uid="uid://djkn2nan37tfd" path="res://Scenes/eyepiece_monitor.gd" id="8_hgpy0"]
 [ext_resource type="Script" uid="uid://cwqd6f1qxl21s" path="res://Scenes/lighthouse_view.gd" id="8_k7acu"]
 [ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/spawner.gd" id="9_0fj1v"]

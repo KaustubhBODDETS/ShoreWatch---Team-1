@@ -15,14 +15,14 @@ data = PackedVector3Array(0.59279996, 0.61109996, -1.8262999, 0.666, 0.6015, -1.
 [node name="rowboat" unique_id=1948351333 instance=ExtResource("1_qqmue")]
 script = ExtResource("2_kqdgv")
 
-[node name="Cube_001" parent="." index="0" unique_id=868519123]
+[node name="Cube_001" parent="." index="0" unique_id=190324733]
 surface_material_override/1 = ExtResource("3_h6sh5")
 
 [node name="ShipNumber" type="Label3D" parent="Cube_001" index="0" unique_id=921482904]
-transform = Transform3D(0.025621817, -0.019230267, -0.094729744, 0.0041904645, 0.09812995, -0.018787106, 0.096571006, 0.00084398343, 0.025948523, -0.8259174, 0.4337546, 0.47852856)
+transform = Transform3D(0.025920922, -0.011680207, -0.09587327, 0.004162276, 0.09930893, -0.010973434, 0.09649238, -0.0011460949, 0.026227955, -0.829484, 0.44938996, 0.59098107)
 pixel_size = 0.04
 modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(1, 1, 1, 0)
 text = "HEYY"
 font = SubResource("FontVariation_h6sh5")
 

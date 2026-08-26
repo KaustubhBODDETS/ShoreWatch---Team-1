@@ -6,7 +6,7 @@ extends Node3D
 @export var min_spawn_distance: float = 50.0
 @export var boat_count: int = 1
 @export var spawn_interval: float = 15 # Changed to 30s to prevent swarming
-@export var spawn_height_offset: float = 5.0 # Height above the sea level
+@export var spawn_height_offset: float = 2.0 # Height above the sea level
 
 
 func _ready() -> void:

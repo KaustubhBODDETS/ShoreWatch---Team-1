@@ -1,5 +1,8 @@
 extends CharacterBody3D
 
+@onready var camera: Camera3D = $MeshInstance3D/Camera3D
+@onready var footstep_audio: AudioStreamPlayer = $FootstepAudio
+
 # =====================================================
 # MOVEMENT SETTINGS
 # =====================================================
@@ -19,8 +22,6 @@ extends CharacterBody3D
 var mouse_captured: bool = false
 var look_rotation: Vector2
 var freefly_mode: bool = false
-
-@onready var camera: Camera3D = $MeshInstance3D/Camera3D
 
 
 func _ready() -> void:
@@ -52,9 +53,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				release_mouse()
 
 			print("Freefly mode: ", freefly_mode)
-
 			return
-
 
 	# -------------------------------------------------
 	# MOUSE / CAMERA CONTROL
@@ -89,9 +88,10 @@ func _physics_process(delta: float) -> void:
 	# =================================================
 
 	if freefly_mode:
+		if footstep_audio and footstep_audio.playing:
+			footstep_audio.stop()
 		freefly_movement(delta)
 		return
-
 
 	# =================================================
 	# NORMAL PLAYER MOVEMENT
@@ -135,6 +135,29 @@ func _physics_process(delta: float) -> void:
 		)
 
 	move_and_slide()
+	
+	_handle_footstep_audio()
+
+
+func _handle_footstep_audio() -> void:
+	if not footstep_audio:
+		return
+
+	# 1. Check if movement keys are being pressed
+	var input_dir := Input.get_vector("left", "right", "front", "back")
+	var is_trying_to_move: bool = input_dir != Vector2.ZERO
+
+	# 2. Check actual horizontal physical movement AFTER move_and_slide() resolved collisions
+	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	var is_physically_moving: bool = horizontal_speed > 0.5
+
+	# 3. Play audio ONLY if grounded, holding keys, AND physically moving
+	if is_on_floor() and is_trying_to_move and is_physically_moving:
+		if not footstep_audio.playing:
+			footstep_audio.play()
+	else:
+		if footstep_audio.playing:
+			footstep_audio.stop()
 
 
 # =====================================================
@@ -184,7 +207,6 @@ func freefly_movement(delta: float) -> void:
 	# Normalize so diagonal movement isn't faster
 	if direction != Vector3.ZERO:
 		direction = direction.normalized()
-
 		global_position += direction * current_speed * delta
 
 

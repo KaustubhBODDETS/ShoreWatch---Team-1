@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dytkrt0etu5fb"]
+
+[resource]
+resource_name = "Stripes"
+cull_mode = 2
+albedo_color = Color(0.9063355, 0.24909082, 0.22733787, 1)
+roughness = 0.5

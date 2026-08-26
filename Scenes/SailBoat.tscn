@@ -19,7 +19,8 @@ transform = Transform3D(4.9999995, 0, 0, 0, 5, 0, 0, 0, 16.697721, 0, 0, 0)
 transform = Transform3D(-2.6750862e-09, 0, -0.19982201, 0, 0.19978434, 0, 0.061198838, 0, -8.734498e-09, -1.004, 0.79, -0.159)
 pixel_size = 0.04
 modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "HEYY"
 font = SubResource("FontVariation_28ruk")
 
 [node name="LabelSpawns" type="Node3D" parent="Cube" index="2" unique_id=1203016793]
