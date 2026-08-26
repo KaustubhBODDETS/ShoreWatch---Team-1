@@ -7,18 +7,20 @@ extends Node3D
 @export var boat_count: int = 1
 @export var spawn_interval: float = 150 # Changed to 30s to prevent swarming
 @export var flag_textures: Array[Texture2D] = []  # order must match valid_flags: White, Petrol, Cargo
-
+var current_speed_multiplier: float = 1.0
+var spawn_timer: Timer
 
 func _ready() -> void:
 	randomize()
+	add_to_group("ship_spawner")
 
-	var timer = Timer.new()
-	timer.wait_time = spawn_interval
-	timer.autostart = true
-	timer.timeout.connect(_spawn_single_boat)
+	spawn_timer = Timer.new()
+	spawn_timer.wait_time = spawn_interval
+	spawn_timer.autostart = true
+	spawn_timer.timeout.connect(_spawn_single_boat)
 
-	add_child(timer)
-	timer.start()
+	add_child(spawn_timer)
+	spawn_timer.start()
 
 	# Spawn initial boats
 	for i in boat_count:
@@ -114,7 +116,7 @@ func _spawn_single_boat() -> void:
 	
 	match detected_hull:
 		"Rowboat":
-			specific_height_offset = 2.0  # Adjust this value
+			specific_height_offset = 3.0  # Adjust this value
 		"Sailboat":
 			specific_height_offset = 3.0  # Adjust this value
 		"Cruise":
@@ -136,6 +138,9 @@ func _spawn_single_boat() -> void:
 
 	# --- GROUP ASSIGNMENTS ---
 	boat.add_to_group("ship")
+
+	if boat.has_method("set_speed_multiplier"):
+		boat.set_speed_multiplier(current_speed_multiplier)
 
 	var body = boat.find_child("StaticBody3D", true, false)
 	if body:
@@ -175,9 +180,9 @@ func _spawn_single_boat() -> void:
 	var stripe_color_value: Color
 
 	match chosen_stripe:
-		"X": stripe_color_value = Color.GREEN
+		"X": stripe_color_value = Color.RED
 		"Y": stripe_color_value = Color.YELLOW
-		"Z": stripe_color_value = Color.ORANGE
+		"Z": stripe_color_value = Color.DARK_GREEN
 
 
 	# =================================================
@@ -239,3 +244,31 @@ func _spawn_single_boat() -> void:
 			
 			label.position = random_marker.position
 			label.rotation = random_marker.rotation
+
+
+func set_ship_speed_multiplier(multiplier: float) -> void:
+	current_speed_multiplier = multiplier
+
+	for ship in get_tree().get_nodes_in_group("ship"):
+		if ship.has_method("set_speed_multiplier"):
+			ship.set_speed_multiplier(multiplier)
+
+
+func set_spawn_interval(new_interval: float) -> void:
+	spawn_interval = new_interval
+	if spawn_timer:
+		spawn_timer.wait_time = new_interval
+		spawn_timer.start()
+
+
+func clear_and_respawn_boats() -> void:
+	# Despawn all active ships
+	for ship in get_tree().get_nodes_in_group("ship"):
+		ship.queue_free()
+
+	# Reset timer and spawn starting ships
+	if spawn_timer:
+		spawn_timer.start()
+
+	for i in boat_count:
+		_spawn_single_boat()
