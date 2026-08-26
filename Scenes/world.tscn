@@ -247,18 +247,18 @@ environment = SubResource("Environment_pyn1s")
 libraries/ = SubResource("AnimationLibrary_no8kt")
 autoplay = &"Cycle"
 
-[node name="Pirate Skull" type="MeshInstance3D" parent="." unique_id=653038236]
-transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 188, 0, 165)
+[node name="Pirate Area" type="MeshInstance3D" parent="." unique_id=653038236 groups=["world_danger_zone"]]
+transform = Transform3D(100, 0, 0, 0, 20, 0, 0, 0, 100, 159, 0, 187)
 mesh = SubResource("CylinderMesh_7huml")
 
-[node name="RefuellingDock" type="MeshInstance3D" parent="." unique_id=1526176254]
-transform = Transform3D(50, 0, 0, 0, 20, 0, 0, 0, 50, -278, 0, 262)
+[node name="Sea Gates" type="MeshInstance3D" parent="." unique_id=1526176254 groups=["world_danger_zone"]]
+transform = Transform3D(90, 0, 0, 0, 20, 0, 0, 0, 90, -256, 0, 262)
 mesh = SubResource("CylinderMesh_xa52j")
 
-[node name="StormGates" type="MeshInstance3D" parent="." unique_id=417425537]
-transform = Transform3D(70, 0, 0, 0, 20, 0, 0, 0, 70, -156, 0, -188)
+[node name="Storm" type="MeshInstance3D" parent="." unique_id=417425537 groups=["world_danger_zone"]]
+transform = Transform3D(130, 0, 0, 0, 20, 0, 0, 0, 130, -219.35815, 0, -156.669)
 mesh = SubResource("CylinderMesh_nkxsg")
 
-[node name="Gates" type="MeshInstance3D" parent="." unique_id=1343911349]
-transform = Transform3D(60, 0, 0, 0, 20, 0, 0, 0, 60, 282, 0, -281)
+[node name="Refuelling Dock" type="MeshInstance3D" parent="." unique_id=1343911349 groups=["world_danger_zone"]]
+transform = Transform3D(100, 0, 0, 0, 20, 0, 0, 0, 100, 264, 0, -255)
 mesh = SubResource("CylinderMesh_sp3yk")
