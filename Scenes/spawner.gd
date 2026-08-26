@@ -6,7 +6,6 @@ extends Node3D
 @export var min_spawn_distance: float = 50.0
 @export var boat_count: int = 1
 @export var spawn_interval: float = 15 # Changed to 30s to prevent swarming
-@export var spawn_height_offset: float = 2.0 # Height above the sea level
 @export var flag_textures: Array[Texture2D] = []  # order must match valid_flags: White, Petrol, Cargo
 
 
@@ -33,7 +32,10 @@ func is_spawn_safe(check_pos: Vector3) -> bool:
 	var all_ships = get_tree().get_nodes_in_group("ship")
 
 	for ship in all_ships:
-		if ship.global_position.distance_to(check_pos) < min_spawn_distance:
+		# Ignore Y axis for distance checking so height doesn't mess up spacing
+		var pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
+		var check_2d = Vector2(check_pos.x, check_pos.z)
+		if pos_2d.distance_to(check_2d) < min_spawn_distance:
 			return false
 
 	return true
@@ -62,7 +64,7 @@ func _spawn_single_boat() -> void:
 			var angle = randf_range(0, TAU)
 			var test_pos = Vector3(
 				cos(angle) * spawn_radius,
-				spawn_height_offset, 
+				0.0, 
 				sin(angle) * spawn_radius
 			)
 
@@ -82,7 +84,6 @@ func _spawn_single_boat() -> void:
 
 		if not safe_spawns.is_empty():
 			final_spawn_pos = safe_spawns.pick_random().global_position
-			final_spawn_pos.y += spawn_height_offset 
 			found_safe_spot = true
 
 	# =================================================
@@ -93,11 +94,37 @@ func _spawn_single_boat() -> void:
 		return
 
 	# =================================================
-	# SPAWN SHIP
+	# SPAWN SHIP & DETECT HULL TYPE
 	# =================================================
 	var random_ship_scene = ship_scenes.pick_random()
 	var boat = random_ship_scene.instantiate()
 
+	var scene_path = random_ship_scene.resource_path.to_lower()
+	var detected_hull = "Sailboat"
+
+	if "cruise" in scene_path:
+		detected_hull = "Cruise"
+	elif "rowboat" in scene_path:
+		detected_hull = "Rowboat"
+
+	# =================================================
+	# APPLY PER-SHIP HEIGHT OFFSET
+	# =================================================
+	var specific_height_offset: float = 0.0
+	
+	match detected_hull:
+		"Rowboat":
+			specific_height_offset = 2.0  # Adjust this value
+		"Sailboat":
+			specific_height_offset = 3.0  # Adjust this value
+		"Cruise":
+			specific_height_offset = 0.5  # Adjust this value
+
+	final_spawn_pos.y += specific_height_offset
+
+	# =================================================
+	# POSITION & ADD TO SCENE
+	# =================================================
 	add_child(boat)
 
 	boat.global_position = final_spawn_pos
@@ -107,28 +134,15 @@ func _spawn_single_boat() -> void:
 	look_target.y = final_spawn_pos.y 
 	boat.look_at(look_target, Vector3.UP)
 
-	# --- FIX: GIVE THE ROOT BOAT ITS GROUP BACK FOR THE RADAR ---
+	# --- GROUP ASSIGNMENTS ---
 	boat.add_to_group("ship")
 
 	var body = boat.find_child("StaticBody3D", true, false)
 	if body:
-		# --- FIX: GIVE THE COLLIDER A DIFFERENT GROUP FOR THE RAYCAST ---
 		body.add_to_group("ship_body")
 		body.set_meta("boat_root", boat)
 	else:
 		push_warning("No StaticBody3D found on spawned ship!")
-
-
-	# =================================================
-	# AUTO-DETECT HULL TYPE
-	# =================================================
-	var scene_path = random_ship_scene.resource_path.to_lower()
-	var detected_hull = "Sailboat"
-
-	if "cruise" in scene_path:
-		detected_hull = "Cruise"
-	elif "rowboat" in scene_path:
-		detected_hull = "Rowboat"
 
 
 	# =================================================
@@ -151,7 +165,6 @@ func _spawn_single_boat() -> void:
 	boat.set("numerical_mark", chosen_mark)
 	boat.set("flag_type", chosen_flag)
 
-	# --- NEW CODE: CALCULATE ROUTE IMMEDIATELY ---
 	if boat.has_method("calculate_route_requirements"):
 		boat.calculate_route_requirements()
 
@@ -185,18 +198,11 @@ func _spawn_single_boat() -> void:
 			if material.resource_path.ends_with("Ship_Stripe_1.tres"):
 				stripe_found = true
 				
-				# Duplicate so this ship has its own material
 				var stripe_material = material.duplicate()
 				stripe_material.albedo_color = stripe_color_value
-				
-				# Apply it only to this surface
 				mesh.set_surface_override_material(surface, stripe_material)
 				break
 
-
-	# =================================================
-	# WARNING IF STRIPE WASN'T FOUND
-	# =================================================
 	if not stripe_found:
 		push_warning("Ship_Stripe_1.tres was not found on " + boat.name)
 
@@ -213,7 +219,6 @@ func _spawn_single_boat() -> void:
 			flag_sprite.texture = flag_textures[flag_index]
 			flag_sprite.visible = true
 		else:
-			# No texture assigned for this flag type (e.g. "White") -- leave it blank.
 			flag_sprite.texture = null
 			flag_sprite.visible = false
 	else:
@@ -227,13 +232,10 @@ func _spawn_single_boat() -> void:
 	var label_spawns = boat.find_child("LabelSpawns", true, false)
 
 	if label:
-		# 1. Set the text
 		label.text = chosen_mark
 		
-		# 2. Randomize position if we set up our markers
 		if label_spawns and label_spawns.get_child_count() > 0:
 			var random_marker = label_spawns.get_children().pick_random()
 			
-			# Snap the label's local position and rotation to match the marker
 			label.position = random_marker.position
 			label.rotation = random_marker.rotation

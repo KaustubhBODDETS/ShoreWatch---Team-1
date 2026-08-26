@@ -12,8 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://10ls83h7uqx0" path="res://Scenes/SailBoat.tscn" id="10_ikia7"]
 [ext_resource type="PackedScene" uid="uid://dmtt4gr35orh3" path="res://Scenes/cruise.tscn" id="11_e0ngr"]
 [ext_resource type="PackedScene" uid="uid://btv23p6g43vcr" path="res://Scenes/rowboat.tscn" id="12_kn0ld"]
-[ext_resource type="Texture2D" uid="uid://c2hekf8pktyrb" path="res://Images/flag_cargo.png" id="14_e0ngr"]
-[ext_resource type="Texture2D" uid="uid://6c67bldw3147" path="res://Images/flag_petrol.png" id="14_kn0ld"]
+[ext_resource type="Texture2D" uid="uid://kfgxjdroiaiw" path="res://Images/petrol_icon.png" id="14_kn0ld"]
+[ext_resource type="Texture2D" uid="uid://db3dgkgbvmtkq" path="res://Images/cargo_icon.png" id="15_hgpy0"]
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="test_nigga"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yp4wr"]
@@ -140,13 +140,24 @@ _data = {
 &"RESET": SubResource("Animation_kry3j")
 }
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_7huml"]
+top_radius = 1.0092773
+bottom_radius = 1.0092773
+height = 1.2114258
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xa52j"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nkxsg"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sp3yk"]
+
 [node name="Gameplay" type="Node3D" unique_id=1990958158]
 
 [node name="ShoreWatch_Lighthouse_Final(kinda)" parent="." unique_id=1614761069 instance=ExtResource("1_o06y3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=1827899870]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.08922577, 0.2235012, -0.03160858)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.13176727, 1.3302212, -0.15453339)
 mesh = SubResource("PlaneMesh_ra47u")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Water" unique_id=874869502]
@@ -227,7 +238,7 @@ spot_angle = 10.0
 [node name="ShipSpawner" type="Node3D" parent="." unique_id=134971667]
 script = ExtResource("9_0fj1v")
 ship_scenes = Array[PackedScene]([ExtResource("10_ikia7"), ExtResource("11_e0ngr"), ExtResource("12_kn0ld")])
-flag_textures = Array[Texture2D]([null, ExtResource("14_kn0ld"), ExtResource("14_e0ngr")])
+flag_textures = Array[Texture2D]([null, ExtResource("14_kn0ld"), ExtResource("15_hgpy0")])
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1566515355]
 environment = SubResource("Environment_pyn1s")
@@ -235,3 +246,19 @@ environment = SubResource("Environment_pyn1s")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment" unique_id=2016241364]
 libraries/ = SubResource("AnimationLibrary_no8kt")
 autoplay = &"Cycle"
+
+[node name="Pirate Area" type="MeshInstance3D" parent="." unique_id=653038236 groups=["world_danger_zone"]]
+transform = Transform3D(100, 0, 0, 0, 20, 0, 0, 0, 100, 159, 0, 187)
+mesh = SubResource("CylinderMesh_7huml")
+
+[node name="Sea Gates" type="MeshInstance3D" parent="." unique_id=1526176254 groups=["world_danger_zone"]]
+transform = Transform3D(90, 0, 0, 0, 20, 0, 0, 0, 90, -256, 0, 262)
+mesh = SubResource("CylinderMesh_xa52j")
+
+[node name="Storm" type="MeshInstance3D" parent="." unique_id=417425537 groups=["world_danger_zone"]]
+transform = Transform3D(130, 0, 0, 0, 20, 0, 0, 0, 130, -219.35815, 0, -156.669)
+mesh = SubResource("CylinderMesh_nkxsg")
+
+[node name="Refuelling Dock" type="MeshInstance3D" parent="." unique_id=1343911349 groups=["world_danger_zone"]]
+transform = Transform3D(100, 0, 0, 0, 20, 0, 0, 0, 100, 264, 0, -255)
+mesh = SubResource("CylinderMesh_sp3yk")

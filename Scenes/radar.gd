@@ -8,6 +8,12 @@ extends Control
 @onready var radar_center: ColorRect = $RadarCenter
 @onready var route_drawer: Control = $RouteDrawer
 
+# ==========================================
+# WORLD ZONES (3D Coordinates)
+# ==========================================
+# Replace these Vector3 coordinates with the actual 3D locations in your ocean scene.
+
+
 var radar_radius: float
 var ship_markers_map: Dictionary = {}
 
@@ -65,6 +71,9 @@ func _process(_delta: float) -> void:
 			create_marker_for_ship(ship)
 
 		update_ship_marker(ship)
+		
+		# --- ADD THIS LINE ---
+		check_ship_zones(ship)
 
 
 func update_ship_marker(ship: Node3D) -> void:
@@ -488,7 +497,41 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			
 		get_viewport().set_input_as_handled()
+		
+# =====================================================
+# ZONE DETECTION (Dynamic Scale Reading)
+# =====================================================
+func check_ship_zones(ship: Node3D) -> void:
+	if not "visited_locations" in ship:
+		return
 
+	# Grab all the 3D meshes you added to the group
+	var danger_nodes = get_tree().get_nodes_in_group("world_danger_zone")
 
+	for zone_node in danger_nodes:
+		var zone_name = zone_node.name
+		var zone_center = zone_node.global_position
+		
+		# --- THE SCALE MATH ---
+		# Godot's default cylinder/sphere meshes have a base radius of 0.5.
+		# If you set scale.x to 100, the actual world radius is 50.
+		# If your mesh is custom, you might just need `zone_node.scale.x`.
+		var zone_radius = zone_node.scale.x / 2.0 
+		
+		var ship_pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
+		var zone_pos_2d = Vector2(zone_center.x, zone_center.z)
+		
+		var distance = ship_pos_2d.distance_to(zone_pos_2d)
+		
+		# If the ship is inside the scaled radius
+		if distance <= zone_radius:
+			if not ship.visited_locations.has(zone_name):
+				ship.visited_locations.append(zone_name)
+				
+				print("================================")
+				print("DANGER DETECTED!")
+				print("SHIP: ", ship.name)
+				print("ZONE: ", zone_name)
+				print("================================")
 func get_radar_center() -> Vector2:
 	return radar_center.position + radar_center.size / 2.0
