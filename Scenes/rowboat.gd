@@ -9,6 +9,11 @@ signal route_completed(ship: Node3D)
 @export var flag_type: String
 @export var speed: float = 2
 
+# --- CAMERA / ORBIT SETTINGS ---
+@export var orbit_inner_radius: float = 5.0
+@export var orbit_outer_radius: float = 20.0
+@export var orbit_zoom_start_radius: float = 10.0
+@export var orbit_height_offset: float = 0.0
 
 # --- VALIDATION VARIABLES ---
 var target_final_destination: String = ""
