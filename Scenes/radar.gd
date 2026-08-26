@@ -8,6 +8,18 @@ extends Control
 @onready var radar_center: ColorRect = $RadarCenter
 @onready var route_drawer: Control = $RouteDrawer
 
+# ==========================================
+# WORLD ZONES (3D Coordinates)
+# ==========================================
+# Replace these Vector3 coordinates with the actual 3D locations in your ocean scene.
+var world_zones: Dictionary = {
+	"Pirate Area": {"center": Vector3(188.0,0.0, 165.0), "radius": 100},
+	"Storm": {"center": Vector3(-156,0,-188.0 ), "radius": 70},
+	"Sea Gates": {"center": Vector3(282.0,0.0, -281), "radius": 60},
+	"Refuelling Dock": {"center": Vector3(-278, 0.0,262.0), "radius": 50},
+	
+}
+
 var radar_radius: float
 var ship_markers_map: Dictionary = {}
 
@@ -65,6 +77,9 @@ func _process(_delta: float) -> void:
 			create_marker_for_ship(ship)
 
 		update_ship_marker(ship)
+		
+		# --- ADD THIS LINE ---
+		check_ship_zones(ship)
 
 
 func update_ship_marker(ship: Node3D) -> void:
@@ -488,7 +503,43 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			
 		get_viewport().set_input_as_handled()
+		
+# =====================================================
+# ZONE DETECTION (Pure 3D Math)
+# =====================================================
+# =====================================================
+# ZONE DETECTION (Pure 3D Math)
+# =====================================================
+func check_ship_zones(ship: Node3D) -> void:
+	# Safety check: make sure this ship actually has the tracking array
+	if not "visited_locations" in ship:
+		return
 
+	for zone_name in world_zones.keys():
+		var zone_data = world_zones[zone_name]
+		var zone_center = zone_data["center"]
+		var zone_radius = zone_data["radius"]
+		
+		# Check distance ignoring Y height
+		var ship_pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
+		var zone_pos_2d = Vector2(zone_center.x, zone_center.z)
+		
+		var distance = ship_pos_2d.distance_to(zone_pos_2d)
+		
+		# If the ship is inside the invisible radius
+		if distance <= zone_radius:
+			# If the ship hasn't already been marked for this zone...
+			if not ship.visited_locations.has(zone_name):
+				
+				# 1. Mark it so we don't spam the console
+				ship.visited_locations.append(zone_name)
+				
+				# 2. Print it to the output window exactly how you want it
+				print("================================")
+				print("DANGER DETECTED!")
+				print("SHIP: ", ship.name)
+				print("ZONE: ", zone_name)
+				print("================================")
 
 func get_radar_center() -> Vector2:
 	return radar_center.position + radar_center.size / 2.0
