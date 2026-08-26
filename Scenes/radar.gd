@@ -72,8 +72,11 @@ func _process(_delta: float) -> void:
 
 		update_ship_marker(ship)
 		
-		# --- ADD THIS LINE ---
+		# --- EXISTING DANGER CHECK ---
 		check_ship_zones(ship)
+		
+		# --- NEW DESTINATION CHECK ---
+		check_final_destinations(ship)
 
 
 func update_ship_marker(ship: Node3D) -> void:
@@ -342,8 +345,7 @@ func _input(event: InputEvent) -> void:
 
 		var click_position = event.position
 
-		if not is_inside_radar(click_position):
-			return
+
 
 		print("MAP CLICKED SUCCESSFULLY AT: ", click_position)
 
@@ -533,5 +535,45 @@ func check_ship_zones(ship: Node3D) -> void:
 				print("SHIP: ", ship.name)
 				print("ZONE: ", zone_name)
 				print("================================")
+				
+# =====================================================
+# FINAL DESTINATION DETECTION (Dynamic Scale Reading)
+# =====================================================
+func check_final_destinations(ship: Node3D) -> void:
+	if not "visited_locations" in ship:
+		return
+
+	# Grab all the 3D meshes you added to the NEW group
+	var destination_nodes = get_tree().get_nodes_in_group("final_destination")
+
+	for dest_node in destination_nodes:
+		var dest_name = dest_node.name
+		var dest_center = dest_node.global_position
+		
+		# Math to read the scale from the Godot editor
+		var dest_radius = dest_node.scale.x / 2.0 
+		
+		var ship_pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
+		var dest_pos_2d = Vector2(dest_center.x, dest_center.z)
+		
+		var distance = ship_pos_2d.distance_to(dest_pos_2d)
+		
+		# If the ship is inside the destination radius
+		if distance <= dest_radius:
+			if not ship.visited_locations.has(dest_name):
+				ship.visited_locations.append(dest_name)
+				
+				print("********************************")
+				print("SUCCESS!")
+				print("SHIP: ", ship.name)
+				print("REACHED DESTINATION: ", dest_name)
+				print("********************************")
+				
+				# --- OPTIONAL ---
+				# If you want the ship to automatically stop moving 
+				# when it hits the final destination, you can trigger 
+				# your active_routes erase logic or a stop method here!
+				
+
 func get_radar_center() -> Vector2:
 	return radar_center.position + radar_center.size / 2.0
