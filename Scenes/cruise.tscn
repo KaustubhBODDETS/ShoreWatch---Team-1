@@ -23,7 +23,7 @@ outline_modulate = Color(1, 1, 1, 0)
 text = "HEYY"
 font = SubResource("FontVariation_8g13e")
 
-[node name="Cube" parent="." index="1" unique_id=442745447]
+[node name="Cube" parent="." index="1" unique_id=20614977]
 transform = Transform3D(-10.661046, 0, -2.2195886e-06, 0, 2.1534004, 0, 9.320182e-07, 0, -25.389133, 0, 8.418228, 0)
 surface_material_override/3 = ExtResource("3_ruh2p")
 
@@ -37,62 +37,59 @@ shape = SubResource("ConcavePolygonShape3D_ruh2p")
 
 [node name="LabelSpawns" type="Node3D" parent="Cube" index="2" unique_id=2070543303]
 
-[node name="Back1" type="Marker3D" parent="Cube/LabelSpawns" index="0" unique_id=412688619]
-transform = Transform3D(1, 0, 0, 0, 0.7547096, -0.656059, 0, 0.656059, 0.7547096, 0, 5.84, 26.502)
-
-[node name="Back2" type="Marker3D" parent="Cube/LabelSpawns" index="1" unique_id=877203208]
+[node name="Back" type="Marker3D" parent="Cube/LabelSpawns" index="0" unique_id=877203208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.360439, 28.193419)
 
-[node name="FrontSide1" type="Marker3D" parent="Cube/LabelSpawns" index="2" unique_id=661061691]
+[node name="FrontSide1" type="Marker3D" parent="Cube/LabelSpawns" index="1" unique_id=661061691]
 transform = Transform3D(-0.48480955, 0.34174114, 0.80509174, 0, 0.92050487, -0.39073113, -0.8746197, -0.18943018, -0.44626954, 5.8606467, 8.264388, -20.887245)
 
-[node name="FrontSide2" type="Marker3D" parent="Cube/LabelSpawns" index="3" unique_id=753157876]
+[node name="FrontSide2" type="Marker3D" parent="Cube/LabelSpawns" index="2" unique_id=753157876]
 transform = Transform3D(-0.48480952, -0.27027237, -0.8318128, 0, 0.95105654, -0.309017, 0.87461966, -0.1498144, -0.4610813, -5.861, 8.264, -20.887)
 
-[node name="FrontSide3" type="Marker3D" parent="Cube/LabelSpawns" index="4" unique_id=2125814762]
+[node name="FrontSide3" type="Marker3D" parent="Cube/LabelSpawns" index="3" unique_id=2125814762]
 transform = Transform3D(-0.31730464, 0.33210996, -0.8882684, 0, 0.9366722, 0.3502074, 0.94832355, 0.11112244, -0.29721045, -4.903592, 13.801518, -22.028297)
 
-[node name="FrontSide4" type="Marker3D" parent="Cube/LabelSpawns" index="5" unique_id=1910636462]
+[node name="FrontSide4" type="Marker3D" parent="Cube/LabelSpawns" index="4" unique_id=1910636462]
 transform = Transform3D(-0.4461977, -0.29136214, 0.8461771, 0, 0.94551855, 0.32556814, -0.8949343, 0.14526777, -0.42188826, 5.0811515, 13.802, -22.028)
 
-[node name="MiddleTop1" type="Marker3D" parent="Cube/LabelSpawns" index="6" unique_id=178754251]
+[node name="MiddleTop1" type="Marker3D" parent="Cube/LabelSpawns" index="5" unique_id=178754251]
 transform = Transform3D(-0.1132032, 0, 0.9935719, 0, 1, 0, -0.99357176, 0, -0.11320321, 8.632413, 12.250259, -4.2593355)
 
-[node name="MiddleTop2" type="Marker3D" parent="Cube/LabelSpawns" index="7" unique_id=1749292675]
+[node name="MiddleTop2" type="Marker3D" parent="Cube/LabelSpawns" index="6" unique_id=1749292675]
 transform = Transform3D(-4.3711385e-08, 0, 1, 0, 1, 0, -0.9999999, 0, -4.371139e-08, 9.297201, 12.250259, 5.876729)
 
-[node name="MiddleTop3" type="Marker3D" parent="Cube/LabelSpawns" index="8" unique_id=1215664130]
+[node name="MiddleTop3" type="Marker3D" parent="Cube/LabelSpawns" index="7" unique_id=1215664130]
 transform = Transform3D(-4.3711385e-08, 0, 1, 0, 1, 0, -0.9999999, 0, -4.371139e-08, 9.297201, 12.250259, 18.494099)
 
-[node name="MiddleBottom1" type="Marker3D" parent="Cube/LabelSpawns" index="9" unique_id=543846745]
+[node name="MiddleBottom1" type="Marker3D" parent="Cube/LabelSpawns" index="8" unique_id=543846745]
 transform = Transform3D(-4.3711385e-08, 0.42261827, 0.90630776, 0, 0.90630776, -0.42261827, -0.9999999, -1.8473232e-08, -3.961597e-08, 10.31755, 8.464717, 18.494099)
 
-[node name="MiddleBottom2" type="Marker3D" parent="Cube/LabelSpawns" index="10" unique_id=201342617]
+[node name="MiddleBottom2" type="Marker3D" parent="Cube/LabelSpawns" index="9" unique_id=201342617]
 transform = Transform3D(-4.3711385e-08, 0.42261827, 0.90630776, 0, 0.90630776, -0.42261827, -0.9999999, -1.8473232e-08, -3.961597e-08, 10.31755, 8.464717, 9.2632885)
 
-[node name="MiddleBottom3" type="Marker3D" parent="Cube/LabelSpawns" index="11" unique_id=1389127176]
+[node name="MiddleBottom3" type="Marker3D" parent="Cube/LabelSpawns" index="10" unique_id=1389127176]
 transform = Transform3D(-0.07845905, 0.4909056, 0.86767256, 0, 0.8703556, -0.4924236, -0.9969172, -0.038635086, -0.068287276, 10.198548, 8.464717, -3.5794678)
 
-[node name="MiddleTop4" type="Marker3D" parent="Cube/LabelSpawns" index="12" unique_id=1307935869]
+[node name="MiddleTop4" type="Marker3D" parent="Cube/LabelSpawns" index="11" unique_id=1307935869]
 transform = Transform3D(-0.13571562, 0, -0.9907478, 0, 1, 0, 0.9907477, 0, -0.13571563, -8.632, 12.25, -4.259)
 
-[node name="MiddleTop5" type="Marker3D" parent="Cube/LabelSpawns" index="13" unique_id=495924610]
+[node name="MiddleTop5" type="Marker3D" parent="Cube/LabelSpawns" index="12" unique_id=495924610]
 transform = Transform3D(-0.050592903, 0, -0.99871933, 0, 1, 0, 0.9987192, 0, -0.05059291, -9.420141, 12.25, 5.877)
 
-[node name="MiddleTop6" type="Marker3D" parent="Cube/LabelSpawns" index="14" unique_id=1301014660]
+[node name="MiddleTop6" type="Marker3D" parent="Cube/LabelSpawns" index="13" unique_id=1301014660]
 transform = Transform3D(0.03489949, 0, -0.99939084, 0, 1, 0, 0.9993907, 0, 0.034899496, -9.297, 12.25, 18.494)
 
-[node name="MiddleBottom4" type="Marker3D" parent="Cube/LabelSpawns" index="15" unique_id=730298541]
+[node name="MiddleBottom4" type="Marker3D" parent="Cube/LabelSpawns" index="14" unique_id=730298541]
 transform = Transform3D(0.03489949, -0.573227, -0.818653, 0, 0.819152, -0.5735764, 0.9993907, 0.020017527, 0.028587991, -10.318, 8.465, 18.494)
 
-[node name="MiddleBottom5" type="Marker3D" parent="Cube/LabelSpawns" index="16" unique_id=1267041593]
+[node name="MiddleBottom5" type="Marker3D" parent="Cube/LabelSpawns" index="15" unique_id=1267041593]
 transform = Transform3D(0.03489949, -0.48451424, -0.87408686, 0, 0.87461966, -0.48480958, 0.9993907, 0.01691961, 0.030523784, -10.318, 8.465, 9.263)
 
-[node name="MiddleBottom6" type="Marker3D" parent="Cube/LabelSpawns" index="17" unique_id=373411626]
+[node name="MiddleBottom6" type="Marker3D" parent="Cube/LabelSpawns" index="16" unique_id=373411626]
 transform = Transform3D(0.034899488, -0.40648884, -0.91298884, 0, 0.91354537, -0.40673658, 0.99939066, 0.014194903, 0.03188227, -10.199, 8.465, -3.579)
 
-[node name="Front" type="Marker3D" parent="Cube/LabelSpawns" index="18" unique_id=1038335153]
+[node name="Front" type="Marker3D" parent="Cube/LabelSpawns" index="17" unique_id=1038335153]
 transform = Transform3D(-0.9999999, 2.9182324e-08, 8.2408334e-08, 0, 0.9426415, -0.33380687, -8.742277e-08, -0.33380687, -0.9426415, 0.023179531, 11.910833, -28.719181)
 
-[node name="FrontDown" type="Marker3D" parent="Cube/LabelSpawns" index="19" unique_id=2000839185]
+[node name="FrontDown" type="Marker3D" parent="Cube/LabelSpawns" index="18" unique_id=2000839185]
 transform = Transform3D(-0.9999999, -4.6972225e-08, -7.373162e-08, 0, 0.8433914, -0.53729963, 8.742277e-08, -0.53729963, -0.8433914, 0.023179531, 6.2445965, -24.24749)

@@ -114,7 +114,7 @@ func _spawn_single_boat() -> void:
 	
 	match detected_hull:
 		"Rowboat":
-			specific_height_offset = 2.0  # Adjust this value
+			specific_height_offset = 3.0  # Adjust this value
 		"Sailboat":
 			specific_height_offset = 3.0  # Adjust this value
 		"Cruise":
@@ -175,9 +175,9 @@ func _spawn_single_boat() -> void:
 	var stripe_color_value: Color
 
 	match chosen_stripe:
-		"X": stripe_color_value = Color.GREEN
+		"X": stripe_color_value = Color.RED
 		"Y": stripe_color_value = Color.YELLOW
-		"Z": stripe_color_value = Color.ORANGE
+		"Z": stripe_color_value = Color.DARK_GREEN
 
 
 	# =================================================
