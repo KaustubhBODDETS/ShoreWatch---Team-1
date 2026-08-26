@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6fdy1lyo2c6x"
-path="res://.godot/imported/Manual_Flags.png-281696b1442735c5ca7bf9514b6c8776.ctex"
+uid="uid://cv8rlvs554brp"
+path="res://.godot/imported/Final_radar copy2.png-cf5955a3bec0a10111ee77aec7510fcd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/Manual_Flags.png"
-dest_files=["res://.godot/imported/Manual_Flags.png-281696b1442735c5ca7bf9514b6c8776.ctex"]
+source_file="res://Images/Final_radar copy2.png"
+dest_files=["res://.godot/imported/Final_radar copy2.png-cf5955a3bec0a10111ee77aec7510fcd.ctex"]
 
 [params]
 

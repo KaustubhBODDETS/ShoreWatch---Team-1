@@ -517,7 +517,7 @@ func check_ship_zones(ship: Node3D) -> void:
 		# --- THE SCALE MATH ---
 		# Godot's default cylinder/sphere meshes have a base radius of 0.5.
 		# If you set scale.x to 100, the actual world radius is 50.
-		# If your mesh is custom, you might just need zone_node.scale.x.
+		# If your mesh is custom, you might just need `zone_node.scale.x`.
 		var zone_radius = zone_node.scale.x 
 		
 		var ship_pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
