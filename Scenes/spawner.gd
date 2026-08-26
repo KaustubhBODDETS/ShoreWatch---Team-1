@@ -5,8 +5,9 @@ extends Node3D
 @export var spawn_radius: float = 300.0
 @export var min_spawn_distance: float = 50.0
 @export var boat_count: int = 1
-@export var spawn_interval: float = 4# Changed to 30s to prevent swarming
-@export var spawn_height_offset: float = 5.0 # Height above the sea level
+@export var spawn_interval: float = 15 # Changed to 30s to prevent swarming
+@export var spawn_height_offset: float = 2.0 # Height above the sea level
+@export var flag_textures: Array[Texture2D] = []  # order must match valid_flags: White, Petrol, Cargo
 
 
 func _ready() -> void:
@@ -198,6 +199,25 @@ func _spawn_single_boat() -> void:
 	# =================================================
 	if not stripe_found:
 		push_warning("Ship_Stripe_1.tres was not found on " + boat.name)
+
+
+	# =================================================
+	# SET FLAG TEXTURE (matches flag_type, same 3 options)
+	# =================================================
+	var flag_sprite = boat.find_child("FlagSprite", true, false)
+
+	if flag_sprite and flag_sprite is Sprite3D:
+		var flag_index = valid_flags.find(chosen_flag)
+
+		if flag_index >= 0 and flag_index < flag_textures.size() and flag_textures[flag_index] != null:
+			flag_sprite.texture = flag_textures[flag_index]
+			flag_sprite.visible = true
+		else:
+			# No texture assigned for this flag type (e.g. "White") -- leave it blank.
+			flag_sprite.texture = null
+			flag_sprite.visible = false
+	else:
+		push_warning("No FlagSprite (Sprite3D) found on " + boat.name)
 
 
 	# =================================================

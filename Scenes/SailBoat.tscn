@@ -19,7 +19,8 @@ transform = Transform3D(4.9999995, 0, 0, 0, 5, 0, 0, 0, 16.697721, 0, 0, 0)
 transform = Transform3D(-2.6750862e-09, 0, -0.19982201, 0, 0.19978434, 0, 0.061198838, 0, -8.734498e-09, -1.004, 0.79, -0.159)
 pixel_size = 0.04
 modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "HEYY"
 font = SubResource("FontVariation_28ruk")
 
 [node name="LabelSpawns" type="Node3D" parent="Cube" index="2" unique_id=1203016793]
@@ -44,6 +45,9 @@ transform = Transform3D(-0.99991894, 0.012241294, 0.003490507, 0.012216702, 0.99
 
 [node name="OnMiddle" type="Marker3D" parent="Cube/LabelSpawns" index="6" unique_id=1176373492]
 transform = Transform3D(-4.3711385e-08, 0, -1, 0, 1, 0, 0.99999994, 0, -4.371139e-08, -1.004, 0.79, -0.159)
+
+[node name="FlagSprite" type="Sprite3D" parent="Cube" index="3" unique_id=253517837]
+transform = Transform3D(0.10000002, -1.8626451e-09, 0, -9.313226e-10, 0.10000001, 0, 0, 0, 0.100000046, 0.0088965, 3.035769, -0.2539788)
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1239319748]
 autoplay = &"CubeAction"

@@ -27,14 +27,17 @@ var active: bool = false
 var dragging: bool = false
 var target: Node3D = null
 
+
 func _get_center() -> Vector3:
 	return target.global_position + Vector3(0, height_offset, 0)
+
 
 func _min_pitch() -> float:
 	# Camera height = center_y + radius * sin(pitch). Water sits height_offset
 	# below the center, so solve for the pitch where camera height == water level.
 	var ratio = clamp(height_offset / max(current_radius, 0.001), -1.0, 1.0)
 	return -asin(ratio)
+
 
 func activate(boat: Node3D) -> void:
 	target = boat
@@ -52,6 +55,12 @@ func activate(boat: Node3D) -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	ViewManager.player_in_control = false
 
+	# =====================================================
+	# AUDIO: FADE UP BGM / AMBIENCE
+	# =====================================================
+	if Engine.has_singleton("BgmManager") or get_node_or_null("/root/BgmManager"):
+		BgmManager.set_loud(1.0)
+
 	var ui = get_tree().get_first_node_in_group("boat_ui")
 	if ui:
 		ui.show_info(boat)
@@ -64,27 +73,36 @@ func activate(boat: Node3D) -> void:
 	tween.tween_method(_set_radius, start_radius, end_radius, zoom_duration) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
+
 func deactivate() -> void:
 	active = false
 	target = null
+	
 	if cursor_light:
 		cursor_light.visible = false
+		
+	# =====================================================
+	# AUDIO: FADE DOWN BGM / AMBIENCE
+	# =====================================================
+	if Engine.has_singleton("BgmManager") or get_node_or_null("/root/BgmManager"):
+		BgmManager.set_quiet(1.0)
 		
 	var ui = get_tree().get_first_node_in_group("boat_ui")
 	if ui:
 		ui.hide_info()
 		
-	# --- FIX: ROUTE BACK TO TELESCOPE INSTEAD OF PLAYER ---
+	# --- ROUTE BACK TO TELESCOPE INSTEAD OF PLAYER ---
 	var lighthouse = get_tree().get_first_node_in_group("lighthouse_view")
 	if lighthouse and lighthouse.has_method("activate"):
 		lighthouse.activate()
 	else:
-		# Fallback just in case the lighthouse is missing
 		ViewManager.return_to_player()
+
 
 func _set_radius(r: float) -> void:
 	current_radius = r
 	_update_camera_transform()
+
 
 func _process(_delta: float) -> void:
 	if not active or not target:
@@ -93,6 +111,7 @@ func _process(_delta: float) -> void:
 	global_position = _get_center()  # keep centered above the boat if it drifts
 	_update_camera_transform()
 	_update_cursor_light()
+
 
 func _update_camera_transform() -> void:
 	var pos = Vector3(
@@ -104,6 +123,7 @@ func _update_camera_transform() -> void:
 		camera.position = pos
 		camera.look_at(global_position, Vector3.UP)
 
+
 func _update_cursor_light() -> void:
 	if not cursor_light or not camera:
 		return
@@ -111,6 +131,7 @@ func _update_cursor_light() -> void:
 	var dir = camera.project_ray_normal(mouse_pos)
 	var look_target = cursor_light.global_position + dir * light_aim_distance
 	cursor_light.look_at(look_target, Vector3.UP)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not active:
@@ -130,7 +151,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		yaw -= event.relative.x * sensitivity
 		pitch = clamp(pitch + event.relative.y * sensitivity, _min_pitch(), deg_to_rad(pitch_max))
 
-	# --- FIX: PREVENT ESCAPE KEY FROM CASCADING ---
+	# --- PREVENT ESCAPE KEY FROM CASCADING ---
 	if event.is_action_pressed("ui_cancel"):
 		deactivate()
 		get_viewport().set_input_as_handled()

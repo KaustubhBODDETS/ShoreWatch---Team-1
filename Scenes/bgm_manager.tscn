@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://bpfe03o4w40rw"]
 
-[ext_resource type="AudioStream" uid="uid://1dde6627oqc4" path="res://sfx and music/mixkit-sea-waves-ambience-1189.wav" id="1_pihmh"]
+[ext_resource type="AudioStream" uid="uid://1dde6627oqc4" path="res://sfx and music/Sea_waves.wav" id="1_pihmh"]
 [ext_resource type="Script" uid="uid://dqdmb0oxgeyr8" path="res://Scenes/bgm_manager.gd" id="2_eua8p"]
+[ext_resource type="AudioStream" uid="uid://bovslu74qmx1j" path="res://sfx and music/Track_1.mp3" id="3_kthiy"]
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=1051715206]
+[node name="SeaWaves" type="AudioStreamPlayer" unique_id=1051715206]
 stream = ExtResource("1_pihmh")
 volume_db = -15.0
 autoplay = true
 script = ExtResource("2_eua8p")
+
+[node name="TimedPlayer" type="AudioStreamPlayer" parent="." unique_id=278426001]
+stream = ExtResource("3_kthiy")
+volume_db = 3.0

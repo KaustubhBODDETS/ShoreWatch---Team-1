@@ -2,7 +2,7 @@
 
 [resource]
 resource_name = "Window"
-transparency = 1
+transparency = 4
 cull_mode = 2
-albedo_color = Color(0.26148644, 0.40644273, 0.4205507, 0.03137255)
-roughness = 0.0
+albedo_color = Color(0.27058825, 0.3372549, 0.43137255, 0.105882354)
+roughness = 0.5
