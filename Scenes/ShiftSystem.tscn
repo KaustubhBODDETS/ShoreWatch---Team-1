@@ -4,12 +4,14 @@
 [ext_resource type="FontFile" uid="uid://dx23auiwl52ei" path="res://fonts/Black Goth - Reguler.otf" id="2_opccu"]
 
 [node name="ShiftSystem" type="Control" unique_id=143499812]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_xaqo3")
 
 [node name="ClockLabel" type="Label" parent="." unique_id=734596211]

@@ -32,6 +32,7 @@ var day: int = 1
 var hour: int = 0
 var minute: int = 0
 
+
 var shift_running: bool = false
 var clock_timer: float = 0.0
 
@@ -41,6 +42,7 @@ var clock_timer: float = 0.0
 # ============================================================
 
 var game_paused: bool = false
+var all_shifts_finished: bool = false
 
 
 # ============================================================
@@ -108,6 +110,7 @@ func _ready() -> void:
 	clock_label.visible = false
 
 	pause_menu.visible = false
+	pause_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	controls_panel.visible = false
 
 	# --------------------------------------------------------
@@ -278,6 +281,7 @@ func end_shift() -> void:
 		pause_menu.visible = true
 
 		# The game is effectively finished.
+		all_shifts_finished = true
 		game_paused = true
 		get_tree().paused = true
 
@@ -363,6 +367,7 @@ func pause_game() -> void:
 	game_paused = true
 
 	pause_menu.visible = true
+	pause_menu.mouse_filter = Control.MOUSE_FILTER_STOP
 	controls_panel.visible = false
 
 	get_tree().paused = true
@@ -377,6 +382,7 @@ func resume_game() -> void:
 	game_paused = false
 
 	pause_menu.visible = false
+	pause_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	controls_panel.visible = false
 
 	get_tree().paused = false
@@ -388,9 +394,11 @@ func resume_game() -> void:
 
 func _on_resume_pressed() -> void:
 
-	# At this point we simply restart the game.
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+	if all_shifts_finished:
+		get_tree().paused = false
+		get_tree().reload_current_scene()
+	else:
+		resume_game()
 
 
 func _on_restart_pressed() -> void:
