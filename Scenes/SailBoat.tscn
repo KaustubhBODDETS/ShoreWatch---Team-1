@@ -12,14 +12,14 @@ spacing_glyph = 6
 transform = Transform3D(0.99382925, 0.110921, 0, -0.110921, 0.99382925, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("2_28ruk")
 
-[node name="Cube" parent="." index="0" unique_id=378696745]
+[node name="Cube" parent="." index="0" unique_id=436396434]
 transform = Transform3D(4.9999995, 0, 0, 0, 5, 0, 0, 0, 16.697721, 0, 0, 0)
 
 [node name="ShipNumber" type="Label3D" parent="Cube" index="0" unique_id=646984551]
 transform = Transform3D(-2.6750862e-09, 0, -0.19982201, 0, 0.19978434, 0, 0.061198838, 0, -8.734498e-09, -1.004, 0.79, -0.159)
 pixel_size = 0.04
 modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
+outline_modulate = Color(1, 1, 1, 1)
 text = "HEYY"
 font = SubResource("FontVariation_28ruk")
 
@@ -49,5 +49,5 @@ transform = Transform3D(-4.3711385e-08, 0, -1, 0, 1, 0, 0.99999994, 0, -4.371139
 [node name="FlagSprite" type="Sprite3D" parent="Cube" index="3" unique_id=253517837]
 transform = Transform3D(0.10000002, -1.8626451e-09, 0, -9.313226e-10, 0.10000001, 0, 0, 0, 0.100000046, 0.0088965, 3.035769, -0.2539788)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=1239319748]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1505624400]
 autoplay = &"CubeAction"
