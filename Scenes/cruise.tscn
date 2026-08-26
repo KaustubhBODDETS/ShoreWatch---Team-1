@@ -23,16 +23,19 @@ outline_modulate = Color(1, 1, 1, 0)
 text = "HEYY"
 font = SubResource("FontVariation_8g13e")
 
-[node name="Cube" parent="." index="1" unique_id=1623325864]
+[node name="Cube" parent="." index="1" unique_id=442745447]
 transform = Transform3D(-10.661046, 0, -2.2195886e-06, 0, 2.1534004, 0, 9.320182e-07, 0, -25.389133, 0, 8.418228, 0)
 surface_material_override/3 = ExtResource("3_ruh2p")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube" index="0" unique_id=20398822]
+[node name="FlagSprite" type="Sprite3D" parent="Cube" index="0" unique_id=119033478]
+transform = Transform3D(0.03751977, 5.2391815e-09, -3.9480064e-09, 0, 0.111788794, 0.14834873, 2.754652e-09, -0.012582322, 0.00948146, -5.1934048e-08, 7.288121, 0.24944772)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" index="1" unique_id=20398822]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=403148338]
 shape = SubResource("ConcavePolygonShape3D_ruh2p")
 
-[node name="LabelSpawns" type="Node3D" parent="Cube" index="1" unique_id=2070543303]
+[node name="LabelSpawns" type="Node3D" parent="Cube" index="2" unique_id=2070543303]
 
 [node name="Back1" type="Marker3D" parent="Cube/LabelSpawns" index="0" unique_id=412688619]
 transform = Transform3D(1, 0, 0, 0, 0.7547096, -0.656059, 0, 0.656059, 0.7547096, 0, 5.84, 26.502)

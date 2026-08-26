@@ -44,3 +44,6 @@ transform = Transform3D(0.25621825, -0.19230266, -0.94729716, 0.041904658, 0.981
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_001/StaticBody3D" index="0" unique_id=1334294355]
 shape = SubResource("ConcavePolygonShape3D_h6sh5")
+
+[node name="FlagSprite" type="Sprite3D" parent="Cube_001" index="3" unique_id=850586472]
+transform = Transform3D(-0.0030255273, 0.002593119, 0.015495868, 0, 0.01578057, -0.0026407617, -0.01571134, -0.000499356, -0.0029840341, 0.67386216, 0.46825084, -1.4036502)
