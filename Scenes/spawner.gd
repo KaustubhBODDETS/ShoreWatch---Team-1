@@ -8,7 +8,11 @@ extends Node3D
 @export var spawn_interval: float = 150 # Changed to 30s to prevent swarming
 @export var flag_textures: Array[Texture2D] = []  # order must match valid_flags: White, Petrol, Cargo
 var current_speed_multiplier: float = 1.0
+@export var minimum_ships_on_radar: int = 1
+@export var empty_radar_check_interval: float = 2.0
 var spawn_timer: Timer
+var radar_check_timer: Timer
+
 
 func _ready() -> void:
 	randomize()
@@ -19,6 +23,15 @@ func _ready() -> void:
 	spawn_timer.autostart = false # Do not spawn on launch
 	spawn_timer.timeout.connect(_spawn_single_boat)
 	add_child(spawn_timer)
+	
+		# =================================================
+	# CHECK THAT RADAR NEVER STAYS EMPTY
+	# =================================================
+	radar_check_timer = Timer.new()
+	radar_check_timer.wait_time = empty_radar_check_interval
+	radar_check_timer.autostart = true
+	radar_check_timer.timeout.connect(_check_for_empty_radar)
+	add_child(radar_check_timer)
 
 
 
@@ -294,4 +307,15 @@ func clear_and_respawn_boats() -> void:
 		spawn_timer.start()
 
 	for i in boat_count:
+		_spawn_single_boat()
+
+# =====================================================
+# KEEP AT LEAST ONE SHIP ACTIVE
+# =====================================================
+func _check_for_empty_radar() -> void:
+	var active_ships = get_tree().get_nodes_in_group("ship")
+
+	if active_ships.size() < minimum_ships_on_radar:
+		print("RADAR EMPTY - SPAWNING A NEW SHIP")
+
 		_spawn_single_boat()
