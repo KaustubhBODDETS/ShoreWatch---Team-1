@@ -8,7 +8,7 @@ extends Control
 const MAX_SHIFTS := 3
 
 # 1 real second = 1 in-game minute
-const REAL_SECONDS_PER_GAME_MINUTE := 1.0
+const REAL_SECONDS_PER_GAME_MINUTE := 0.1
 
 # Time spent showing Day Start / Shift End screens
 const SCREEN_DELAY := 3.0
@@ -21,7 +21,7 @@ const SCREEN_DELAY := 3.0
 const SHIP_SPEED_MULTIPLIERS := [1.0, 1.25, 1.5]
 
 # Lower value = faster spawning
-const SPAWN_INTERVALS := [5.0, 4.0, 3.0]
+const SPAWN_INTERVALS := [60.0, 45.0, 30.0]
 
 
 # ============================================================
@@ -247,6 +247,15 @@ func update_clock() -> void:
 		minute
 	]
 
+	# Calculate shift progress: 0.0 at 00:00 to 1.0 at 06:00 (360 total in-game minutes)
+	var total_minutes: float = (hour * 60.0) + float(minute)
+	var progress: float = clamp(total_minutes / 360.0, 0.0, 1.0)
+
+	# Send progress to the WorldEnvironment controller
+	var env_ctrl = get_tree().get_first_node_in_group("environment_controller")
+	if env_ctrl and env_ctrl.has_method("update_time_of_day"):
+		env_ctrl.update_time_of_day(progress)
+
 
 # ============================================================
 # END SHIFT
@@ -345,7 +354,23 @@ func end_shift() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 
-		# 1. If Radar is open, close radar and consume ESC
+		# 1. Boat Orbit View -> Exit to Telescope
+		var orbit = get_tree().get_first_node_in_group("boat_orbit")
+		if orbit and orbit.get("active") == true:
+			if orbit.has_method("deactivate"):
+				orbit.deactivate()
+			get_viewport().set_input_as_handled()
+			return
+
+		# 2. Lighthouse Telescope View -> Exit to Radar
+		var lighthouse = get_tree().get_first_node_in_group("lighthouse_view")
+		if lighthouse and lighthouse.get("active") == true:
+			if lighthouse.has_method("deactivate"):
+				lighthouse.deactivate(true)
+			get_viewport().set_input_as_handled()
+			return
+
+		# 3. Radar UI -> Exit to Player
 		var radar = get_tree().get_first_node_in_group("radar_ui")
 		if radar and radar.visible:
 			if radar.has_method("close_radar"):
@@ -355,17 +380,20 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 
-		# 2. If Controls panel is open, return to Pause Menu
+		# 4. Controls Sub-Panel -> Return to Pause Menu
 		if controls_panel.visible:
 			controls_panel.visible = false
 			pause_menu.visible = true
+			get_viewport().set_input_as_handled()
 			return
 
-		# 3. Pause / Resume Toggle
+		# 5. Pause Game
 		if game_paused:
 			resume_game()
 		else:
 			pause_game()
+
+		get_viewport().set_input_as_handled()
 
 
 # ============================================================
@@ -383,7 +411,7 @@ func pause_game() -> void:
 	pause_menu.visible = true
 	pause_menu.mouse_filter = Control.MOUSE_FILTER_STOP
 	controls_panel.visible = false
-
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 
 
@@ -400,6 +428,17 @@ func resume_game() -> void:
 	controls_panel.visible = false
 
 	get_tree().paused = false
+	
+	var orbit = get_tree().get_first_node_in_group("boat_orbit")
+	var radar = get_tree().get_first_node_in_group("radar_ui")
+	if (orbit and orbit.get("active")) or (radar and radar.visible):
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	else:
+		var player = get_tree().get_root().find_child("player", true, false)
+		if player and player.has_method("capture_mouse"):
+			player.capture_mouse()
+		else:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 
 # ============================================================

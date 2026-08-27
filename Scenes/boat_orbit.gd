@@ -33,6 +33,12 @@ func _get_center() -> Vector3:
 	return target.global_position + Vector3(0, height_offset, 0)
 
 
+
+func _ready() -> void:
+	if not is_in_group("boat_orbit"):
+		add_to_group("boat_orbit")
+		
+
 func _min_pitch() -> float:
 	var ratio = clamp(height_offset / max(current_radius, 0.001), -1.0, 1.0)
 	return -asin(ratio)
@@ -88,20 +94,20 @@ func deactivate() -> void:
 	active = false
 	target = null
 
+	if camera:
+		camera.current = false
+
 	if cursor_light:
 		cursor_light.visible = false
 
-	# =====================================================
-	# AUDIO: FADE DOWN BGM / AMBIENCE
-	# =====================================================
 	if Engine.has_singleton("BgmManager") or get_node_or_null("/root/BgmManager"):
 		BgmManager.set_quiet(1.0)
 
 	var ui = get_tree().get_first_node_in_group("boat_ui")
-	if ui:
+	if ui and ui.has_method("hide_info"):
 		ui.hide_info()
 
-	# --- ROUTE BACK TO TELESCOPE INSTEAD OF PLAYER ---
+	# Return to telescope
 	var lighthouse = get_tree().get_first_node_in_group("lighthouse_view")
 	if lighthouse and lighthouse.has_method("activate"):
 		lighthouse.activate()
@@ -115,9 +121,12 @@ func _set_radius(r: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	if not active or not target:
+	if not active:
 		return
-	global_position = _get_center()  # keep centered above the boat if it drifts
+	if not is_instance_valid(target):
+		deactivate()
+		return
+	global_position = _get_center()
 	_update_camera_transform()
 	_update_cursor_light()
 
@@ -158,6 +167,3 @@ func _unhandled_input(event: InputEvent) -> void:
 		yaw -= event.relative.x * sensitivity
 		pitch = clamp(pitch + event.relative.y * sensitivity, _min_pitch(), deg_to_rad(pitch_max))
 	# --- PREVENT ESCAPE KEY FROM CASCADING ---
-	if event.is_action_pressed("ui_cancel"):
-		deactivate()
-		get_viewport().set_input_as_handled()
