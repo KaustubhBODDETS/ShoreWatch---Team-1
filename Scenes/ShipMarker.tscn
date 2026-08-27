@@ -17,7 +17,6 @@ script = ExtResource("1_b66tg")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=2070190738]
 position = Vector2(5, 8)
-color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(0, -8, 5, 12, -5, 12)
 
 [node name="Button" type="Button" parent="." unique_id=1732648513]

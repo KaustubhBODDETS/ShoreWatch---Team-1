@@ -260,6 +260,10 @@ func route_ship(ship: Node3D) -> void:
 	if marker.has_method("set_selected"):
 		marker.set_selected(true)
 
+	# Set marker color to YELLOW while drawing route
+	if marker.has_method("set_marker_color"):
+		marker.set_marker_color(Color(1.0, 0.95, 0.2))
+
 	if ship.has_method("set_radar_selected"):
 		ship.set_radar_selected(true)
 
@@ -279,6 +283,10 @@ func deselect_ship() -> void:
 
 			if marker.has_method("set_selected"):
 				marker.set_selected(false)
+
+			# Reset marker color back to BLUE
+			if marker.has_method("set_marker_color"):
+				marker.set_marker_color(Color(0.0, 0.4, 1.0))
 
 		# Resume normal movement if ship has no active route
 		if not active_routes.has(selected_ship):
@@ -442,9 +450,15 @@ func finish_route() -> void:
 
 	print("ROUTE FIXED FOR: ", selected_ship.name)
 
-	current_route_points.clear()
+	var ship_to_start = selected_ship
 
-	start_ship_route(selected_ship)
+	# Reset marker color back to BLUE when route is finalized
+	if marker.has_method("set_marker_color"):
+		marker.set_marker_color(Color(0.0, 0.4, 1.0))
+
+	deselect_ship()
+
+	start_ship_route(ship_to_start)
 
 	update_route_visual()
 
@@ -466,6 +480,9 @@ func ship_route_completed(ship: Node3D) -> void:
 
 		if marker.has_method("set_selected"):
 			marker.set_selected(false)
+
+		if marker.has_method("set_marker_color"):
+			marker.set_marker_color(Color(0.0, 0.4, 1.0))
 
 		if ship.has_method("resume_normal_movement"):
 			ship.resume_normal_movement()

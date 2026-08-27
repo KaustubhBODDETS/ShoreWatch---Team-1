@@ -3,12 +3,17 @@
 [ext_resource type="AudioStream" uid="uid://1dde6627oqc4" path="res://sfx and music/Sea_waves.wav" id="1_pihmh"]
 [ext_resource type="Script" uid="uid://dqdmb0oxgeyr8" path="res://Scenes/bgm_manager.gd" id="2_eua8p"]
 [ext_resource type="AudioStream" uid="uid://bovslu74qmx1j" path="res://sfx and music/Track_1.mp3" id="3_kthiy"]
+[ext_resource type="AudioStream" uid="uid://b7er5dunyepc5" path="res://sfx and music/Track_2.mp3" id="4_tkgek"]
+[ext_resource type="AudioStream" uid="uid://bvuixm8f62lkd" path="res://sfx and music/Track_3.mp3" id="5_olb72"]
+[ext_resource type="AudioStream" uid="uid://3kulaw1v06ab" path="res://sfx and music/Track_4.mp3" id="6_cjytr"]
+[ext_resource type="AudioStream" uid="uid://bewxtpwnw3gio" path="res://sfx and music/Track_5.mp3" id="7_kfh7v"]
 
 [node name="SeaWaves" type="AudioStreamPlayer" unique_id=1051715206]
 stream = ExtResource("1_pihmh")
 volume_db = -15.0
 autoplay = true
 script = ExtResource("2_eua8p")
+track_list = Array[AudioStream]([ExtResource("3_kthiy"), ExtResource("4_tkgek"), ExtResource("5_olb72"), ExtResource("6_cjytr"), ExtResource("7_kfh7v")])
 
 [node name="TimedPlayer" type="AudioStreamPlayer" parent="." unique_id=278426001]
 stream = ExtResource("3_kthiy")

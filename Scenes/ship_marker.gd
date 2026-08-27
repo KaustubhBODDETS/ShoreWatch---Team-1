@@ -3,13 +3,23 @@ extends Control
 var my_ship: Node3D
 @onready var button: Button = $Button
 
+# Standard colors (adjust RGB values if you want custom shades)
+const COLOR_BLUE := Color(0.0, 0.4, 1.0)
+const COLOR_YELLOW := Color(1.0, 0.95, 0.2)
+
 func _ready() -> void:
+	# Set base blue color on spawn
+	set_marker_color(COLOR_BLUE)
+
 	if button:
 		if not button.gui_input.is_connected(_on_button_gui_input):
 			button.gui_input.connect(_on_button_gui_input)
 
 func setup(ship: Node3D) -> void:
 	my_ship = ship
+
+func set_marker_color(color: Color) -> void:
+	modulate = color
 
 # This function detects Left vs Right clicks
 func _on_button_gui_input(event: InputEvent) -> void:

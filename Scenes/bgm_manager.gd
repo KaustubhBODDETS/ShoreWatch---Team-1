@@ -4,8 +4,11 @@ extends AudioStreamPlayer
 @export var loud_db: float = -10.0    # Volume inside the scene
 
 @export var initial_delay: float = 20.0
-@export var min_wait_time: float = 30.0
-@export var max_wait_time: float = 60.0
+@export var min_wait_time: float = 60.0
+@export var max_wait_time: float = 120.0
+
+# Assign your 5 tracks here in the Godot Inspector
+@export var track_list: Array[AudioStream] = []
 
 @onready var timed_player: AudioStreamPlayer = $TimedPlayer
 
@@ -21,20 +24,24 @@ func _ready() -> void:
 	_start_timed_audio_loop()
 
 func _start_timed_audio_loop() -> void:
-	if not timed_player or not timed_player.stream:
+	if not timed_player or track_list.is_empty():
+		push_warning("BgmManager: Missing TimedPlayer or track_list is empty!")
 		return
 		
 	# 1. Wait initial delay after game start
 	await get_tree().create_timer(initial_delay).timeout
 	
 	while true:
-		# 2. Play periodic track on the child node
+		# 2. Pick a random track from the array and set it to the player
+		timed_player.stream = track_list.pick_random()
+		
+		# 3. Play periodic track on the child node
 		timed_player.play()
 		
-		# 3. Wait until periodic track finishes completely
+		# 4. Wait until periodic track finishes completely
 		await timed_player.finished
 		
-		# 4. Wait random delay between 30 and 60 seconds
+		# 5. Wait random delay between min_wait_time and max_wait_time
 		var random_delay := randf_range(min_wait_time, max_wait_time)
 		await get_tree().create_timer(random_delay).timeout
 
