@@ -17,6 +17,11 @@ var base_speed: float = 2.0
 @export var orbit_zoom_start_radius: float = 40.0
 @export var orbit_height_offset: float = 20.0
 
+# --- DESTINATION FEEDBACK COLORS ---
+@export var success_emission_color: Color = Color(0.102, 1.0, 0.337, 1.0)
+@export var failure_emission_color: Color = Color(1.0, 0.192, 0.235, 1.0)
+@export var feedback_emission_energy: float = 2.0
+
 # --- VALIDATION VARIABLES ---
 var target_final_destination: String = ""
 var mandatory_waypoints: Array[String] = []
@@ -25,36 +30,47 @@ var visited_locations: Array[String] = []
 var has_finished_voyage: bool = false
 var has_been_scored: bool = false
 
+# --- DANGER ZONE & COLLISION TRACKING ---
+var active_danger_zones: Dictionary = {}
+@export var crash_radius: float = 12.0 
+var crashed_ships: Array[Node3D] = [] 
+var has_crashed: bool = false
+
 # --- RADAR MOVEMENT VARIABLES ---
 var path_points: Array[Vector3] = []
 var following_route: bool = false
 var radar_selected: bool = false
 
+
 # =====================================================
-# 1. THE BRAIN (Call this from the Spawner when created)
+# 1. THE BRAIN (Lore & Rules)
 # =====================================================
 func calculate_route_requirements() -> void:
-	if hull_type == "Sailboat" and stripe_color == "X": target_final_destination = "Trading Port"
-	elif hull_type == "Cruise" and stripe_color == "Y": target_final_destination = "Trading Port"
+	# --- FINAL DESTINATIONS ---
+	if hull_type == "Sailboat" and stripe_color == "X": target_final_destination = "The Trading Port"
+	elif hull_type == "Cruise" and stripe_color == "Y": target_final_destination = "The Trading Port"
 	elif hull_type == "Cruise" and stripe_color == "Z": target_final_destination = "Military Outpost"
 	elif hull_type == "Rowboat" and stripe_color == "X": target_final_destination = "Military Outpost"
-	elif hull_type == "Rowboat" and (stripe_color == "Y" or stripe_color == "Z"): target_final_destination = "Fishing Grounds"
+	elif hull_type == "Rowboat" and (stripe_color == "Y" or stripe_color == "Z"): target_final_destination = "The Fishing Ground"
 	elif hull_type == "Sailboat" and (stripe_color == "Y" or stripe_color == "Z"): target_final_destination = "Bay Harbour"
 	elif hull_type == "Cruise" and stripe_color == "X": target_final_destination = "Bay Harbour"
 
+	# --- NUMBER PLATE RULES (Absolute Law) ---
 	match numerical_mark:
 		"911": mandatory_waypoints = ["Sea Gates"]
 		"108": mandatory_waypoints = ["Refuelling Dock"]
-		"+91": mandatory_waypoints = ["Refuelling Dock"]
-		"18": mandatory_waypoints = []
-		"420": mandatory_waypoints = ["Sea Gates"]
+		"+91": mandatory_waypoints = ["Shallow Islands", "Refuelling Dock"]
+		"18": mandatory_waypoints = ["Shallow Islands"]
+		"420": mandatory_waypoints = ["Shallow Islands", "Sea Gates"]
 
+	# --- ICON / FLAG RULES (Law of Three) ---
 	var flag_opts: Array[String] = []
 	match flag_type:
-		"White": flag_opts = []
+		"White": flag_opts = ["Shallow Islands"]
 		"Petrol": flag_opts = ["Sea Gates", "Refuelling Dock"]
-		"Cargo": flag_opts = ["Sea Gates",]
+		"Cargo": flag_opts = ["Sea Gates"]
 
+	valid_flag_options.clear()
 	for opt in flag_opts:
 		if not mandatory_waypoints.has(opt):
 			valid_flag_options.append(opt)
@@ -64,6 +80,10 @@ func calculate_route_requirements() -> void:
 # 2. THE MUSCLE (Physics & Driving)
 # =====================================================
 func _physics_process(delta: float) -> void:
+	if has_crashed:
+		return
+		
+	check_ship_collisions()
 
 	if following_route:
 		if path_points.size() > 0:
@@ -78,33 +98,27 @@ func _physics_process(delta: float) -> void:
 			if global_position.distance_to(target) < 0.5:
 				path_points.pop_front()
 				
-				# --- DYNAMIC LINE ERASURE TRIGGER ---
-				# Tell the radar (parent container) to slice off the reached point from the drawing
 				var radar_node = get_tree().get_first_node_in_group("radar_ui")
 				if radar_node and radar_node.has_method("update_ship_route_progress"):
 					radar_node.update_ship_route_progress(self, path_points.size())
 
 		else:
-			# Route is completely finished.
 			following_route = false
 			route_completed.emit(self)
 			resume_normal_movement()
 		return
 
-	# RIGHT-CLICK PAUSE: Stop moving completely while waiting for drawn route
 	if radar_selected:
 		return 
 
-	# NORMAL MOVEMENT: Drift forward if no route and not selected
 	global_transform.origin += -global_transform.basis.z * speed * delta
 
 
 # =====================================================
-# 3. RADAR CONTROLS (Called by radar.gd)
+# 3. RADAR CONTROLS
 # =====================================================
 func set_radar_selected(value: bool) -> void:
 	radar_selected = value
-	print(name, " radar selected = ", radar_selected)
 	
 func start_route(points: Array[Vector3]) -> void:
 	path_points.clear()
@@ -117,96 +131,162 @@ func start_route(points: Array[Vector3]) -> void:
 
 	following_route = true
 	radar_selected = false
-	has_finished_voyage = false # Reset in case they are re-routed
-
-	print("Starting route for ", name, " with ", points.size(), " points.")
+	has_finished_voyage = false
 	
 func resume_normal_movement() -> void:
 	following_route = false
 	radar_selected = false
-	print(name, " finished route and resumed normal movement.")
-	
-	# THE TRIGGER: When the route finishes, automatically grade the voyage!
-	 # Assumes they landed correctly for testing
 
 
 # =====================================================
 # 4. THE JUDGE (Validation)
 # =====================================================
 func grade_voyage(port_arrived_at: String) -> bool:
-
-	# Prevent scoring the same ship twice
-	if has_been_scored:
-		return false
-
-
+	if has_been_scored: return false
 	print("\n--- GRADING VOYAGE FOR ", hull_type.to_upper(), " [", numerical_mark, "] ---")
 
-
-	# =========================================
 	# 1. CHECK CORRECT FINAL DESTINATION
-	# =========================================
 	if port_arrived_at != target_final_destination:
-
-		print("FAILED!")
-		print("Wrong final destination.")
-		print("Arrived at: ", port_arrived_at)
-		print("Needed: ", target_final_destination)
-
+		print("FAILED! Wrong final destination.")
+		_set_hull_feedback_color(failure_emission_color)
 		return false
 
-
-	# =========================================
 	# 2. CHECK ALL REQUIRED MID DESTINATIONS
-	# =========================================
 	for req in mandatory_waypoints:
-
 		if not visited_locations.has(req):
-
-			print("FAILED!")
-			print("Missed required destination: ", req)
-
+			print("FAILED! Missed required destination: ", req)
+			_set_hull_feedback_color(failure_emission_color)
 			return false
 
-
-	# =========================================
-	# 3. CHECK FLAG REQUIREMENTS
-	# =========================================
-	for opt in valid_flag_options:
-
-		if not visited_locations.has(opt):
-
-			print("FAILED!")
-			print("Missed required flag destination: ", opt)
-
+	# 3. CHECK FLAG REQUIREMENTS (Law of Three)
+	if valid_flag_options.size() > 0:
+		var met_flag_req = false
+		for opt in valid_flag_options:
+			if visited_locations.has(opt):
+				met_flag_req = true
+				break
+		if not met_flag_req:
+			print("FAILED! Missed Icon requirement.")
+			_set_hull_feedback_color(failure_emission_color)
 			return false
 
-
-	# =========================================
 	# 4. SUCCESS - GIVE BASE POINTS
-	# =========================================
 	has_been_scored = true
 	has_finished_voyage = true
+	_set_hull_feedback_color(success_emission_color)
 
 	var score_manager = get_tree().get_first_node_in_group("score_manager")
-
 	if score_manager:
 		score_manager.add_points(BASE_POINTS)
 	else:
 		push_warning("ScoreManager not found!")
 
-
 	print("================================")
-	print("VOYAGE SUCCESS!")
-	print("SHIP: ", name)
-	print("POINTS AWARDED: ", BASE_POINTS)
+	print("VOYAGE SUCCESS: ", name)
 	print("================================")
-
 	return true
+
+
+# =====================================================
+# 5. DANGER ZONE PENALTIES
+# =====================================================
+func enter_danger_zone(zone_name: String) -> void:
+	if active_danger_zones.has(zone_name):
+		return
+
+	active_danger_zones[zone_name] = true
+	var score_manager = get_tree().get_first_node_in_group("score_manager")
+
+	if score_manager:
+		score_manager.add_points(-20)
+		print("!!! DANGER ZONE ENTERED: ", zone_name, " | PENALTY: -20 !!!")
+	else:
+		push_warning("ScoreManager not found!")
+
+
+func exit_danger_zone(zone_name: String) -> void:
+	if active_danger_zones.has(zone_name):
+		active_danger_zones.erase(zone_name)
+		print("Ship ", name, " left danger zone: ", zone_name)
+
+
+# =====================================================
+# 6. COLLISION DETECTION
+# =====================================================
+func check_ship_collisions() -> void:
+	var all_ships = get_tree().get_nodes_in_group("ship")
+	
+	for other_ship in all_ships:
+		if other_ship == self:
+			continue
+			
+		var my_pos = Vector2(global_position.x, global_position.z)
+		var other_pos = Vector2(other_ship.global_position.x, other_ship.global_position.z)
+		
+		if my_pos.distance_to(other_pos) <= crash_radius:
+			if not crashed_ships.has(other_ship):
+				crashed_ships.append(other_ship)
+				has_crashed = true
+				path_points.clear()
+				following_route = false
+				
+				if "crashed_ships" in other_ship:
+					other_ship.crashed_ships.append(self)
+				if "has_crashed" in other_ship:
+					other_ship.has_crashed = true
+				if "path_points" in other_ship:
+					other_ship.path_points.clear()
+				if "following_route" in other_ship:
+					other_ship.following_route = false
+				
+				print("💥 CRASH: ", name, " hit ", other_ship.name, "!")
+
+
+# =====================================================
+# 7. VISUAL FEEDBACK (Lighthouse Glow)
+# =====================================================
+func _set_hull_feedback_color(color: Color, duration: float = 3.0) -> void:
+	var lighthouse = get_tree().get_first_node_in_group("lighthouse_structure")
+	if not lighthouse:
+		push_warning("lighthouse_structure group node not found -- can't update Glowy pt2.tres.")
+		return
+
+	var found = false
+	for mesh in lighthouse.find_children("*", "MeshInstance3D"):
+		if mesh.mesh == null:
+			continue
+		for surface in range(mesh.mesh.get_surface_count()):
+			var material = mesh.get_active_material(surface)
+			if material == null:
+				continue
+			if not material.resource_path.ends_with("Glowy pt2.tres"):
+				continue
+
+			found = true
+			if material is StandardMaterial3D:
+				var mat = material.duplicate()
+				mat.emission_enabled = true
+				mat.emission = color
+				mat.emission_energy_multiplier = feedback_emission_energy
+				mesh.set_surface_override_material(surface, mat)
+			elif material is ShaderMaterial:
+				var mat = material.duplicate()
+				mat.set_shader_parameter("emission_color", color)
+				mesh.set_surface_override_material(surface, mat)
+
+			var mesh_ref = mesh
+			var surface_ref = surface
+			get_tree().create_timer(duration).timeout.connect(func():
+				if is_instance_valid(mesh_ref):
+					mesh_ref.set_surface_override_material(surface_ref, null)
+			)
+
+	if not found:
+		push_warning("Glowy pt2.tres was not found on the lighthouse.")
+
 
 func _ready() -> void:
 	base_speed = speed
-
 
 func set_speed_multiplier(multiplier: float) -> void:
 	speed = base_speed * multiplier

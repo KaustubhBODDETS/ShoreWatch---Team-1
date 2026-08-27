@@ -168,7 +168,7 @@ size = Vector3(1.6855469, 1, 3.7524414)
 
 [node name="Gameplay" type="Node3D" unique_id=1990958158]
 
-[node name="ShoreWatch_Lighthouse_Final(kinda)" parent="." unique_id=1614761069 instance=ExtResource("1_o06y3")]
+[node name="ShoreWatch_Lighthouse_Final(kinda)2" parent="." unique_id=1614761069 groups=["lighthouse_structure", "world_danger_zone"] instance=ExtResource("1_o06y3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=1827899870]
@@ -263,19 +263,19 @@ libraries/ = SubResource("AnimationLibrary_no8kt")
 autoplay = &"Cycle"
 
 [node name="Pirate Area" type="MeshInstance3D" parent="." unique_id=653038236 groups=["world_danger_zone"]]
-transform = Transform3D(100, 0, 0, 0, 20, 0, 0, 0, 100, 159, 0, 187)
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 159, 0, 187)
 mesh = SubResource("CylinderMesh_7huml")
 
 [node name="Sea Gates" type="MeshInstance3D" parent="." unique_id=1526176254 groups=["world_danger_zone"]]
-transform = Transform3D(90, 0, 0, 0, 20, 0, 0, 0, 90, -256, 0, 262)
+transform = Transform3D(90, 0, 0, 0, 1, 0, 0, 0, 90, -256, 0, 262)
 mesh = SubResource("CylinderMesh_xa52j")
 
 [node name="Storm" type="MeshInstance3D" parent="." unique_id=417425537 groups=["world_danger_zone"]]
-transform = Transform3D(130, 0, 0, 0, 20, 0, 0, 0, 130, -219.35815, 0, -156.669)
+transform = Transform3D(130, 0, 0, 0, 1, 0, 0, 0, 130, -219.35815, 0, -156.669)
 mesh = SubResource("CylinderMesh_nkxsg")
 
 [node name="Refuelling Dock" type="MeshInstance3D" parent="." unique_id=1343911349 groups=["world_danger_zone"]]
-transform = Transform3D(100, 0, 0, 0, 20, 0, 0, 0, 100, 264, 0, -255)
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 264, 0, -255)
 mesh = SubResource("CylinderMesh_sp3yk")
 
 [node name="The Trading Port" type="MeshInstance3D" parent="." unique_id=1070067422 groups=["final_destination"]]
@@ -298,5 +298,5 @@ mesh = SubResource("BoxMesh_r5vjg")
 script = ExtResource("16_hgpy0")
 
 [node name="Shallow Islands" type="MeshInstance3D" parent="." unique_id=1657917587 groups=["world_danger_zone"]]
-transform = Transform3D(90, 0, 0, 0, 20, 0, 0, 0, 90, -198, 0, 86)
+transform = Transform3D(90, 0, 0, 0, 1, 0, 0, 0, 90, -198, 0, 86)
 mesh = SubResource("CylinderMesh_r5vjg")
