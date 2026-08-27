@@ -42,6 +42,7 @@ boat_ui=""
 score_manager=""
 danger_zone=""
 lighthouse_structure=""
+feedback_light=""
 
 [input]
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://brbnwvqnxj1b8" path="res://Scenes/world.tscn" id="1_hf1ha"]
 [ext_resource type="Script" uid="uid://ceafs7nlgacy2" path="res://Scenes/crosshair.gd" id="2_wbxth"]
+[ext_resource type="Script" uid="uid://bjsd875xvbf0h" path="res://Scenes/screen_feedback.gd" id="3_jb71e"]
 [ext_resource type="Script" uid="uid://fx5ins30ybhk" path="res://Scenes/boat_ui.gd" id="3_ltefv"]
 [ext_resource type="PackedScene" uid="uid://bhmd1j8q7vvqf" path="res://Scenes/ShiftSystem.tscn" id="3_rg35f"]
 [ext_resource type="Script" uid="uid://wvd4tmuk070v" path="res://Scenes/manual_window.gd" id="4_rg35f"]
@@ -47,6 +48,52 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_wbxth")
+
+[node name="ScreenFeedback" type="Control" parent="SubViewport" unique_id=1696179871]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 240.0
+mouse_filter = 2
+script = ExtResource("3_jb71e")
+
+[node name="TopBorder" type="ColorRect" parent="SubViewport/ScreenFeedback" unique_id=1998307100]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 5.0
+grow_horizontal = 2
+color = Color(1, 1, 1, 0)
+
+[node name="BottomBorder" type="ColorRect" parent="SubViewport/ScreenFeedback" unique_id=2125174464]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(1, 1, 1, 0)
+
+[node name="LeftBorder" type="ColorRect" parent="SubViewport/ScreenFeedback" unique_id=2067689123]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="RightBorder" type="ColorRect" parent="SubViewport/ScreenFeedback" unique_id=270709811]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+grow_horizontal = 0
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
 [node name="BoatUI" type="CanvasLayer" parent="." unique_id=453863793 groups=["boat_ui"]]
 script = ExtResource("3_ltefv")
