@@ -20,6 +20,8 @@ const LIGHTHOUSE_MATERIAL_PATH := "res://Materials_Lighthouse/Glowy pt2.tres"
 @export var speed: float = 2.0
 
 var base_speed: float = 2.0
+@export var route_speed_boost: float = 15 # Adjust boost factor as desired
+var current_shift_multiplier: float = 1.0
 
 # Speed multiplier while following a radar route
 @export var route_speed_boost: float = 5.0
@@ -958,6 +960,18 @@ func enter_danger_zone(
 
 
 	else:
+
+	# 2. Stop the ship immediately
+	has_crashed = true
+	path_points.clear()
+	following_route = false
+	radar_selected = false
+
+	# 3. Tell radar to despawn the ship
+	var radar_node = get_tree().get_first_node_in_group("radar_ui")
+	if radar_node and radar_node.has_method("destroy_ship_and_marker"):
+		print("💀 SHIP DESTROYED BY DANGER ZONE: ", name, " entered ", zone_name)
+		radar_node.destroy_ship_and_marker(self, Color.RED)
 
 
 		push_warning(

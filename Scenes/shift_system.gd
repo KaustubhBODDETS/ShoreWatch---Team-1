@@ -1,177 +1,170 @@
 extends Control
 
-
 # ============================================================
 # SHIFT SETTINGS
 # ============================================================
-
 const MAX_SHIFTS := 3
+const REAL_SECONDS_PER_GAME_MINUTE := 0.1
+# Time spent showing the brief "DAY XX" banner
+const DAY_START_DELAY := 2.5
 
-# 1 real second = 1 in-game minute
-const REAL_SECONDS_PER_GAME_MINUTE := 1.0
-
-# Time spent showing Day Start / Shift End screens
-const SCREEN_DELAY := 3.0
-
+# Time spent showing the score/stats summary at shift end
+const SHIFT_END_DELAY := 6.0
 
 # ============================================================
 # SHIFT DIFFICULTY
 # ============================================================
-
 const SHIP_SPEED_MULTIPLIERS := [1.0, 1.25, 1.5]
-
-# Lower value = faster spawning
 const SPAWN_INTERVALS := [60.0, 45.0, 30.0]
 
-
 # ============================================================
-# CURRENT SHIFT STATE
+# STATE TRACKING
 # ============================================================
-
 var day: int = 1
 var hour: int = 0
 var minute: int = 0
-
-
 var shift_running: bool = false
 var clock_timer: float = 0.0
 
-
-# ============================================================
-# PAUSE STATE
-# ============================================================
-
+var is_main_menu: bool = true
 var game_paused: bool = false
 var all_shifts_finished: bool = false
-
 
 # ============================================================
 # SIGNALS
 # ============================================================
-
 signal shift_started(day: int)
 signal shift_ended(day: int)
 signal shift_changed(day: int)
-
 signal ship_speed_changed(multiplier: float)
 signal spawn_speed_changed(interval: float)
-
 
 # ============================================================
 # UI REFERENCES
 # ============================================================
-
 @onready var clock_label: Label = $ClockLabel
 
-
-# Day Start
-
+# Day Start & Shift End Overlays
 @onready var day_start_screen: TextureRect = $DayStart
 @onready var day_start_label: Label = $DayStart/DayStartLabel
-
-
-# Shift End
-
 @onready var shift_end_screen: TextureRect = $ShiftEnd
 @onready var shift_end_label: Label = $ShiftEnd/ShiftEndLabel
 
-
-# Pause Menu
-
-@onready var pause_menu: ColorRect = $PauseMenu
-
+# Menu Elements
+@onready var pause_menu: TextureRect = $PauseMenu
+@onready var menu_center: CenterContainer = $PauseMenu/MenuCenter
+@onready var menu_title: Label = $PauseMenu/MenuCenter/MenuBox/MenuTitle
 @onready var resume_button: Button = $PauseMenu/MenuCenter/MenuBox/Resume
 @onready var restart_button: Button = $PauseMenu/MenuCenter/MenuBox/Restart
 @onready var controls_button: Button = $PauseMenu/MenuCenter/MenuBox/Controls
 @onready var exit_button: Button = $PauseMenu/MenuCenter/MenuBox/Exit
 
-
 # Controls Panel
-
-@onready var controls_panel: ColorRect = $PauseMenu/ControlsPanel
+@onready var controls_panel: TextureRect = $PauseMenu/ControlsPanel
 @onready var controls_label: Label = $PauseMenu/ControlsPanel/ControlsLabel
 
 
 # ============================================================
-# READY
+# READY (Boots into Title Screen)
 # ============================================================
-
 func _ready() -> void:
-
-	# Continue processing even when the game is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	ship_speed_changed.connect(_on_ship_speed_changed)
 	spawn_speed_changed.connect(_on_spawn_speed_changed)
 
-	# --------------------------------------------------------
-	# Initial UI state
-	# --------------------------------------------------------
-
-	day_start_screen.visible = true
-	shift_end_screen.visible = false
-	clock_label.visible = false
-
-	pause_menu.visible = false
-	pause_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	controls_panel.visible = false
-
-	# --------------------------------------------------------
-	# Initial game state
-	# --------------------------------------------------------
-
-	day = 1
-	hour = 0
-	minute = 0
-	clock_timer = 0.0
-
-	day_start_label.text = "DAY %02d" % day
-
-	# --------------------------------------------------------
-	# Centre the Shift End text
-	# --------------------------------------------------------
-
+	# Text alignment
 	shift_end_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	shift_end_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-
-	# Also centre Day Start text
 	day_start_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	day_start_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
-	# --------------------------------------------------------
-	# Connect buttons
-	# --------------------------------------------------------
+	# Hide gameplay overlays
+	day_start_screen.visible = false
+	shift_end_screen.visible = false
+	clock_label.visible = false
+	controls_panel.visible = false
 
+	# Connect button signals
 	resume_button.pressed.connect(_on_resume_pressed)
 	restart_button.pressed.connect(_on_restart_pressed)
 	controls_button.pressed.connect(_on_controls_pressed)
 	exit_button.pressed.connect(_on_exit_pressed)
 
-	# --------------------------------------------------------
-	# Start Day 1
-	# --------------------------------------------------------
-
-	await get_tree().create_timer(
-		SCREEN_DELAY,
-		true
-	).timeout
-
-	start_shift()
+	# Lock the simulation and display the main start screen
+	_show_main_menu()
 
 
 # ============================================================
-# START SHIFT
+# MENU STATES
 # ============================================================
+func _show_main_menu() -> void:
+	is_main_menu = true
+	game_paused = true
+	get_tree().paused = true
 
+	menu_title.text = " "
+	resume_button.text = "-PLAY-"
+	restart_button.visible = false # Cleanly hidden via VBoxContainer
+
+	pause_menu.visible = true
+	menu_center.visible = true
+	controls_panel.visible = false
+	pause_menu.mouse_filter = Control.MOUSE_FILTER_STOP
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+func pause_game() -> void:
+	if is_main_menu:
+		return
+
+	var radar_node = get_tree().get_first_node_in_group("radar_ui")
+	if radar_node:
+		radar_node.visible = false
+
+	game_paused = true
+	menu_title.text = " "
+	resume_button.text = "-RESUME-"
+	restart_button.visible = true
+
+	pause_menu.visible = true
+	menu_center.visible = true
+	controls_panel.visible = false
+	pause_menu.mouse_filter = Control.MOUSE_FILTER_STOP
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	get_tree().paused = true
+
+
+func resume_game() -> void:
+	game_paused = false
+	pause_menu.visible = false
+	pause_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	controls_panel.visible = false
+	get_tree().paused = false
+
+	var orbit = get_tree().get_first_node_in_group("boat_orbit")
+	var radar = get_tree().get_first_node_in_group("radar_ui")
+	if (orbit and orbit.get("active")) or (radar and radar.visible):
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	else:
+		var player = get_tree().get_root().find_child("player", true, false)
+		if player and player.has_method("capture_mouse"):
+			player.capture_mouse()
+		else:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+
+# ============================================================
+# START SHIFT / GAMEPLAY LOOP
+# ============================================================
 func start_shift() -> void:
-
 	shift_running = true
-
 	hour = 0
 	minute = 0
 	clock_timer = 0.0
 
 	day_start_screen.visible = false
 	shift_end_screen.visible = false
+
 	var player = get_tree().get_root().find_child("player", true, false)
 	if player and player.has_method("capture_mouse"):
 		player.capture_mouse()
@@ -179,48 +172,28 @@ func start_shift() -> void:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 	clock_label.visible = true
-
 	update_clock()
 
-	# --------------------------------------------------------
-	# Apply shift difficulty
-	# --------------------------------------------------------
-
+	# Difficulty multipliers
 	var index := day - 1
-
-	ship_speed_changed.emit(
-		SHIP_SPEED_MULTIPLIERS[index]
-	)
-
-	spawn_speed_changed.emit(
-		SPAWN_INTERVALS[index]
-	)
+	ship_speed_changed.emit(SHIP_SPEED_MULTIPLIERS[index])
+	spawn_speed_changed.emit(SPAWN_INTERVALS[index])
 
 	var spawner = get_tree().get_first_node_in_group("ship_spawner")
 	if spawner and spawner.has_method("clear_and_respawn_boats"):
 		spawner.clear_and_respawn_boats()
+
 	shift_started.emit(day)
 	shift_changed.emit(day)
 
 
-# ============================================================
-# CLOCK
-# ============================================================
-
 func _process(delta: float) -> void:
-
-	if not shift_running:
-		return
-
-	if game_paused:
+	if not shift_running or game_paused:
 		return
 
 	clock_timer += delta
-
 	if clock_timer >= REAL_SECONDS_PER_GAME_MINUTE:
-
 		clock_timer -= REAL_SECONDS_PER_GAME_MINUTE
-
 		minute += 1
 
 		if minute >= 60:
@@ -229,130 +202,101 @@ func _process(delta: float) -> void:
 
 		update_clock()
 
-		# Shift ends at 06:00
-
 		if hour >= 6:
 			end_shift()
 
 
-# ============================================================
-# UPDATE CLOCK
-# ============================================================
-
 func update_clock() -> void:
+	clock_label.text = "DAY %02d - %02d:%02d" % [day, hour, minute]
 
-	clock_label.text = "DAY %02d - %02d:%02d" % [
-		day,
-		hour,
-		minute
-	]
-
-	# Calculate shift progress: 0.0 at 00:00 to 1.0 at 06:00 (360 total in-game minutes)
+	# Shift progression (0.0 at midnight to 1.0 at 6:00 AM)
 	var total_minutes: float = (hour * 60.0) + float(minute)
 	var progress: float = clamp(total_minutes / 360.0, 0.0, 1.0)
 
-	# Send progress to the WorldEnvironment controller
 	var env_ctrl = get_tree().get_first_node_in_group("environment_controller")
 	if env_ctrl and env_ctrl.has_method("update_time_of_day"):
 		env_ctrl.update_time_of_day(progress)
 
 
-# ============================================================
-# END SHIFT
-# ============================================================
-
 func end_shift() -> void:
-	
 	var radar = get_tree().get_first_node_in_group("radar_ui")
 	if radar and radar.has_method("close_radar"):
 		radar.close_radar()
-	
-	var radar_node = get_tree().get_first_node_in_group("radar_ui")
-	if radar_node:
-		radar_node.visible = false
+	elif radar:
+		radar.visible = false
 
 	if not shift_running:
 		return
 
 	shift_running = false
-
 	hour = 6
 	minute = 0
-
 	update_clock()
-
 	shift_ended.emit(day)
+
+	# Fetch statistics from radar.gd
+	var current_score: int = 0
+	var ships_reached: int = 0
+	var ships_failed: int = 0
+
+	if radar:
+		current_score = int(radar.get("score"))
+		ships_reached = int(radar.get("ships_reached_final_destination"))
+		ships_failed = int(radar.get("ships_despawned"))
+
+	# Format the end-of-shift screen text
+	var stats_display := "SHIFT END\nDAY %02d COMPLETE\n\nSCORE: %d\nSHIPS SUCCESSFULLY REACHED: %d\nSHIPS FAILED: %d" % [
+		day,
+		current_score,
+		ships_reached,
+		ships_failed
+	]
 
 	# --------------------------------------------------------
 	# FINAL SHIFT
 	# --------------------------------------------------------
-
 	if day >= MAX_SHIFTS:
-
-		shift_end_label.text = "SHIFT END\nDAY %02d COMPLETE" % day
-
+		shift_end_label.text = stats_display
 		shift_end_screen.visible = true
 
-		# Wait before showing the pause/restart menu
-		await get_tree().create_timer(
-			SCREEN_DELAY,
-			true
-		).timeout
+		await get_tree().create_timer(SHIFT_END_DELAY, true).timeout # <--- Long delay for stats
 
-		# Hide the shift end screen
 		shift_end_screen.visible = false
-
 		clock_label.visible = false
-
-		# Show pause menu
-		pause_menu.visible = true
-
-		# The game is effectively finished.
 		all_shifts_finished = true
-		game_paused = true
-		get_tree().paused = true
-
+		_show_main_menu()
 		return
-
 
 	# --------------------------------------------------------
 	# NORMAL SHIFT END
 	# --------------------------------------------------------
-
-	shift_end_label.text = "SHIFT END\nDAY %02d COMPLETE" % day
-
+	shift_end_label.text = stats_display
 	shift_end_screen.visible = true
 
-	await get_tree().create_timer(
-		SCREEN_DELAY,
-		true
-	).timeout
+	await get_tree().create_timer(SHIFT_END_DELAY, true).timeout # <--- Long delay for stats
 
-	# --------------------------------------------------------
-	# NEXT DAY
-	# --------------------------------------------------------
-
+	# Next day transition
 	day += 1
-
 	day_start_label.text = "DAY %02d" % day
-
 	shift_end_screen.visible = false
 	day_start_screen.visible = true
 
-	await get_tree().create_timer(
-		SCREEN_DELAY,
-		true
-	).timeout
+	await get_tree().create_timer(DAY_START_DELAY, true).timeout # <--- Short delay for "DAY XX"
 
 	start_shift()
 
 
 # ============================================================
-# ESC KEY / PAUSE
+# ESC KEY HIERARCHY
 # ============================================================
-
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		if is_main_menu:
+			if controls_panel.visible:
+				controls_panel.visible = false
+				menu_center.visible = true # Corrected: restores the buttons
+				get_viewport().set_input_as_handled()
+			return
 
 		# 1. Boat Orbit View -> Exit to Telescope
 		var orbit = get_tree().get_first_node_in_group("boat_orbit")
@@ -383,11 +327,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		# 4. Controls Sub-Panel -> Return to Pause Menu
 		if controls_panel.visible:
 			controls_panel.visible = false
-			pause_menu.visible = true
+			menu_center.visible = true # Bring back the buttons
 			get_viewport().set_input_as_handled()
 			return
 
-		# 5. Pause Game
+		# 5. Normal Gameplay -> Toggle Pause
 		if game_paused:
 			resume_game()
 		else:
@@ -397,57 +341,22 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 # ============================================================
-# PAUSE GAME
+# BUTTON HANDLERS
 # ============================================================
-
-func pause_game() -> void:
-	
-	var radar_node = get_tree().get_first_node_in_group("radar_ui")
-	if radar_node:
-		radar_node.visible = false
-
-	game_paused = true
-
-	pause_menu.visible = true
-	pause_menu.mouse_filter = Control.MOUSE_FILTER_STOP
-	controls_panel.visible = false
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	get_tree().paused = true
-
-
-# ============================================================
-# RESUME GAME
-# ============================================================
-
-func resume_game() -> void:
-
-	game_paused = false
-
-	pause_menu.visible = false
-	pause_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	controls_panel.visible = false
-
-	get_tree().paused = false
-	
-	var orbit = get_tree().get_first_node_in_group("boat_orbit")
-	var radar = get_tree().get_first_node_in_group("radar_ui")
-	if (orbit and orbit.get("active")) or (radar and radar.visible):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	else:
-		var player = get_tree().get_root().find_child("player", true, false)
-		if player and player.has_method("capture_mouse"):
-			player.capture_mouse()
-		else:
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-
-
-# ============================================================
-# PAUSE MENU BUTTONS
-# ============================================================
-
 func _on_resume_pressed() -> void:
+	if is_main_menu:
+		is_main_menu = false
+		game_paused = false
+		pause_menu.visible = false
+		pause_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		get_tree().paused = false
 
-	if all_shifts_finished:
+		# Show Day 1 splash
+		day_start_label.text = "DAY %02d" % day
+		day_start_screen.visible = true
+		await get_tree().create_timer(DAY_START_DELAY, true).timeout # <--- Short delay
+		start_shift()
+	elif all_shifts_finished:
 		get_tree().paused = false
 		get_tree().reload_current_scene()
 	else:
@@ -455,20 +364,16 @@ func _on_resume_pressed() -> void:
 
 
 func _on_restart_pressed() -> void:
-
-	# Restart the game.
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 
 func _on_controls_pressed() -> void:
-
-	pause_menu.visible = false
-	controls_panel.visible = true
+	menu_center.visible = false # Hide only the buttons
+	controls_panel.visible = true # Show the controls panel
 
 
 func _on_exit_pressed() -> void:
-
 	get_tree().paused = false
 	get_tree().quit()
 
@@ -477,6 +382,7 @@ func _on_ship_speed_changed(multiplier: float) -> void:
 	var spawner = get_tree().get_first_node_in_group("ship_spawner")
 	if spawner and spawner.has_method("set_ship_speed_multiplier"):
 		spawner.set_ship_speed_multiplier(multiplier)
+
 
 func _on_spawn_speed_changed(interval: float) -> void:
 	var spawner = get_tree().get_first_node_in_group("ship_spawner")

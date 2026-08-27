@@ -13,6 +13,8 @@ var radar_radius: float
 
 var ship_markers_map: Dictionary = {}
 var selected_ship: Node3D = null
+var ships_reached_final_destination: int = 0
+var ships_despawned: int = 0
 
 # Statistics
 var ships_reached_final_destination: int = 0
@@ -153,6 +155,8 @@ func _process(
 
 		# 3. Final destinations
 		check_final_destinations(ship)
+		
+		check_lighthouse_collision(ship)
 
 
 		# 4. Lighthouse collision
@@ -1043,7 +1047,6 @@ func check_ship_zones(
 			ship.global_position.x,
 			ship.global_position.z
 		)
-
 
 		var zone_pos_2d = Vector2(
 			zone_node.global_position.x,

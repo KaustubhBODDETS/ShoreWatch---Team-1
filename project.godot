@@ -43,6 +43,7 @@ score_manager=""
 danger_zone=""
 lighthouse_structure=""
 feedback_light=""
+lighthouse_danger=""
 
 [input]
 

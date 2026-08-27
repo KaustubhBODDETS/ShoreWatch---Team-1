@@ -173,7 +173,7 @@ size = Vector3(1.6855469, 1, 3.7524414)
 
 [node name="Gameplay" type="Node3D" unique_id=1990958158]
 
-[node name="ShoreWatch_Lighthouse_Final(kinda)2" parent="." unique_id=1614761069 groups=["lighthouse_structure", "world_danger_zone"] instance=ExtResource("1_o06y3")]
+[node name="ShoreWatch_Lighthouse_Final(kinda)2" parent="." unique_id=1614761069 groups=["lighthouse_danger", "lighthouse_structure"] instance=ExtResource("1_o06y3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=1827899870]
