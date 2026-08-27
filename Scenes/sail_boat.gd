@@ -17,7 +17,7 @@ const LIGHTHOUSE_MATERIAL_PATH := "res://Materials_Lighthouse/Glowy pt2.tres"
 @export var numerical_mark: String
 @export var flag_type: String
 
-@export var speed: float = 2.0
+@export var speed: float = 3.0
 
 var base_speed: float = 2.0
 
