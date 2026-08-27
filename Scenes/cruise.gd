@@ -10,6 +10,8 @@ const BASE_POINTS: int = 100
 @export var flag_type: String
 @export var speed: float = 2.0
 var base_speed: float = 2.0
+@export var route_speed_boost: float = 5 # Adjust boost factor as desired
+var current_shift_multiplier: float = 1.0
 
 # --- CAMERA / ORBIT SETTINGS ---
 @export var orbit_inner_radius: float = 10.0
@@ -130,15 +132,18 @@ func start_route(points: Array[Vector3]) -> void:
 
 	if path_points.is_empty():
 		following_route = false
+		_update_actual_speed()
 		return
 
 	following_route = true
+	_update_actual_speed() # <--- APPLY SPEED BOOST
 	radar_selected = false
 	has_finished_voyage = false
 	
 func resume_normal_movement() -> void:
 	following_route = false
 	radar_selected = false
+	_update_actual_speed() # <--- REVERT TO NORMAL SPEED
 
 
 # =====================================================
@@ -301,4 +306,9 @@ func _ready() -> void:
 	base_speed = speed
 
 func set_speed_multiplier(multiplier: float) -> void:
-	speed = base_speed * multiplier
+	current_shift_multiplier = multiplier
+	_update_actual_speed()
+
+func _update_actual_speed() -> void:
+	var active_boost = route_speed_boost if following_route else 1.0
+	speed = base_speed * current_shift_multiplier * active_boost
