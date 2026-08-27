@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://kfgxjdroiaiw" path="res://Images/petrol_icon.png" id="14_kn0ld"]
 [ext_resource type="Texture2D" uid="uid://db3dgkgbvmtkq" path="res://Images/cargo_icon.png" id="15_hgpy0"]
 [ext_resource type="Script" uid="uid://c1yi2f4blai3b" path="res://Scenes/score_manager.gd" id="16_hgpy0"]
+[ext_resource type="Script" uid="uid://bcyy6whstf6nw" path="res://Scenes/environment_controller.gd" id="16_t2t4p"]
 [ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="test_nigga"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yp4wr"]
@@ -77,6 +78,10 @@ fog_depth_end = 250.0
 volumetric_fog_density = 0.15
 volumetric_fog_detail_spread = 6.0
 adjustment_enabled = true
+
+[sub_resource type="Curve" id="Curve_t2t4p"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.72908366, 0.7845762), 0.0, 0.0, 0, 0, Vector2(1, 0.08030605), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="Animation" id="Animation_jjvhh"]
 resource_name = "Cycle"
@@ -257,6 +262,8 @@ flag_textures = Array[Texture2D]([null, ExtResource("14_kn0ld"), ExtResource("15
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1566515355]
 environment = SubResource("Environment_pyn1s")
+script = ExtResource("16_t2t4p")
+fog_decay_curve = SubResource("Curve_t2t4p")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment" unique_id=2016241364]
 libraries/ = SubResource("AnimationLibrary_no8kt")
@@ -300,3 +307,6 @@ script = ExtResource("16_hgpy0")
 [node name="Shallow Islands" type="MeshInstance3D" parent="." unique_id=1657917587 groups=["world_danger_zone"]]
 transform = Transform3D(90, 0, 0, 0, 1, 0, 0, 0, 90, -198, 0, 86)
 mesh = SubResource("CylinderMesh_r5vjg")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1298367080]
+shadow_enabled = true
