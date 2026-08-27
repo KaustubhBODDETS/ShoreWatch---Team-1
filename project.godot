@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="ShoreWatch"
 run/main_scene="uid://djxd5pcyy8mke"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
@@ -41,6 +41,7 @@ boat_orbit=""
 boat_ui=""
 score_manager=""
 danger_zone=""
+lighthouse_structure=""
 
 [input]
 

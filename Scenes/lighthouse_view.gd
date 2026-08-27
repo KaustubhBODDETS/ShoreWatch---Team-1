@@ -29,7 +29,12 @@ func _ready() -> void:
 func activate() -> void:
 	active = true
 	skip_first_mouse_motion = true 
-	
+
+	# Hide radar while telescope is in use
+	var radar = get_tree().get_first_node_in_group("radar_ui")
+	if radar:
+		radar.visible = false
+
 	if camera:
 		camera.current = true
 		camera.fov = max_fov 
@@ -47,18 +52,23 @@ func deactivate(return_to_radar: bool = true) -> void:
 	if spotlight:
 		spotlight.visible = false
 
+	# Always restore player camera behind UI
+	ViewManager.return_to_player()
+
 	if return_to_radar:
+		var boat_ui = get_tree().get_first_node_in_group("boat_ui")
+		if boat_ui:
+			boat_ui.visible = true
+
 		var radar = get_tree().get_first_node_in_group("radar_ui")
 		if radar:
-			# set_deferred delays the radar opening by 1 micro-frame. 
-			# This absolutely prevents your ESC key press from double-closing it!
-			radar.set_deferred("visible", true)
+			radar.visible = true
+			if radar.has_method("deselect_ship"):
+				radar.deselect_ship()
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-			return # BOOM. We stop here. We DO NOT wake the player up!
+			return
 
-	# Only wake the player up if we are completely exiting (Orbit mode)
-	ViewManager.return_to_player()
-	
+	# If exiting completely to player walking mode:
 	var player = get_tree().get_root().find_child("player", true, false)
 	if player and player.has_method("capture_mouse"):
 		player.capture_mouse()
@@ -119,8 +129,3 @@ func _unhandled_input(event: InputEvent) -> void:
 						if orbit:
 							deactivate(false) 
 							orbit.activate(boat_root)
-
-	# --- EXIT TELESCOPE VIEW (ESCAPE) ---
-	if event.is_action_pressed("ui_cancel"):
-		deactivate(true) 
-		get_viewport().set_input_as_handled()

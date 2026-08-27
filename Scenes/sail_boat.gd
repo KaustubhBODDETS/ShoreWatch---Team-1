@@ -225,11 +225,14 @@ func check_ship_collisions() -> void:
 		
 		if my_pos.distance_to(other_pos) <= crash_radius:
 			if not crashed_ships.has(other_ship):
+				
+				# 1. Freeze this ship
 				crashed_ships.append(other_ship)
 				has_crashed = true
 				path_points.clear()
 				following_route = false
 				
+				# 2. Freeze the other ship
 				if "crashed_ships" in other_ship:
 					other_ship.crashed_ships.append(self)
 				if "has_crashed" in other_ship:
@@ -240,6 +243,12 @@ func check_ship_collisions() -> void:
 					other_ship.following_route = false
 				
 				print("💥 CRASH: ", name, " hit ", other_ship.name, "!")
+				
+				# 3. TELL RADAR TO DELETE BOTH SHIPS
+				var radar_node = get_tree().get_first_node_in_group("radar_ui")
+				if radar_node and radar_node.has_method("destroy_ship_and_marker"):
+					radar_node.destroy_ship_and_marker(self, Color.RED)
+					radar_node.destroy_ship_and_marker(other_ship, Color.RED)
 
 
 # =====================================================
