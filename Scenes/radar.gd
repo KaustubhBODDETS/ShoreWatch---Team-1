@@ -1,8 +1,10 @@
 extends Control
 
+
 @export var radar_range: float = 50.0
 @export var marker_scene: PackedScene
 @export var radar_radius_ratio: float = 0.385
+
 
 @onready var ship_markers: Control = $ShipMarkers
 @onready var radar_center: ColorRect = $RadarCenter
@@ -13,8 +15,10 @@ var radar_radius: float
 
 var ship_markers_map: Dictionary = {}
 var selected_ship: Node3D = null
+
 var ships_reached_final_destination: int = 0
 var ships_despawned: int = 0
+
 
 # Route currently being drawn
 var current_route_points: Array[Vector2] = []
@@ -36,10 +40,12 @@ func _ready() -> void:
 	if not is_in_group("radar_ui"):
 		add_to_group("radar_ui")
 
+
 	radar_radius = (
 		min(size.x, size.y)
 		* radar_radius_ratio
 	)
+
 
 	radar_center.position = (
 		size / 2.0
@@ -71,6 +77,7 @@ func create_marker_for_ship(
 		if not ship.route_completed.is_connected(
 			ship_route_completed
 		):
+
 			ship.route_completed.connect(
 				ship_route_completed
 			)
@@ -87,7 +94,6 @@ func _process(
 	_delta: float
 ) -> void:
 
-
 	# -------------------------------------------------
 	# CLEAN UP DELETED SHIPS
 	# -------------------------------------------------
@@ -99,6 +105,7 @@ func _process(
 			if is_instance_valid(
 				ship_markers_map[tracked_ship]
 			):
+
 				ship_markers_map[
 					tracked_ship
 				].queue_free()
@@ -107,6 +114,7 @@ func _process(
 			ship_markers_map.erase(
 				tracked_ship
 			)
+
 
 			active_routes.erase(
 				tracked_ship
@@ -150,12 +158,10 @@ func _process(
 
 		# 3. Final destinations
 		check_final_destinations(ship)
-		
 
 
 		# 4. Lighthouse collision
 		check_lighthouse_collision(ship)
-
 
 
 # =====================================================
@@ -165,7 +171,6 @@ func _process(
 func update_ship_marker(
 	ship: Node3D
 ) -> void:
-
 
 	var marker = ship_markers_map[ship]
 
@@ -240,7 +245,6 @@ func update_ship_marker(
 		)
 
 
-
 # =====================================================
 # SHIP MARKER CLICKED
 # =====================================================
@@ -248,7 +252,6 @@ func update_ship_marker(
 func ship_marker_clicked(
 	ship: Node3D
 ) -> void:
-
 
 	if selected_ship == ship:
 
@@ -280,12 +283,14 @@ func ship_marker_clicked(
 	if marker.has_method(
 		"set_selected"
 	):
+
 		marker.set_selected(true)
 
 
 	if ship.has_method(
 		"set_radar_selected"
 	):
+
 		ship.set_radar_selected(true)
 
 
@@ -336,7 +341,6 @@ func ship_marker_clicked(
 			player.capture_mouse()
 
 
-
 # =====================================================
 # VIEW SHIP
 # =====================================================
@@ -344,7 +348,6 @@ func ship_marker_clicked(
 func view_ship(
 	ship: Node3D
 ) -> void:
-
 
 	self.visible = false
 
@@ -390,7 +393,6 @@ func view_ship(
 			player.capture_mouse()
 
 
-
 # =====================================================
 # START DRAWING ROUTE
 # =====================================================
@@ -398,7 +400,6 @@ func view_ship(
 func route_ship(
 	ship: Node3D
 ) -> void:
-
 
 	if selected_ship == ship:
 		return
@@ -424,6 +425,7 @@ func route_ship(
 	if marker.has_method(
 		"set_selected"
 	):
+
 		marker.set_selected(true)
 
 
@@ -443,11 +445,11 @@ func route_ship(
 	if ship.has_method(
 		"set_radar_selected"
 	):
+
 		ship.set_radar_selected(true)
 
 
 	update_route_visual()
-
 
 
 # =====================================================
@@ -456,14 +458,11 @@ func route_ship(
 
 func deselect_ship() -> void:
 
-
 	if selected_ship != null:
-
 
 		if ship_markers_map.has(
 			selected_ship
 		):
-
 
 			var marker = (
 				ship_markers_map[
@@ -475,6 +474,7 @@ func deselect_ship() -> void:
 			if marker.has_method(
 				"set_selected"
 			):
+
 				marker.set_selected(false)
 
 
@@ -495,7 +495,6 @@ func deselect_ship() -> void:
 			selected_ship
 		):
 
-
 			if selected_ship.has_method(
 				"resume_normal_movement"
 			):
@@ -512,20 +511,17 @@ func deselect_ship() -> void:
 	update_route_visual()
 
 
-
 # =====================================================
 # UPDATE ROUTE VISUAL
 # =====================================================
 
 func update_route_visual() -> void:
 
-
 	var routes_to_draw: Array = []
 
 
 	# Existing routes
 	for ship in active_routes:
-
 
 		if not is_instance_valid(ship):
 			continue
@@ -539,19 +535,15 @@ func update_route_visual() -> void:
 	# Route currently being drawn
 	if selected_ship != null:
 
-
 		if not active_routes.has(
 			selected_ship
 		):
 
-
 			if not current_route_points.is_empty():
-
 
 				if ship_markers_map.has(
 					selected_ship
 				):
-
 
 					var marker = (
 						ship_markers_map[
@@ -581,7 +573,6 @@ func update_route_visual() -> void:
 
 
 					for point in current_route_points:
-
 
 						var global_point = (
 							get_global_transform_with_canvas()
@@ -618,7 +609,6 @@ func update_route_visual() -> void:
 	)
 
 
-
 # =====================================================
 # MAP INPUT
 # =====================================================
@@ -627,7 +617,6 @@ func _input(
 	event: InputEvent
 ) -> void:
 
-
 	if selected_ship == null:
 		return
 
@@ -635,21 +624,17 @@ func _input(
 	if active_routes.has(
 		selected_ship
 	):
+
 		return
 
 
 	if event is InputEventMouseButton:
 
-
 		if (
-
 			event.button_index
 			== MOUSE_BUTTON_LEFT
-
 			and event.pressed
-
 		):
-
 
 			var click_position = (
 				event.position
@@ -659,13 +644,11 @@ func _input(
 			# Double click finishes route
 			if event.double_click:
 
-
 				if current_route_points.is_empty():
 
 					current_route_points.append(
 						click_position
 					)
-
 
 				elif current_route_points[
 					-1
@@ -682,7 +665,6 @@ func _input(
 
 
 				get_viewport().set_input_as_handled()
-
 
 				return
 
@@ -703,13 +685,11 @@ func _input(
 			get_viewport().set_input_as_handled()
 
 
-
 # =====================================================
 # FINISH ROUTE
 # =====================================================
 
 func finish_route() -> void:
-
 
 	if selected_ship == null:
 		return
@@ -795,7 +775,6 @@ func finish_route() -> void:
 	update_route_visual()
 
 
-
 # =====================================================
 # SHIP ROUTE COMPLETED
 # =====================================================
@@ -803,7 +782,6 @@ func finish_route() -> void:
 func ship_route_completed(
 	ship: Node3D
 ) -> void:
-
 
 	if not active_routes.has(ship):
 		return
@@ -814,7 +792,6 @@ func ship_route_completed(
 
 	if selected_ship == ship:
 
-
 		var marker = (
 			ship_markers_map[ship]
 		)
@@ -823,6 +800,7 @@ func ship_route_completed(
 		if marker.has_method(
 			"set_selected"
 		):
+
 			marker.set_selected(false)
 
 
@@ -852,7 +830,6 @@ func ship_route_completed(
 	update_route_visual()
 
 
-
 # =====================================================
 # START SHIP ROUTE
 # =====================================================
@@ -860,7 +837,6 @@ func ship_route_completed(
 func start_ship_route(
 	ship: Node3D
 ) -> void:
-
 
 	if not active_routes.has(ship):
 		return
@@ -879,11 +855,32 @@ func start_ship_route(
 	var world_points: Array[Vector3] = []
 
 
+	# =================================================
+	# IMPORTANT HEIGHT FIX
+	# =================================================
+	#
+	# Store the ship's current Y position BEFORE
+	# converting radar points to world positions.
+	#
+	# The spawner has already placed the ship at its
+	# correct height, e.g.:
+	#
+	# Rowboat  = Y + 10.0
+	# Sailboat = Y + 10.0
+	# Cruise   = Y + 10.5
+	#
+	# We preserve that height for every route point.
+	# =================================================
+
+	var ship_height: float = ship.global_position.y
+
+
 	for radar_point in radar_points:
 
 		world_points.append(
 			radar_to_world(
-				radar_point
+				radar_point,
+				ship_height
 			)
 		)
 
@@ -897,15 +894,14 @@ func start_ship_route(
 		)
 
 
-
 # =====================================================
 # RADAR POSITION -> WORLD POSITION
 # =====================================================
 
 func radar_to_world(
-	radar_position: Vector2
+	radar_position: Vector2,
+	height: float
 ) -> Vector3:
-
 
 	var center = (
 		get_radar_center()
@@ -929,13 +925,15 @@ func radar_to_world(
 		normalized_offset.x
 		* radar_range,
 
-		0.0,
+		# IMPORTANT:
+		# Previously this was 0.0.
+		# Now it preserves the ship's height.
+		height,
 
 		-normalized_offset.y
 		* radar_range
 
 	)
-
 
 
 # =====================================================
@@ -946,7 +944,6 @@ func update_ship_route_progress(
 	ship: Node3D,
 	_remaining_points_count: int
 ) -> void:
-
 
 	if not active_routes.has(ship):
 		return
@@ -968,7 +965,6 @@ func update_ship_route_progress(
 
 
 		if ship_markers_map.has(ship):
-
 
 			var marker = (
 				ship_markers_map[ship]
@@ -997,7 +993,6 @@ func update_ship_route_progress(
 		update_route_visual()
 
 
-
 # =====================================================
 # MID DESTINATION DETECTION
 # =====================================================
@@ -1005,7 +1000,6 @@ func update_ship_route_progress(
 func check_ship_zones(
 	ship: Node3D
 ) -> void:
-
 
 	if not "visited_locations" in ship:
 		return
@@ -1026,7 +1020,6 @@ func check_ship_zones(
 
 	for zone_node in zone_nodes:
 
-
 		var zone_name = (
 			zone_node.name
 		)
@@ -1042,6 +1035,7 @@ func check_ship_zones(
 			ship.global_position.z
 		)
 
+
 		var zone_pos_2d = Vector2(
 			zone_node.global_position.x,
 			zone_node.global_position.z
@@ -1052,11 +1046,9 @@ func check_ship_zones(
 			zone_pos_2d
 		) <= zone_radius:
 
-
 			if not ship.visited_locations.has(
 				zone_name
 			):
-
 
 				var is_required = (
 					ship.mandatory_waypoints.has(
@@ -1081,7 +1073,6 @@ func check_ship_zones(
 					or is_flag_option
 				):
 
-
 					ship.visited_locations.append(
 						zone_name
 					)
@@ -1097,10 +1088,7 @@ func check_ship_zones(
 
 				# ---------------------------------
 				# WRONG MID DESTINATION
-				#
-				# IMPORTANT:
-				# SHIP CONTINUES MOVING.
-				# IT IS NOT DESTROYED.
+				# SHIP CONTINUES MOVING
 				# ---------------------------------
 
 				else:
@@ -1114,12 +1102,9 @@ func check_ship_zones(
 					)
 
 
-					# Mark as visited so this message
-					# does not repeat every frame.
 					ship.visited_locations.append(
 						zone_name
 					)
-
 
 
 # =====================================================
@@ -1129,7 +1114,6 @@ func check_ship_zones(
 func check_final_destinations(
 	ship: Node3D
 ) -> void:
-
 
 	if not "visited_locations" in ship:
 		return
@@ -1149,7 +1133,6 @@ func check_final_destinations(
 
 
 	for dest_node in destination_nodes:
-
 
 		var dest_name = (
 			dest_node.name
@@ -1177,11 +1160,9 @@ func check_final_destinations(
 			dest_pos_2d
 		) <= dest_radius:
 
-
 			if not ship.visited_locations.has(
 				dest_name
 			):
-
 
 				ship.visited_locations.append(
 					dest_name
@@ -1197,7 +1178,6 @@ func check_final_destinations(
 					== ship.target_final_destination
 				):
 
-
 					var passed_grading = (
 						ship.grade_voyage(
 							dest_name
@@ -1206,7 +1186,6 @@ func check_final_destinations(
 
 
 					if passed_grading:
-
 
 						print(
 							"SUCCESS: ",
@@ -1225,7 +1204,6 @@ func check_final_destinations(
 
 
 					else:
-
 
 						print(
 							"FAILED: ",
@@ -1254,7 +1232,6 @@ func check_final_destinations(
 
 				else:
 
-
 					print(
 						"WRONG PORT: ",
 						ship.name,
@@ -1281,7 +1258,6 @@ func check_final_destinations(
 				return
 
 
-
 # =====================================================
 # DANGER ZONE DETECTION
 # =====================================================
@@ -1290,10 +1266,10 @@ func check_danger_zones(
 	ship: Node3D
 ) -> void:
 
-
 	if not ship.has_method(
 		"enter_danger_zone"
 	):
+
 		return
 
 
@@ -1305,7 +1281,6 @@ func check_danger_zones(
 
 
 	for zone_node in danger_zone_nodes:
-
 
 		var zone_name = (
 			zone_node.name
@@ -1338,14 +1313,11 @@ func check_danger_zones(
 
 		if distance <= zone_radius:
 
-
 			ship.enter_danger_zone(
 				zone_name
 			)
 
-
 		else:
-
 
 			if ship.has_method(
 				"exit_danger_zone"
@@ -1356,7 +1328,6 @@ func check_danger_zones(
 				)
 
 
-
 # =====================================================
 # LIGHTHOUSE COLLISION
 # =====================================================
@@ -1364,7 +1335,6 @@ func check_danger_zones(
 func check_lighthouse_collision(
 	ship: Node3D
 ) -> void:
-
 
 	if not is_instance_valid(ship):
 		return
@@ -1384,7 +1354,6 @@ func check_lighthouse_collision(
 
 
 	for lighthouse in lighthouse_nodes:
-
 
 		if not is_instance_valid(lighthouse):
 			continue
@@ -1410,7 +1379,6 @@ func check_lighthouse_collision(
 		if ship_pos_2d.distance_to(
 			lighthouse_pos_2d
 		) <= lighthouse_radius:
-
 
 			print(
 				"LIGHTHOUSE HIT: ",
@@ -1471,7 +1439,6 @@ func check_lighthouse_collision(
 			return
 
 
-
 # =====================================================
 # CLEANUP / DESPAWN LOGIC
 # =====================================================
@@ -1498,21 +1465,34 @@ func destroy_ship_and_marker(
 		deselect_ship()
 
 	if ship_markers_map.has(ship):
-		var marker = ship_markers_map[ship]
+
+		var marker = (
+			ship_markers_map[ship]
+		)
+
+
 		if is_instance_valid(marker):
 			marker.modulate = marker_color
 
 	await get_tree().create_timer(1.5).timeout
 
 	if is_instance_valid(ship):
+
 		if ship_markers_map.has(ship):
-			var m = ship_markers_map[ship]
+
+			var m = (
+				ship_markers_map[ship]
+			)
+
+
 			if is_instance_valid(m):
 				m.queue_free()
 			ship_markers_map.erase(ship)
 
 		ship.queue_free()
 
+
+		ships_despawned += 1
 
 
 # =====================================================
@@ -1527,13 +1507,11 @@ func get_radar_center() -> Vector2:
 	)
 
 
-
 # =====================================================
 # CLOSE RADAR
 # =====================================================
 
 func close_radar() -> void:
-
 
 	if not visible:
 		return
@@ -1569,4 +1547,4 @@ func close_radar() -> void:
 
 		Input.set_mouse_mode(
 			Input.MOUSE_MODE_CAPTURED
-		)
+	)
