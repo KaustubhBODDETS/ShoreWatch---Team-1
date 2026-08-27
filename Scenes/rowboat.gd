@@ -12,10 +12,10 @@ const BASE_POINTS: int = 100
 var base_speed: float = 2.0
 
 # --- CAMERA / ORBIT SETTINGS ---
-@export var orbit_inner_radius: float = 10.0
-@export var orbit_outer_radius: float = 40.0
-@export var orbit_zoom_start_radius: float = 20.0
-@export var orbit_height_offset: float = 10.0
+@export var orbit_inner_radius: float = 5.0
+@export var orbit_outer_radius: float = 20.0
+@export var orbit_zoom_start_radius: float = 10.0
+@export var orbit_height_offset: float = 0.0
 
 # --- DESTINATION FEEDBACK COLORS ---
 @export var success_emission_color: Color = Color(0.102, 1.0, 0.337, 1.0)

@@ -23,7 +23,7 @@ outline_modulate = Color(1, 1, 1, 0)
 text = "HEYY"
 font = SubResource("FontVariation_8g13e")
 
-[node name="Cube" parent="." index="1" unique_id=20614977]
+[node name="Cube" parent="." index="1" unique_id=1129006945]
 transform = Transform3D(-10.661046, 0, -2.2195886e-06, 0, 2.1534004, 0, 9.320182e-07, 0, -25.389133, 0, 8.418228, 0)
 surface_material_override/3 = ExtResource("3_ruh2p")
 
