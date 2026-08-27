@@ -1,0 +1,312 @@
+[gd_scene format=3 uid="uid://brbnwvqnxj1b8"]
+
+[ext_resource type="Shader" uid="uid://c6thbpbswbyox" path="res://shader/water.gdshader" id="1_5ukr8"]
+[ext_resource type="PackedScene" uid="uid://cb7ti36x88l3r" path="res://Scenes/ShoreWatch_Lighthouse_Final(kinda).glb" id="1_o06y3"]
+[ext_resource type="Script" uid="uid://d1gcrcek3qbcy" path="res://Scenes/player.gd" id="2_o06y3"]
+[ext_resource type="Shader" uid="uid://jtet8c74hym0" path="res://shader/pixelart_stylizer.gdshader" id="4_5v1tr"]
+[ext_resource type="AudioStream" uid="uid://d1i2sgc3bpub6" path="res://sfx and music/Walking.mp3" id="6_c5t2i"]
+[ext_resource type="Script" uid="uid://djkn2nan37tfd" path="res://Scenes/eyepiece_monitor.gd" id="8_hgpy0"]
+[ext_resource type="Script" uid="uid://cwqd6f1qxl21s" path="res://Scenes/lighthouse_view.gd" id="8_k7acu"]
+[ext_resource type="Script" uid="uid://bljndsajip5rf" path="res://Scenes/spawner.gd" id="9_0fj1v"]
+[ext_resource type="Script" uid="uid://dnwt145r2c0gi" path="res://Scenes/boat_orbit.gd" id="9_5v1tr"]
+[ext_resource type="PackedScene" uid="uid://10ls83h7uqx0" path="res://Scenes/SailBoat.tscn" id="10_ikia7"]
+[ext_resource type="PackedScene" uid="uid://dmtt4gr35orh3" path="res://Scenes/cruise.tscn" id="11_e0ngr"]
+[ext_resource type="PackedScene" uid="uid://btv23p6g43vcr" path="res://Scenes/rowboat.tscn" id="12_kn0ld"]
+[ext_resource type="Texture2D" uid="uid://kfgxjdroiaiw" path="res://Images/petrol_icon.png" id="14_kn0ld"]
+[ext_resource type="Texture2D" uid="uid://db3dgkgbvmtkq" path="res://Images/cargo_icon.png" id="15_hgpy0"]
+[ext_resource type="Script" uid="uid://c1yi2f4blai3b" path="res://Scenes/score_manager.gd" id="16_hgpy0"]
+[ext_resource type="Script" uid="uid://bcyy6whstf6nw" path="res://Scenes/environment_controller.gd" id="16_t2t4p"]
+[ext_resource type="Script" uid="uid://bpjtj58i4ix4p" path="res://Scenes/camera_3d.gd" id="test_nigga"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yp4wr"]
+render_priority = 0
+shader = ExtResource("1_5ukr8")
+shader_parameter/out_color = Color(0, 0.3321586, 0.58501047, 1)
+shader_parameter/amount = 0.60000002198023
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ra47u"]
+material = SubResource("ShaderMaterial_yp4wr")
+size = Vector2(200, 200)
+subdivide_width = 100
+subdivide_depth = 100
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0ngr"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_r5xtw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1qnfl"]
+render_priority = -128
+shader = ExtResource("4_5v1tr")
+shader_parameter/vignette_strength = 0.9
+shader_parameter/saturation = 0.8
+shader_parameter/color_tint = Color(0.92, 1, 0.94, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_urrcd"]
+flip_faces = true
+size = Vector2(10, 10)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_decfu"]
+height = 1.449707
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k7acu"]
+height = 0.5
+radius = 1.5
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yq1aw"]
+sky_top_color = Color(0.17655286, 0.21884465, 0.27518398, 1)
+sky_horizon_color = Color(0.19351676, 0.1982162, 0.20762596, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.81922764, 0.81922776, 0.8192278, 1)
+
+[sub_resource type="Sky" id="Sky_kry3j"]
+sky_material = SubResource("ProceduralSkyMaterial_yq1aw")
+
+[sub_resource type="Environment" id="Environment_pyn1s"]
+background_mode = 2
+sky = SubResource("Sky_kry3j")
+tonemap_mode = 3
+sdfgi_enabled = true
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.23711547, 0.26055875, 0.29703546, 1)
+fog_density = 1.0
+fog_depth_curve = 0.7578582
+fog_depth_begin = 0.0
+fog_depth_end = 250.0
+volumetric_fog_density = 0.15
+volumetric_fog_detail_spread = 6.0
+adjustment_enabled = true
+
+[sub_resource type="Curve" id="Curve_t2t4p"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.72908366, 0.7845762), 0.0, 0.0, 0, 0, Vector2(1, 0.34576678), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Animation" id="Animation_jjvhh"]
+resource_name = "Cycle"
+length = 6.0
+loop_mode = 2
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:sky:sky_material:ground_horizon_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:sky:sky_material:ground_bottom_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.16350216, 0.16350219, 0.16350216, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kry3j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:sky:sky_material:ground_horizon_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.81922764, 0.81922776, 0.8192278, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:sky:sky_material:ground_bottom_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_no8kt"]
+_data = {
+&"Cycle": SubResource("Animation_jjvhh"),
+&"RESET": SubResource("Animation_kry3j")
+}
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7huml"]
+top_radius = 1.0092773
+bottom_radius = 1.0092773
+height = 1.2114258
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xa52j"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nkxsg"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sp3yk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7huml"]
+size = Vector3(5.07428, 1, 2.3562012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xa52j"]
+size = Vector3(1.7211914, 1, 7.73822)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nkxsg"]
+size = Vector3(3.7783813, 1, 0.81396484)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r5vjg"]
+size = Vector3(1.6855469, 1, 3.7524414)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r5vjg"]
+
+[node name="Gameplay" type="Node3D" unique_id=1990958158]
+
+[node name="ShoreWatch_Lighthouse_Final(kinda)2" parent="." unique_id=1614761069 groups=["lighthouse_structure", "world_danger_zone"] instance=ExtResource("1_o06y3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=1827899870]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.9030533, 1.3302212, -0.15453339)
+mesh = SubResource("PlaneMesh_ra47u")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Water" unique_id=874869502]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Water/StaticBody3D" unique_id=1431880828]
+shape = SubResource("BoxShape3D_e0ngr")
+disabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1007683068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.498, 0)
+light_energy = 20.0
+omni_range = 10.0
+
+[node name="player" type="CharacterBody3D" parent="." unique_id=1321430936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.522404, 6.3200483)
+script = ExtResource("2_o06y3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="player" unique_id=318470895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_r5xtw")
+
+[node name="Camera3D" type="Camera3D" parent="player/MeshInstance3D" unique_id=165931401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016275883, 0.78349817, 0.27258635)
+script = ExtResource("test_nigga")
+
+[node name="RayCast3D" type="RayCast3D" parent="player/MeshInstance3D/Camera3D" unique_id=1164715282]
+target_position = Vector3(0, 0, -2)
+
+[node name="Postprocess" type="MeshInstance3D" parent="player/MeshInstance3D/Camera3D" unique_id=1167556240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6082773)
+material_override = SubResource("ShaderMaterial_1qnfl")
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_urrcd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=2082713624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2824541, 0)
+shape = SubResource("CapsuleShape3D_decfu")
+
+[node name="FootstepAudio" type="AudioStreamPlayer" parent="player" unique_id=655176478]
+stream = ExtResource("6_c5t2i")
+
+[node name="LighthouseViewPivot" type="Node3D" parent="." unique_id=147068777 groups=["lighthouse_view"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 43, 0)
+script = ExtResource("8_k7acu")
+
+[node name="LighthouseCamera" type="Camera3D" parent="LighthouseViewPivot" unique_id=1582088863]
+
+[node name="LighthouseSpotlight" type="SpotLight3D" parent="LighthouseViewPivot/LighthouseCamera" unique_id=1676412646]
+visible = false
+light_color = Color(1, 1, 0, 1)
+light_energy = 10000.0
+spot_range = 250.0
+spot_angle = 2.0
+
+[node name="ShipRay" type="RayCast3D" parent="LighthouseViewPivot/LighthouseCamera" unique_id=1601344795]
+target_position = Vector3(0, 0, -2000)
+
+[node name="EyepieceMonitor" type="StaticBody3D" parent="." unique_id=612234026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.39719, 0)
+collision_mask = 0
+script = ExtResource("8_hgpy0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EyepieceMonitor" unique_id=357690419]
+shape = SubResource("CylinderShape3D_k7acu")
+
+[node name="OrbitPivot" type="Node3D" parent="." unique_id=2110263509 groups=["boat_orbit"]]
+script = ExtResource("9_5v1tr")
+
+[node name="Camera3D" type="Camera3D" parent="OrbitPivot" unique_id=348380690]
+
+[node name="CursorLight" type="SpotLight3D" parent="OrbitPivot/Camera3D" unique_id=573006516]
+light_energy = 50.0
+shadow_enabled = true
+spot_range = 50.0
+spot_attenuation = 0.5
+spot_angle = 10.0
+
+[node name="ShipSpawner" type="Node3D" parent="." unique_id=134971667]
+script = ExtResource("9_0fj1v")
+ship_scenes = Array[PackedScene]([ExtResource("10_ikia7"), ExtResource("11_e0ngr"), ExtResource("12_kn0ld")])
+flag_textures = Array[Texture2D]([null, ExtResource("14_kn0ld"), ExtResource("15_hgpy0")])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1566515355]
+environment = SubResource("Environment_pyn1s")
+script = ExtResource("16_t2t4p")
+fog_decay_curve = SubResource("Curve_t2t4p")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment" unique_id=2016241364]
+libraries/ = SubResource("AnimationLibrary_no8kt")
+autoplay = &"Cycle"
+
+[node name="Pirate Area" type="MeshInstance3D" parent="." unique_id=653038236 groups=["danger_zone"]]
+transform = Transform3D(100, 0, 0, 0, 20, 0, 0, 0, 100, 159, 0, 187)
+mesh = SubResource("CylinderMesh_7huml")
+
+[node name="Sea Gates" type="MeshInstance3D" parent="." unique_id=1526176254 groups=["world_danger_zone"]]
+transform = Transform3D(90, 0, 0, 0, 1, 0, 0, 0, 90, -256, 0, 262)
+mesh = SubResource("CylinderMesh_xa52j")
+
+[node name="Storm" type="MeshInstance3D" parent="." unique_id=417425537 groups=["danger_zone"]]
+transform = Transform3D(130, 0, 0, 0, 20, 0, 0, 0, 130, -219.35815, 0, -156.669)
+mesh = SubResource("CylinderMesh_nkxsg")
+
+[node name="Refuelling Dock" type="MeshInstance3D" parent="." unique_id=1343911349 groups=["world_danger_zone"]]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 264, 0, -255)
+mesh = SubResource("CylinderMesh_sp3yk")
+
+[node name="The Trading Port" type="MeshInstance3D" parent="." unique_id=1070067422 groups=["final_destination"]]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 50, 2.9388428, 0, 447.00696)
+mesh = SubResource("BoxMesh_7huml")
+
+[node name="Military Outpost" type="MeshInstance3D" parent="." unique_id=1186389683 groups=["final_destination"]]
+transform = Transform3D(100, 0, 0, 0, 0.99999994, 0, 0, 0, 50, 416.24747, 0, 2.046)
+mesh = SubResource("BoxMesh_xa52j")
+
+[node name="The Fishing Ground" type="MeshInstance3D" parent="." unique_id=1543424702 groups=["final_destination"]]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 200, 2.597046, 0, -417.30832)
+mesh = SubResource("BoxMesh_nkxsg")
+
+[node name="Bay Harbour" type="MeshInstance3D" parent="." unique_id=28229478 groups=["final_destination"]]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, -413.93982, 0, -2.368164)
+mesh = SubResource("BoxMesh_r5vjg")
+
+[node name="ScoreManager" type="Node" parent="." unique_id=1517138109 groups=["score_manager"]]
+script = ExtResource("16_hgpy0")
+
+[node name="Short Islands" type="MeshInstance3D" parent="." unique_id=1657917587 groups=["world_danger_zone"]]
+transform = Transform3D(90, 0, 0, 0, 20, 0, 0, 0, 90, -198, 0, 86)
+mesh = SubResource("CylinderMesh_r5vjg")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1298367080]
+shadow_enabled = true

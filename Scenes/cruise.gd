@@ -23,9 +23,7 @@ var base_speed: float = 2.0
 @export var feedback_emission_energy: float = 2.0
 
 # --- DESTINATION FEEDBACK COLORS ---
-@export var success_emission_color: Color = Color(0.102, 1.0, 0.337, 1.0)
-@export var failure_emission_color: Color = Color(1.0, 0.192, 0.235, 1.0)
-@export var feedback_emission_energy: float = 2.0
+
 
 # --- VALIDATION VARIABLES ---
 var target_final_destination: String = ""
