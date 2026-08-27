@@ -80,7 +80,7 @@ volumetric_fog_detail_spread = 6.0
 adjustment_enabled = true
 
 [sub_resource type="Curve" id="Curve_t2t4p"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.72908366, 0.7845762), 0.0, 0.0, 0, 0, Vector2(1, 0.08030605), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.72908366, 0.7845762), 0.0, 0.0, 0, 0, Vector2(1, 0.34576678), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Animation" id="Animation_jjvhh"]

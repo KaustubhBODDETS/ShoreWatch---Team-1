@@ -8,7 +8,7 @@ extends Control
 const MAX_SHIFTS := 3
 
 # 1 real second = 1 in-game minute
-const REAL_SECONDS_PER_GAME_MINUTE := 0.1
+const REAL_SECONDS_PER_GAME_MINUTE := 1.0
 
 # Time spent showing Day Start / Shift End screens
 const SCREEN_DELAY := 3.0
