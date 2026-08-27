@@ -4,8 +4,12 @@ extends Control
 # SHIFT SETTINGS
 # ============================================================
 const MAX_SHIFTS := 3
-const REAL_SECONDS_PER_GAME_MINUTE := 1.0
-const SCREEN_DELAY := 3.0
+const REAL_SECONDS_PER_GAME_MINUTE := 0.1
+# Time spent showing the brief "DAY XX" banner
+const DAY_START_DELAY := 2.5
+
+# Time spent showing the score/stats summary at shift end
+const SHIFT_END_DELAY := 6.0
 
 # ============================================================
 # SHIFT DIFFICULTY
@@ -230,25 +234,54 @@ func end_shift() -> void:
 	update_clock()
 	shift_ended.emit(day)
 
+	# Fetch statistics from radar.gd
+	var current_score: int = 0
+	var ships_reached: int = 0
+	var ships_failed: int = 0
+
+	if radar:
+		current_score = int(radar.get("score"))
+		ships_reached = int(radar.get("ships_reached_final_destination"))
+		ships_failed = int(radar.get("ships_despawned"))
+
+	# Format the end-of-shift screen text
+	var stats_display := "SHIFT END\nDAY %02d COMPLETE\n\nSCORE: %d\nSHIPS SUCCESSFULLY REACHED: %d\nSHIPS FAILED: %d" % [
+		day,
+		current_score,
+		ships_reached,
+		ships_failed
+	]
+
+	# --------------------------------------------------------
+	# FINAL SHIFT
+	# --------------------------------------------------------
 	if day >= MAX_SHIFTS:
-		shift_end_label.text = "SHIFT END\nDAY %02d COMPLETE" % day
+		shift_end_label.text = stats_display
 		shift_end_screen.visible = true
-		await get_tree().create_timer(SCREEN_DELAY, true).timeout
+
+		await get_tree().create_timer(SHIFT_END_DELAY, true).timeout # <--- Long delay for stats
+
 		shift_end_screen.visible = false
 		clock_label.visible = false
 		all_shifts_finished = true
 		_show_main_menu()
 		return
 
-	shift_end_label.text = "SHIFT END\nDAY %02d COMPLETE" % day
+	# --------------------------------------------------------
+	# NORMAL SHIFT END
+	# --------------------------------------------------------
+	shift_end_label.text = stats_display
 	shift_end_screen.visible = true
-	await get_tree().create_timer(SCREEN_DELAY, true).timeout
 
+	await get_tree().create_timer(SHIFT_END_DELAY, true).timeout # <--- Long delay for stats
+
+	# Next day transition
 	day += 1
 	day_start_label.text = "DAY %02d" % day
 	shift_end_screen.visible = false
 	day_start_screen.visible = true
-	await get_tree().create_timer(SCREEN_DELAY, true).timeout
+
+	await get_tree().create_timer(DAY_START_DELAY, true).timeout # <--- Short delay for "DAY XX"
 
 	start_shift()
 
@@ -318,10 +351,10 @@ func _on_resume_pressed() -> void:
 		pause_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		get_tree().paused = false
 
-		# Show Day 1 splash before gameplay starts
+		# Show Day 1 splash
 		day_start_label.text = "DAY %02d" % day
 		day_start_screen.visible = true
-		await get_tree().create_timer(SCREEN_DELAY, true).timeout
+		await get_tree().create_timer(DAY_START_DELAY, true).timeout # <--- Short delay
 		start_shift()
 	elif all_shifts_finished:
 		get_tree().paused = false
