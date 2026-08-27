@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ca46ehrxxidml" path="res://Scenes/shift_system.gd" id="1_xaqo3"]
 [ext_resource type="FontFile" uid="uid://dx23auiwl52ei" path="res://fonts/Black Goth - Reguler.otf" id="2_opccu"]
+[ext_resource type="Texture2D" uid="uid://iiacc3r8e5ta" path="res://shader/start_screen.png" id="3_5daf1"]
+[ext_resource type="Texture2D" uid="uid://0in28nq60wbq" path="res://shader/background_screen.png" id="4_bup1a"]
 
 [node name="ShiftSystem" type="Control" unique_id=143499812]
 process_mode = 3
@@ -34,6 +36,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("4_bup1a")
 
 [node name="DayStartLabel" type="Label" parent="DayStart" unique_id=18761322]
 layout_mode = 1
@@ -42,14 +45,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -26.5
-offset_top = -11.5
-offset_right = 26.5
-offset_bottom = 11.5
+offset_left = -152.0
+offset_top = -137.0
+offset_right = 152.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
 theme_override_fonts/font = ExtResource("2_opccu")
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 120
 text = "Day - 1"
 
 [node name="ShiftEnd" type="TextureRect" parent="." unique_id=697686466]
@@ -61,6 +65,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("4_bup1a")
 
 [node name="ShiftEndLabel" type="Label" parent="ShiftEnd" unique_id=1798376080]
 layout_mode = 1
@@ -69,18 +74,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -44.0
-offset_top = -24.5
-offset_right = 44.0
-offset_bottom = 24.5
+offset_left = -263.0
+offset_top = -149.0
+offset_right = 264.0
+offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
 theme_override_fonts/font = ExtResource("2_opccu")
-theme_override_font_sizes/font_size = 80
-text = "Shift Ended
-"
+theme_override_font_sizes/font_size = 120
+text = "Shift Ended"
 
-[node name="PauseMenu" type="ColorRect" parent="." unique_id=125714916]
+[node name="PauseMenu" type="TextureRect" parent="." unique_id=1481012656]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -88,7 +93,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1.8049032e-08, 0.103193216, 0.16531006, 0.5568628)
+texture = ExtResource("3_5daf1")
 
 [node name="MenuCenter" type="CenterContainer" parent="PauseMenu" unique_id=1781745564]
 layout_mode = 1
@@ -123,28 +128,36 @@ layout_mode = 2
 [node name="Resume" type="Button" parent="PauseMenu/MenuCenter/MenuBox" unique_id=636889030]
 custom_minimum_size = Vector2(280, 55)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Resume"
+theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_opccu")
+theme_override_font_sizes/font_size = 60
+text = "-Resume-"
 
 [node name="Restart" type="Button" parent="PauseMenu/MenuCenter/MenuBox" unique_id=1419635712]
 custom_minimum_size = Vector2(280, 55)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Restart"
+theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_opccu")
+theme_override_font_sizes/font_size = 60
+text = "-Restart-"
 
 [node name="Controls" type="Button" parent="PauseMenu/MenuCenter/MenuBox" unique_id=1109291807]
 custom_minimum_size = Vector2(280, 55)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Controls"
+theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_opccu")
+theme_override_font_sizes/font_size = 60
+text = "-Controls-"
 
 [node name="Exit" type="Button" parent="PauseMenu/MenuCenter/MenuBox" unique_id=1798177740]
 custom_minimum_size = Vector2(280, 55)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Exit"
+theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_opccu")
+theme_override_font_sizes/font_size = 60
+text = "-Exit-"
 
-[node name="ControlsPanel" type="ColorRect" parent="PauseMenu" unique_id=1111691840]
+[node name="ControlsPanel" type="TextureRect" parent="PauseMenu" unique_id=2069916794]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -152,9 +165,22 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("4_bup1a")
 
 [node name="ControlsLabel" type="Label" parent="PauseMenu/ControlsPanel" unique_id=231519745]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.5
+offset_top = -11.5
+offset_right = 45.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_opccu")
+theme_override_font_sizes/font_size = 80
 text = "control text"
