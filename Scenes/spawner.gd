@@ -27,19 +27,48 @@ func _ready() -> void:
 		_spawn_single_boat()
 
 
+
 # =====================================================
 # CHECK IF SPAWN LOCATION IS SAFE
 # =====================================================
 func is_spawn_safe(check_pos: Vector3) -> bool:
-	var all_ships = get_tree().get_nodes_in_group("ship")
+	var check_2d = Vector2(check_pos.x, check_pos.z)
 
+	# -------------------------------------------------
+	# 1. CHECK AGAINST OTHER SHIPS
+	# -------------------------------------------------
+	var all_ships = get_tree().get_nodes_in_group("ship")
 	for ship in all_ships:
-		# Ignore Y axis for distance checking so height doesn't mess up spacing
 		var pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
-		var check_2d = Vector2(check_pos.x, check_pos.z)
 		if pos_2d.distance_to(check_2d) < min_spawn_distance:
 			return false
 
+	# -------------------------------------------------
+	# 2. CHECK AGAINST DANGER ZONES (Pirates, Storms)
+	# -------------------------------------------------
+	var danger_zones = get_tree().get_nodes_in_group("world_danger_zone")
+	for zone in danger_zones:
+		var zone_pos_2d = Vector2(zone.global_position.x, zone.global_position.z)
+		
+		# We use the zone's visual scale + an extra 20 meter safety buffer
+		var safe_radius = zone.scale.x + 20.0
+		
+		if zone_pos_2d.distance_to(check_2d) < safe_radius:
+			return false
+
+	# -------------------------------------------------
+	# 3. CHECK AGAINST PORTS & DOCKS (Final Destinations)
+	# -------------------------------------------------
+	var final_destinations = get_tree().get_nodes_in_group("final_destination")
+	for dest in final_destinations:
+		var dest_pos_2d = Vector2(dest.global_position.x, dest.global_position.z)
+		
+		var safe_radius = dest.scale.x + 20.0
+		
+		if dest_pos_2d.distance_to(check_2d) < safe_radius:
+			return false
+
+	# If it passes all 3 tests, the spot is perfectly clear!
 	return true
 
 
