@@ -16,15 +16,9 @@ func _ready() -> void:
 
 	spawn_timer = Timer.new()
 	spawn_timer.wait_time = spawn_interval
-	spawn_timer.autostart = true
+	spawn_timer.autostart = false # Do not spawn on launch
 	spawn_timer.timeout.connect(_spawn_single_boat)
-
 	add_child(spawn_timer)
-	spawn_timer.start()
-
-	# Spawn initial boats
-	for i in boat_count:
-		_spawn_single_boat()
 
 
 
