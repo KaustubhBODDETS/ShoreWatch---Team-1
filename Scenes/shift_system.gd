@@ -4,7 +4,7 @@ extends Control
 # SHIFT SETTINGS
 # ============================================================
 const MAX_SHIFTS := 3
-const REAL_SECONDS_PER_GAME_MINUTE := 0.1
+const REAL_SECONDS_PER_GAME_MINUTE := 1.0
 # Time spent showing the brief "DAY XX" banner
 const DAY_START_DELAY := 2.5
 

@@ -16,11 +16,6 @@ var selected_ship: Node3D = null
 var ships_reached_final_destination: int = 0
 var ships_despawned: int = 0
 
-# Statistics
-var ships_reached_final_destination: int = 0
-var ships_despawned: int = 0
-
-
 # Route currently being drawn
 var current_route_points: Array[Vector2] = []
 

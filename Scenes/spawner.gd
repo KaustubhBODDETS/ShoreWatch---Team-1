@@ -141,7 +141,7 @@ func _spawn_single_boat() -> void:
 		"Rowboat":
 			specific_height_offset = 3.0  # Adjust this value
 		"Sailboat":
-			specific_height_offset = 3.0  # Adjust this value
+			specific_height_offset = 4.0  # Adjust this value
 		"Cruise":
 			specific_height_offset = 0.5  # Adjust this value
 

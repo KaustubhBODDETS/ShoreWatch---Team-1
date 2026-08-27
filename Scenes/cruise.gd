@@ -22,15 +22,6 @@ var base_speed: float = 2.0
 @export var route_speed_boost: float = 15 # Adjust boost factor as desired
 var current_shift_multiplier: float = 1.0
 
-
-# =====================================================
-# SPEED SETTINGS
-# =====================================================
-
-@export var route_speed_boost: float = 5.0
-var current_shift_multiplier: float = 1.0
-
-
 # =====================================================
 # CAMERA / ORBIT SETTINGS
 # =====================================================

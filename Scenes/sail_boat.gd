@@ -20,13 +20,8 @@ const LIGHTHOUSE_MATERIAL_PATH := "res://Materials_Lighthouse/Glowy pt2.tres"
 @export var speed: float = 2.0
 
 var base_speed: float = 2.0
-@export var route_speed_boost: float = 15 # Adjust boost factor as desired
-var current_shift_multiplier: float = 1.0
 
-# Speed multiplier while following a radar route
-@export var route_speed_boost: float = 5.0
-
-# External speed multiplier
+@export var route_speed_boost: float = 15.0
 var current_shift_multiplier: float = 1.0
 
 
@@ -70,16 +65,11 @@ var original_emission_color: Color
 # =====================================================
 
 var target_final_destination: String = ""
-
 var mandatory_waypoints: Array[String] = []
-
 var valid_flag_options: Array[String] = []
-
 var visited_locations: Array[String] = []
 
-
 var has_finished_voyage: bool = false
-
 var has_been_scored: bool = false
 
 
@@ -89,12 +79,9 @@ var has_been_scored: bool = false
 
 var active_danger_zones: Dictionary = {}
 
-
 @export var crash_radius: float = 12.0
 
-
 var crashed_ships: Array[Node3D] = []
-
 var has_crashed: bool = false
 
 
@@ -105,7 +92,6 @@ var has_crashed: bool = false
 var path_points: Array[Vector3] = []
 
 var following_route: bool = false
-
 var radar_selected: bool = false
 
 
@@ -133,14 +119,11 @@ func load_lighthouse_material() -> bool:
 	if lighthouse_material != null:
 		return true
 
-
 	print("Loading lighthouse material...")
-
 
 	var material = load(
 		LIGHTHOUSE_MATERIAL_PATH
 	)
-
 
 	if material == null:
 
@@ -151,7 +134,6 @@ func load_lighthouse_material() -> bool:
 
 		return false
 
-
 	if material is StandardMaterial3D:
 
 		lighthouse_material = material
@@ -159,7 +141,6 @@ func load_lighthouse_material() -> bool:
 		original_emission_color = (
 			lighthouse_material.emission
 		)
-
 
 		print("================================")
 		print("SUCCESS: Lighthouse material loaded!")
@@ -173,14 +154,11 @@ func load_lighthouse_material() -> bool:
 		)
 		print("================================")
 
-
 		return true
-
 
 	print("================================")
 	print("ERROR: MATERIAL IS NOT StandardMaterial3D!")
 	print("================================")
-
 
 	return false
 
@@ -194,7 +172,6 @@ func _set_hull_feedback_color(
 	duration: float = 3.0
 ) -> void:
 
-
 	# ==========================================
 	# WORLD OMNI LIGHT FEEDBACK
 	# ==========================================
@@ -205,14 +182,12 @@ func _set_hull_feedback_color(
 		)
 	)
 
-
 	if feedback_light:
 
 		print(
 			"FLASHING WORLD LIGHT: ",
 			color
 		)
-
 
 		var original_light_color = (
 			feedback_light.light_color
@@ -222,11 +197,8 @@ func _set_hull_feedback_color(
 			feedback_light.light_energy
 		)
 
-
 		feedback_light.light_color = color
-
 		feedback_light.light_energy = 5.0
-
 
 		get_tree().create_timer(
 			duration
@@ -247,9 +219,7 @@ func _set_hull_feedback_color(
 				print(
 					"WORLD LIGHT RESTORED"
 				)
-
 		)
-
 
 	else:
 
@@ -268,7 +238,6 @@ func _set_hull_feedback_color(
 		)
 	)
 
-
 	if (
 		screen_feedback
 		and screen_feedback.has_method("flash")
@@ -282,7 +251,6 @@ func _set_hull_feedback_color(
 			color,
 			duration
 		)
-
 
 	else:
 
@@ -302,7 +270,6 @@ func _set_hull_feedback_color(
 	print("Requested color: ", color)
 	print("================================")
 
-
 	if not load_lighthouse_material():
 
 		print(
@@ -310,7 +277,6 @@ func _set_hull_feedback_color(
 		)
 
 		return
-
 
 	print(
 		"Material found successfully."
@@ -326,7 +292,6 @@ func _set_hull_feedback_color(
 		color
 	)
 
-
 	lighthouse_material.emission_enabled = true
 
 	lighthouse_material.emission = color
@@ -335,16 +300,13 @@ func _set_hull_feedback_color(
 		feedback_emission_energy
 	)
 
-
 	print(
 		"EMISSION CHANGE COMMAND EXECUTED."
 	)
 
-
 	await get_tree().create_timer(
 		duration
 	).timeout
-
 
 	print(
 		"FEEDBACK TIMER FINISHED."
@@ -355,13 +317,11 @@ func _set_hull_feedback_color(
 		original_emission_color
 	)
 
-
 	if lighthouse_material != null:
 
 		lighthouse_material.emission = (
 			original_emission_color
 		)
-
 
 	print(
 		"LIGHTHOUSE RESTORED."
@@ -373,7 +333,6 @@ func _set_hull_feedback_color(
 # =====================================================
 
 func calculate_route_requirements() -> void:
-
 
 	# Clear old requirements first
 
@@ -397,7 +356,6 @@ func calculate_route_requirements() -> void:
 			"The Trading Port"
 		)
 
-
 	elif (
 		hull_type == "Cruise"
 		and stripe_color == "Y"
@@ -406,7 +364,6 @@ func calculate_route_requirements() -> void:
 		target_final_destination = (
 			"The Trading Port"
 		)
-
 
 	elif (
 		hull_type == "Cruise"
@@ -417,7 +374,6 @@ func calculate_route_requirements() -> void:
 			"Military Outpost"
 		)
 
-
 	elif (
 		hull_type == "Rowboat"
 		and stripe_color == "X"
@@ -426,7 +382,6 @@ func calculate_route_requirements() -> void:
 		target_final_destination = (
 			"Military Outpost"
 		)
-
 
 	elif (
 		hull_type == "Rowboat"
@@ -440,7 +395,6 @@ func calculate_route_requirements() -> void:
 			"The Fishing Ground"
 		)
 
-
 	elif (
 		hull_type == "Sailboat"
 		and (
@@ -452,7 +406,6 @@ func calculate_route_requirements() -> void:
 		target_final_destination = (
 			"Bay Harbour"
 		)
-
 
 	elif (
 		hull_type == "Cruise"
@@ -470,20 +423,17 @@ func calculate_route_requirements() -> void:
 
 	match numerical_mark:
 
-
 		"911":
 
 			mandatory_waypoints = [
 				"Sea Gates"
 			]
 
-
 		"108":
 
 			mandatory_waypoints = [
 				"Refuelling Dock"
 			]
-
 
 		"+91":
 
@@ -492,13 +442,11 @@ func calculate_route_requirements() -> void:
 				"Refuelling Dock"
 			]
 
-
 		"18":
 
 			mandatory_waypoints = [
 				"Short Islands"
 			]
-
 
 		"420":
 
@@ -514,9 +462,7 @@ func calculate_route_requirements() -> void:
 
 	var flag_opts: Array[String] = []
 
-
 	match flag_type:
-
 
 		"White":
 
@@ -524,14 +470,12 @@ func calculate_route_requirements() -> void:
 				"Short Islands"
 			]
 
-
 		"Petrol":
 
 			flag_opts = [
 				"Sea Gates",
 				"Refuelling Dock"
 			]
-
 
 		"Cargo":
 
@@ -560,10 +504,8 @@ func _physics_process(
 	delta: float
 ) -> void:
 
-
 	if has_crashed:
 		return
-
 
 	check_ship_collisions()
 
@@ -574,25 +516,17 @@ func _physics_process(
 
 	if following_route:
 
-
 		if path_points.size() > 0:
-
 
 			var target = (
 				path_points[0]
 			)
 
-
 			var look_pos = Vector3(
-
 				target.x,
-
 				global_position.y,
-
 				target.z
-
 			)
-
 
 			if not global_position.is_equal_approx(
 				look_pos
@@ -603,14 +537,12 @@ func _physics_process(
 					Vector3.UP
 				)
 
-
 			global_position = (
 				global_position.move_toward(
 					target,
 					speed * delta
 				)
 			)
-
 
 			if (
 				global_position.distance_to(
@@ -619,16 +551,13 @@ func _physics_process(
 				< 0.5
 			):
 
-
 				path_points.pop_front()
-
 
 				var radar_node = (
 					get_tree().get_first_node_in_group(
 						"radar_ui"
 					)
 				)
-
 
 				if (
 					radar_node
@@ -642,20 +571,15 @@ func _physics_process(
 						path_points.size()
 					)
 
-
 		else:
 
-
 			following_route = false
-
 
 			route_completed.emit(
 				self
 			)
 
-
 			resume_normal_movement()
-
 
 		return
 
@@ -673,13 +597,9 @@ func _physics_process(
 	# ==========================================
 
 	global_transform.origin += (
-
 		-global_transform.basis.z
-
 		* speed
-
 		* delta
-
 	)
 
 
@@ -698,16 +618,13 @@ func start_route(
 	points: Array[Vector3]
 ) -> void:
 
-
 	path_points.clear()
-
 
 	for point in points:
 
 		path_points.append(
 			point
 		)
-
 
 	if path_points.is_empty():
 
@@ -717,7 +634,6 @@ func start_route(
 
 		return
 
-
 	following_route = true
 
 
@@ -725,14 +641,12 @@ func start_route(
 
 	_update_actual_speed()
 
-
 	radar_selected = false
 
 	has_finished_voyage = false
 
 
 func resume_normal_movement() -> void:
-
 
 	following_route = false
 
@@ -752,10 +666,8 @@ func grade_voyage(
 	port_arrived_at: String
 ) -> bool:
 
-
 	if has_been_scored:
 		return false
-
 
 	print(
 		"\n--- GRADING VOYAGE FOR ",
@@ -775,16 +687,13 @@ func grade_voyage(
 		!= target_final_destination
 	):
 
-
 		print(
 			"FAILED! Wrong final destination."
 		)
 
-
 		_set_hull_feedback_color(
 			failure_emission_color
 		)
-
 
 		return false
 
@@ -795,22 +704,18 @@ func grade_voyage(
 
 	for req in mandatory_waypoints:
 
-
 		if not visited_locations.has(
 			req
 		):
-
 
 			print(
 				"FAILED! Missed required destination: ",
 				req
 			)
 
-
 			_set_hull_feedback_color(
 				failure_emission_color
 			)
-
 
 			return false
 
@@ -821,12 +726,9 @@ func grade_voyage(
 
 	if valid_flag_options.size() > 0:
 
-
 		var met_flag_req := false
 
-
 		for opt in valid_flag_options:
-
 
 			if visited_locations.has(
 				opt
@@ -836,19 +738,15 @@ func grade_voyage(
 
 				break
 
-
 		if not met_flag_req:
-
 
 			print(
 				"FAILED! Missed Icon requirement."
 			)
 
-
 			_set_hull_feedback_color(
 				failure_emission_color
 			)
-
 
 			return false
 
@@ -861,11 +759,9 @@ func grade_voyage(
 
 	has_finished_voyage = true
 
-
 	_set_hull_feedback_color(
 		success_emission_color
 	)
-
 
 	var score_manager = (
 		get_tree().get_first_node_in_group(
@@ -873,22 +769,17 @@ func grade_voyage(
 		)
 	)
 
-
 	if score_manager:
-
 
 		score_manager.add_points(
 			BASE_POINTS
 		)
 
-
 	else:
-
 
 		push_warning(
 			"ScoreManager not found!"
 		)
-
 
 	print("================================")
 
@@ -898,7 +789,6 @@ func grade_voyage(
 	)
 
 	print("================================")
-
 
 	return true
 
@@ -911,33 +801,30 @@ func enter_danger_zone(
 	zone_name: String
 ) -> void:
 
-
 	if active_danger_zones.has(
 		zone_name
 	):
 		return
 
-
 	active_danger_zones[
 		zone_name
 	] = true
-
 
 	print(
 		"WARNING: SAILBOAT ENTERED DANGER ZONE: ",
 		zone_name
 	)
 
-
 	print(
 		"TRIGGERING FAILURE FEEDBACK"
 	)
-
 
 	_set_hull_feedback_color(
 		failure_emission_color
 	)
 
+
+	# Apply score penalty
 
 	var score_manager = (
 		get_tree().get_first_node_in_group(
@@ -945,37 +832,68 @@ func enter_danger_zone(
 		)
 	)
 
-
 	if score_manager:
-
 
 		score_manager.add_points(
 			-20
 		)
 
-
 		print(
 			"POINTS ADDED: -20"
 		)
 
-
 	else:
-
-	# 2. Stop the ship immediately
-	has_crashed = true
-	path_points.clear()
-	following_route = false
-	radar_selected = false
-
-	# 3. Tell radar to despawn the ship
-	var radar_node = get_tree().get_first_node_in_group("radar_ui")
-	if radar_node and radar_node.has_method("destroy_ship_and_marker"):
-		print("💀 SHIP DESTROYED BY DANGER ZONE: ", name, " entered ", zone_name)
-		radar_node.destroy_ship_and_marker(self, Color.RED)
-
 
 		push_warning(
 			"ScoreManager not found!"
+		)
+
+
+	# ==========================================
+	# STOP THE SHIP
+	# ==========================================
+
+	has_crashed = true
+
+	path_points.clear()
+
+	following_route = false
+
+	radar_selected = false
+
+
+	# Remove route speed boost
+
+	_update_actual_speed()
+
+
+	# ==========================================
+	# TELL RADAR TO DESPAWN THE SHIP
+	# ==========================================
+
+	var radar_node = (
+		get_tree().get_first_node_in_group(
+			"radar_ui"
+		)
+	)
+
+	if (
+		radar_node
+		and radar_node.has_method(
+			"destroy_ship_and_marker"
+		)
+	):
+
+		print(
+			"SHIP DESTROYED BY DANGER ZONE: ",
+			name,
+			" entered ",
+			zone_name
+		)
+
+		radar_node.destroy_ship_and_marker(
+			self,
+			Color.RED
 		)
 
 
@@ -983,16 +901,13 @@ func exit_danger_zone(
 	zone_name: String
 ) -> void:
 
-
 	if active_danger_zones.has(
 		zone_name
 	):
 
-
 		active_danger_zones.erase(
 			zone_name
 		)
-
 
 		print(
 			"Ship ",
@@ -1008,38 +923,26 @@ func exit_danger_zone(
 
 func check_ship_collisions() -> void:
 
-
 	var all_ships = (
 		get_tree().get_nodes_in_group(
 			"ship"
 		)
 	)
 
-
 	for other_ship in all_ships:
-
 
 		if other_ship == self:
 			continue
 
-
 		var my_pos = Vector2(
-
 			global_position.x,
-
 			global_position.z
-
 		)
-
 
 		var other_pos = Vector2(
-
 			other_ship.global_position.x,
-
 			other_ship.global_position.z
-
 		)
-
 
 		if (
 			my_pos.distance_to(
@@ -1048,11 +951,9 @@ func check_ship_collisions() -> void:
 			<= crash_radius
 		):
 
-
 			if not crashed_ships.has(
 				other_ship
 			):
-
 
 				# Freeze this ship
 
@@ -1060,14 +961,13 @@ func check_ship_collisions() -> void:
 					other_ship
 				)
 
-
 				has_crashed = true
-
 
 				path_points.clear()
 
-
 				following_route = false
+
+				radar_selected = false
 
 
 				# Remove route boost
@@ -1092,21 +992,21 @@ func check_ship_collisions() -> void:
 						self
 					)
 
-
 				if "has_crashed" in other_ship:
 
 					other_ship.has_crashed = true
-
 
 				if "path_points" in other_ship:
 
 					other_ship.path_points.clear()
 
-
 				if "following_route" in other_ship:
 
 					other_ship.following_route = false
 
+				if "radar_selected" in other_ship:
+
+					other_ship.radar_selected = false
 
 				if other_ship.has_method(
 					"_update_actual_speed"
@@ -1133,7 +1033,6 @@ func check_ship_collisions() -> void:
 					)
 				)
 
-
 				if (
 					radar_node
 					and radar_node.has_method(
@@ -1141,12 +1040,10 @@ func check_ship_collisions() -> void:
 					)
 				):
 
-
 					radar_node.destroy_ship_and_marker(
 						self,
 						Color.RED
 					)
-
 
 					radar_node.destroy_ship_and_marker(
 						other_ship,
@@ -1162,33 +1059,21 @@ func set_speed_multiplier(
 	multiplier: float
 ) -> void:
 
-
 	current_shift_multiplier = multiplier
-
 
 	_update_actual_speed()
 
 
 func _update_actual_speed() -> void:
 
-
 	var active_boost = (
-
 		route_speed_boost
-
 		if following_route
-
 		else 1.0
-
 	)
 
-
 	speed = (
-
 		base_speed
-
 		* current_shift_multiplier
-
 		* active_boost
-
 	)
