@@ -10,7 +10,7 @@ const BASE_POINTS: int = 100
 @export var flag_type: String
 @export var speed: float = 2.0
 var base_speed: float = 2.0
-@export var route_speed_boost: float = 5 # Adjust boost factor as desired
+@export var route_speed_boost: float = 15 # Adjust boost factor as desired
 var current_shift_multiplier: float = 1.0
 
 # --- CAMERA / ORBIT SETTINGS ---
@@ -196,10 +196,13 @@ func grade_voyage(port_arrived_at: String) -> bool:
 # 5. DANGER ZONE PENALTIES
 # =====================================================
 func enter_danger_zone(zone_name: String) -> void:
-	if active_danger_zones.has(zone_name):
+	# Prevent this ship from being penalized/despawned multiple times
+	if active_danger_zones.has(zone_name) or has_crashed:
 		return
 
 	active_danger_zones[zone_name] = true
+
+	# 1. Apply danger penalty first
 	var score_manager = get_tree().get_first_node_in_group("score_manager")
 
 	if score_manager:
@@ -207,6 +210,18 @@ func enter_danger_zone(zone_name: String) -> void:
 		print("!!! DANGER ZONE ENTERED: ", zone_name, " | PENALTY: -20 !!!")
 	else:
 		push_warning("ScoreManager not found!")
+
+	# 2. Stop the ship immediately
+	has_crashed = true
+	path_points.clear()
+	following_route = false
+	radar_selected = false
+
+	# 3. Tell radar to despawn the ship
+	var radar_node = get_tree().get_first_node_in_group("radar_ui")
+	if radar_node and radar_node.has_method("destroy_ship_and_marker"):
+		print("💀 SHIP DESTROYED BY DANGER ZONE: ", name, " entered ", zone_name)
+		radar_node.destroy_ship_and_marker(self, Color.RED)
 
 
 func exit_danger_zone(zone_name: String) -> void:

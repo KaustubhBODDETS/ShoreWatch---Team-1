@@ -11,6 +11,8 @@ extends Control
 var radar_radius: float
 var ship_markers_map: Dictionary = {}
 var selected_ship: Node3D = null
+var ships_reached_final_destination: int = 0
+var ships_despawned: int = 0
 
 # Route currently being drawn
 var current_route_points: Array[Vector2] = []
@@ -89,6 +91,8 @@ func _process(_delta: float) -> void:
 
 		# 3. Check Final Destinations (Ports)
 		check_final_destinations(ship)
+		
+		check_lighthouse_collision(ship)
 
 
 # =====================================================
@@ -404,31 +408,43 @@ func update_ship_route_progress(ship: Node3D, remaining_points_count: int) -> vo
 # MID DESTINATION DETECTION (World Danger Zone)
 # =====================================================
 func check_ship_zones(ship: Node3D) -> void:
-	if not "visited_locations" in ship: return
-	if "has_crashed" in ship and ship.has_crashed: return 
+	if not "visited_locations" in ship:
+		return
+
+	if "has_crashed" in ship and ship.has_crashed:
+		return
 
 	var zone_nodes = get_tree().get_nodes_in_group("world_danger_zone")
+
 	for zone_node in zone_nodes:
 		var zone_name = zone_node.name
 		var zone_radius = zone_node.scale.x
-		
-		var ship_pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
-		var zone_pos_2d = Vector2(zone_node.global_position.x, zone_node.global_position.z)
-		
+
+		var ship_pos_2d = Vector2(
+			ship.global_position.x,
+			ship.global_position.z
+		)
+
+		var zone_pos_2d = Vector2(
+			zone_node.global_position.x,
+			zone_node.global_position.z
+		)
+
 		if ship_pos_2d.distance_to(zone_pos_2d) <= zone_radius:
-			if not ship.visited_locations.has(zone_name):
-				
-				# VALIDATION LOGIC: Check if this ship is ACTUALLY supposed to be here
-				var is_required = ship.mandatory_waypoints.has(zone_name)
-				var is_flag_option = ship.valid_flag_options.has(zone_name)
-				
-				if is_required or is_flag_option:
+
+			# Only record the location if it is a valid location
+			var is_required = ship.mandatory_waypoints.has(zone_name)
+			var is_flag_option = ship.valid_flag_options.has(zone_name)
+
+			if is_required or is_flag_option:
+				if not ship.visited_locations.has(zone_name):
 					ship.visited_locations.append(zone_name)
 					print("✅ CORRECT MID-POINT: ", ship.name, " reached ", zone_name)
-				else:
-					print("❌ FATAL ERROR: ", ship.name, " entered wrong checkpoint: ", zone_name)
-					destroy_ship_and_marker(ship, Color.RED)
-					return
+
+			else:
+				# Wrong mid-destination: do nothing.
+				# The ship continues moving and is NOT despawned.
+				pass
 
 
 # =====================================================
@@ -534,3 +550,50 @@ func close_radar() -> void:
 		player.capture_mouse()
 	else:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func check_lighthouse_collision(ship: Node3D) -> void:
+	if not is_instance_valid(ship):
+		return
+
+	if "has_crashed" in ship and ship.has_crashed:
+		return
+
+	var lighthouses = get_tree().get_nodes_in_group("lighthouse_danger")
+
+	for lighthouse in lighthouses:
+		var lighthouse_radius: float = 15.0
+
+		var ship_pos_2d = Vector2(
+			ship.global_position.x,
+			ship.global_position.z
+		)
+
+		var lighthouse_pos_2d = Vector2(
+			lighthouse.global_position.x,
+			lighthouse.global_position.z
+		)
+
+		if ship_pos_2d.distance_to(lighthouse_pos_2d) <= lighthouse_radius:
+			print("🏰 LIGHTHOUSE HIT: ", ship.name)
+
+			# Apply the -20 penalty
+			var score_manager = get_tree().get_first_node_in_group("score_manager")
+			if score_manager:
+				score_manager.add_points(-20)
+
+			# Stop the ship immediately
+			if "has_crashed" in ship:
+				ship.has_crashed = true
+
+			if "path_points" in ship:
+				ship.path_points.clear()
+
+			if "following_route" in ship:
+				ship.following_route = false
+
+			if "radar_selected" in ship:
+				ship.radar_selected = false
+
+			# Despawn ship and its radar marker
+			destroy_ship_and_marker(ship, Color.RED)
+			return
