@@ -102,6 +102,10 @@ func _show_main_menu() -> void:
 	game_paused = true
 	get_tree().paused = true
 
+	# Reset game loop progression back to Day 1
+	day = 1
+	all_shifts_finished = false
+
 	menu_title.text = " "
 	resume_button.text = "-PLAY-"
 	restart_button.visible = false # Cleanly hidden via VBoxContainer
@@ -347,7 +351,21 @@ func _unhandled_key_input(event: InputEvent) -> void:
 # BUTTON HANDLERS
 # ============================================================
 func _on_resume_pressed() -> void:
+	if all_shifts_finished:
+		get_tree().paused = false
+		get_tree().reload_current_scene()
+
+		# Reset Radar Stats (Ships passed / failed counters)
+		var radar = get_tree().get_first_node_in_group("radar_ui")
+		if radar and radar.has_method("reset_radar_stats"):
+			radar.reset_radar_stats()
+
+		get_tree().paused = false
+		get_tree().reload_current_scene()
+		return
+
 	if is_main_menu:
+		# If normal start, just start the game normally
 		is_main_menu = false
 		game_paused = false
 		pause_menu.visible = false
@@ -357,11 +375,8 @@ func _on_resume_pressed() -> void:
 		# Show Day 1 splash
 		day_start_label.text = "DAY %02d" % day
 		day_start_screen.visible = true
-		await get_tree().create_timer(DAY_START_DELAY, true).timeout # <--- Short delay
+		await get_tree().create_timer(DAY_START_DELAY, true).timeout
 		start_shift()
-	elif all_shifts_finished:
-		get_tree().paused = false
-		get_tree().reload_current_scene()
 	else:
 		resume_game()
 
