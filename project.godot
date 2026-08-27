@@ -40,6 +40,7 @@ ship=""
 boat_orbit=""
 boat_ui=""
 score_manager=""
+danger_zone=""
 
 [input]
 

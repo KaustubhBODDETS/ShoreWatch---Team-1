@@ -8,7 +8,7 @@ extends Control
 const MAX_SHIFTS := 3
 
 # 1 real second = 1 in-game minute
-const REAL_SECONDS_PER_GAME_MINUTE := 1.0
+const REAL_SECONDS_PER_GAME_MINUTE := 2.0
 
 # Time spent showing Day Start / Shift End screens
 const SCREEN_DELAY := 3.0
@@ -21,7 +21,7 @@ const SCREEN_DELAY := 3.0
 const SHIP_SPEED_MULTIPLIERS := [1.0, 1.25, 1.5]
 
 # Lower value = faster spawning
-const SPAWN_INTERVALS := [5.0, 4.0, 3.0]
+const SPAWN_INTERVALS := [150, 4.0, 3.0]
 
 
 # ============================================================
