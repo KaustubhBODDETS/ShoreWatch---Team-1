@@ -26,7 +26,7 @@ shader_parameter/amount = 0.60000002198023
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ra47u"]
 material = SubResource("ShaderMaterial_yp4wr")
-size = Vector2(200, 200)
+size = Vector2(400, 400)
 subdivide_width = 100
 subdivide_depth = 100
 
