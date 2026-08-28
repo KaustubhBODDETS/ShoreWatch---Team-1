@@ -48,7 +48,7 @@ signal spawn_speed_changed(interval: float)
 @onready var day_start_screen: TextureRect = $DayStart
 @onready var day_start_label: Label = $DayStart/DayStartLabel
 @onready var shift_end_screen: TextureRect = $ShiftEnd
-@onready var shift_end_label: Label = $ShiftEnd/ShiftEndLabel
+@onready var shift_end_label: RichTextLabel = $ShiftEnd/ShiftEndLabel
 
 # Menu Elements
 @onready var pause_menu: TextureRect = $PauseMenu
@@ -71,10 +71,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	ship_speed_changed.connect(_on_ship_speed_changed)
 	spawn_speed_changed.connect(_on_spawn_speed_changed)
+	
+	if shift_end_label:
+		shift_end_label.fit_content = true
+		shift_end_label.scroll_active = false
+		shift_end_label.bbcode_enabled = true
 
 	# Text alignment
-	shift_end_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	shift_end_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	day_start_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	day_start_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
@@ -234,18 +237,21 @@ func end_shift() -> void:
 	update_clock()
 	shift_ended.emit(day)
 
-	# Fetch statistics from radar.gd
+	# Fetch score from ScoreManager and stats from radar.gd
 	var current_score: int = 0
 	var ships_reached: int = 0
 	var ships_failed: int = 0
 
+	var score_mgr = get_tree().get_first_node_in_group("score_manager")
+	if score_mgr:
+		current_score = int(score_mgr.get("score"))
+
 	if radar:
-		current_score = int(radar.get("score"))
 		ships_reached = int(radar.get("ships_reached_final_destination"))
 		ships_failed = int(radar.get("ships_despawned"))
 
-	# Format the end-of-shift screen text
-	var stats_display := "SHIFT END\nDAY %02d COMPLETE\n\nSCORE: %d\nSHIPS SUCCESSFULLY REACHED: %d\nSHIPS FAILED: %d" % [
+	# Format the end-of-shift screen text using BBCode inside RichTextLabel
+	var stats_display := "[center][font_size=120]SHIFT END[/font_size]\n[font_size=120]DAY %02d COMPLETE[/font_size]\n\n[font_size=60]SCORE: %d[/font_size]\n[font_size=60]SHIPS SUCCESSFULLY REACHED: %d\nSHIPS FAILED: %d[/font_size][/center]" % [
 		day,
 		current_score,
 		ships_reached,
@@ -259,7 +265,7 @@ func end_shift() -> void:
 		shift_end_label.text = stats_display
 		shift_end_screen.visible = true
 
-		await get_tree().create_timer(SHIFT_END_DELAY, true).timeout # <--- Long delay for stats
+		await get_tree().create_timer(SHIFT_END_DELAY, true).timeout
 
 		shift_end_screen.visible = false
 		clock_label.visible = false
@@ -273,7 +279,7 @@ func end_shift() -> void:
 	shift_end_label.text = stats_display
 	shift_end_screen.visible = true
 
-	await get_tree().create_timer(SHIFT_END_DELAY, true).timeout # <--- Long delay for stats
+	await get_tree().create_timer(SHIFT_END_DELAY, true).timeout
 
 	# Next day transition
 	day += 1
@@ -281,7 +287,7 @@ func end_shift() -> void:
 	shift_end_screen.visible = false
 	day_start_screen.visible = true
 
-	await get_tree().create_timer(DAY_START_DELAY, true).timeout # <--- Short delay for "DAY XX"
+	await get_tree().create_timer(DAY_START_DELAY, true).timeout
 
 	start_shift()
 
@@ -294,7 +300,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		if is_main_menu:
 			if controls_panel.visible:
 				controls_panel.visible = false
-				menu_center.visible = true # Corrected: restores the buttons
+				menu_center.visible = true
 				get_viewport().set_input_as_handled()
 			return
 
@@ -327,7 +333,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		# 4. Controls Sub-Panel -> Return to Pause Menu
 		if controls_panel.visible:
 			controls_panel.visible = false
-			menu_center.visible = true # Bring back the buttons
+			menu_center.visible = true
 			get_viewport().set_input_as_handled()
 			return
 
@@ -344,6 +350,22 @@ func _unhandled_key_input(event: InputEvent) -> void:
 # BUTTON HANDLERS
 # ============================================================
 func _on_resume_pressed() -> void:
+	if all_shifts_finished:
+		# Reset ScoreManager score to 0
+		var score_mgr = get_tree().get_first_node_in_group("score_manager")
+		if score_mgr:
+			score_mgr.set("score", 0)
+
+		# Reset Radar counters (ships reached and ships failed) to 0
+		var radar = get_tree().get_first_node_in_group("radar_ui")
+		if radar:
+			radar.set("ships_reached_final_destination", 0)
+			radar.set("ships_despawned", 0)
+
+		get_tree().paused = false
+		get_tree().reload_current_scene()
+		return
+
 	if is_main_menu:
 		is_main_menu = false
 		game_paused = false
@@ -354,11 +376,8 @@ func _on_resume_pressed() -> void:
 		# Show Day 1 splash
 		day_start_label.text = "DAY %02d" % day
 		day_start_screen.visible = true
-		await get_tree().create_timer(DAY_START_DELAY, true).timeout # <--- Short delay
+		await get_tree().create_timer(DAY_START_DELAY, true).timeout
 		start_shift()
-	elif all_shifts_finished:
-		get_tree().paused = false
-		get_tree().reload_current_scene()
 	else:
 		resume_game()
 
@@ -369,8 +388,8 @@ func _on_restart_pressed() -> void:
 
 
 func _on_controls_pressed() -> void:
-	menu_center.visible = false # Hide only the buttons
-	controls_panel.visible = true # Show the controls panel
+	menu_center.visible = false
+	controls_panel.visible = true
 
 
 func _on_exit_pressed() -> void:
