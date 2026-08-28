@@ -112,9 +112,16 @@ func _spawn_single_boat() -> void:
 
 	add_child(boat)
 	boat.global_position = final_spawn_pos
-	
-	var look_target = Vector3.ZERO
-	look_target.y = final_spawn_pos.y 
+
+# =====================================================
+# MAKE SHIP FACE A FIXED POINT
+# =====================================================
+	var look_target = Vector3(
+		0.0,
+		final_spawn_pos.y,
+		0.0
+	)
+
 	boat.look_at(look_target, Vector3.UP)
 
 	boat.add_to_group("ship")

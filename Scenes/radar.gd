@@ -348,20 +348,19 @@ func check_final_destinations(ship: Node3D) -> void:
 					destroy_ship_and_marker(ship, Color.RED)
 				return
 
-func check_danger_zones(ship: Node3D) -> void:
-	if not ship.has_method("enter_danger_zone"): return
-
-	var danger_zone_nodes = get_tree().get_nodes_in_group("danger_zone")
-	for zone_node in danger_zone_nodes:
-		var zone_name = zone_node.name
-		var zone_radius = zone_node.scale.x
-		var ship_pos_2d = Vector2(ship.global_position.x, ship.global_position.z)
-		var zone_pos_2d = Vector2(zone_node.global_position.x, zone_node.global_position.z)
-
-		if ship_pos_2d.distance_to(zone_pos_2d) <= zone_radius:
-			ship.enter_danger_zone(zone_name)
-		else:
-			if ship.has_method("exit_danger_zone"):
+func check_danger_zones(ship: Node3D) -> void: 
+	if not ship.has_method("enter_danger_zone"): return 
+	var danger_zone_nodes = get_tree().get_nodes_in_group("danger_zone") 
+	for zone_node in danger_zone_nodes: 
+		var zone_name = zone_node.name 
+		var zone_radius = zone_node.scale.x 
+		var ship_pos_2d = Vector2(ship.global_position.x, ship.global_position.z) 
+		var zone_pos_2d = Vector2(zone_node.global_position.x, zone_node.global_position.z) 
+		
+		if ship_pos_2d.distance_to(zone_pos_2d) <= zone_radius: 
+			ship.enter_danger_zone(zone_name) 
+		else: 
+			if ship.has_method("exit_danger_zone"): 
 				ship.exit_danger_zone(zone_name)
 
 func check_lighthouse_collision(ship: Node3D) -> void:
