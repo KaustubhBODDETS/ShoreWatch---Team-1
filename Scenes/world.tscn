@@ -270,43 +270,35 @@ libraries/ = SubResource("AnimationLibrary_no8kt")
 autoplay = &"Cycle"
 
 [node name="Pirate Area" type="MeshInstance3D" parent="." unique_id=653038236 groups=["danger_zone"]]
-transform = Transform3D(100, 0, 0, 0, 20, 0, 0, 0, 100, 159, 0, 187)
-visible = false
+transform = Transform3D(70, 0, 0, 0, 20, 0, 0, 0, 70, 168.12073, 0, 203.93842)
 mesh = SubResource("CylinderMesh_7huml")
 
 [node name="Sea Gates" type="MeshInstance3D" parent="." unique_id=1526176254 groups=["world_danger_zone"]]
-transform = Transform3D(90, 0, 0, 0, 1, 0, 0, 0, 90, -256, 0, 262)
-visible = false
+transform = Transform3D(90, 0, 0, 0, 20, 0, 0, 0, 90, -256, 0, 262)
 mesh = SubResource("CylinderMesh_xa52j")
 
 [node name="Storm" type="MeshInstance3D" parent="." unique_id=417425537 groups=["danger_zone"]]
-transform = Transform3D(130, 0, 0, 0, 20, 0, 0, 0, 130, -219.35815, 0, -156.669)
-visible = false
+transform = Transform3D(50, 0, 0, 0, 20, 0, 0, 0, 50, -219.35815, 0, -156.669)
 mesh = SubResource("CylinderMesh_nkxsg")
 
 [node name="Refuelling Dock" type="MeshInstance3D" parent="." unique_id=1343911349 groups=["world_danger_zone"]]
-transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 264, 0, -255)
-visible = false
+transform = Transform3D(100, 0, 0, 0, 20, 0, 0, 0, 100, 264, 0, -255)
 mesh = SubResource("CylinderMesh_sp3yk")
 
 [node name="The Trading Port" type="MeshInstance3D" parent="." unique_id=1070067422 groups=["final_destination"]]
 transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 50, 2.9388428, 0, 447.00696)
-visible = false
 mesh = SubResource("BoxMesh_7huml")
 
 [node name="Military Outpost" type="MeshInstance3D" parent="." unique_id=1186389683 groups=["final_destination"]]
 transform = Transform3D(100, 0, 0, 0, 0.99999994, 0, 0, 0, 50, 416.24747, 0, 2.046)
-visible = false
 mesh = SubResource("BoxMesh_xa52j")
 
 [node name="The Fishing Ground" type="MeshInstance3D" parent="." unique_id=1543424702 groups=["final_destination"]]
 transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 200, 2.597046, 0, -417.30832)
-visible = false
 mesh = SubResource("BoxMesh_nkxsg")
 
 [node name="Bay Harbour" type="MeshInstance3D" parent="." unique_id=28229478 groups=["final_destination"]]
 transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, -413.93982, 0, -2.368164)
-visible = false
 mesh = SubResource("BoxMesh_r5vjg")
 
 [node name="ScoreManager" type="Node" parent="." unique_id=1517138109 groups=["score_manager"]]
@@ -314,7 +306,6 @@ script = ExtResource("16_hgpy0")
 
 [node name="Short Islands" type="MeshInstance3D" parent="." unique_id=1657917587 groups=["world_danger_zone"]]
 transform = Transform3D(90, 0, 0, 0, 20, 0, 0, 0, 90, -198, 0, 86)
-visible = false
 mesh = SubResource("CylinderMesh_r5vjg")
 
 [node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1298367080]
