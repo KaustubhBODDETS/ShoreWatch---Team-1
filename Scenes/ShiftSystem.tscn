@@ -29,6 +29,7 @@ theme_override_font_sizes/font_size = 80
 text = "DAY 1 - 00:00"
 
 [node name="DayStart" type="TextureRect" parent="." unique_id=1020897073]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -57,7 +58,6 @@ theme_override_font_sizes/font_size = 120
 text = "Day - 1"
 
 [node name="ShiftEnd" type="TextureRect" parent="." unique_id=697686466]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,7 +67,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("4_bup1a")
 
-[node name="ShiftEndLabel" type="Label" parent="ShiftEnd" unique_id=1798376080]
+[node name="ShiftEndLabel" type="RichTextLabel" parent="ShiftEnd" unique_id=670080109]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -80,10 +80,12 @@ offset_right = 264.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
-theme_override_fonts/font = ExtResource("2_opccu")
-theme_override_font_sizes/font_size = 120
+theme_override_colors/default_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
+theme_override_fonts/normal_font = ExtResource("2_opccu")
+theme_override_font_sizes/normal_font_size = 80
 text = "Shift Ended"
+fit_content = true
+scroll_active = false
 
 [node name="PauseMenu" type="TextureRect" parent="." unique_id=1481012656]
 visible = false
@@ -174,13 +176,33 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -45.5
-offset_top = -11.5
-offset_right = 45.5
-offset_bottom = 11.5
+offset_left = -560.5
+offset_top = -471.0
+offset_right = 560.5
+offset_bottom = 471.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
+theme_override_colors/font_color = Color(0.75370383, 0.8332437, 0.8863821, 1)
 theme_override_fonts/font = ExtResource("2_opccu")
-theme_override_font_sizes/font_size = 80
-text = "control text"
+theme_override_font_sizes/font_size = 40
+text = "Lighthouse (First-Person View) - 
+W / A / S / D - Move around the lighthouse
+Left Click - Interact with telescope
+ESC - Open Pause Menu
+
+Radar Screen-
+ESC - Exit radar back to Lighthouse
+Left Click (Ship Marker) - Align telescope & enter Telescope View
+Right Click (Ship Marker) - Begin drawing a custom route
+Left Click (Radar Surface) - Place route waypoint
+Double Left Click - Confirm & execute the route
+
+Telescope View (LightView) - 
+ESC - Return to Radar Screen
+Scroll Wheel - Zoom in / out through the lens
+Left Click (Ship) - Focus and inspect ship in Orbit View
+
+Ship Orbit View (BoatView) - 
+ESC - Return to Telescope View
+Scroll Wheel - Zoom in / out
+Hold & Drag Left Click - Orbit camera around the ship to inspect details"
