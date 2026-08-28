@@ -1361,6 +1361,10 @@ func check_danger_zones(
 # LIGHTHOUSE COLLISION
 # =====================================================
 
+# =====================================================
+# LIGHTHOUSE COLLISION
+# =====================================================
+
 func check_lighthouse_collision(
 	ship: Node3D
 ) -> void:
@@ -1376,9 +1380,10 @@ func check_lighthouse_collision(
 			return
 
 
+	# Target "lighthouse_danger" group as established previously
 	var lighthouse_nodes = (
 		get_tree().get_nodes_in_group(
-			"lighthouse"
+			"lighthouse_danger"
 		)
 	)
 
@@ -1390,9 +1395,10 @@ func check_lighthouse_collision(
 			continue
 
 
-		var lighthouse_radius = (
-			lighthouse.scale.x
-		)
+		# Use a defined radius or fallback to scale
+		var lighthouse_radius: float = 15.0
+		if lighthouse.has_method("get_radius"):
+			lighthouse_radius = lighthouse.get_radius()
 
 
 		var ship_pos_2d = Vector2(
