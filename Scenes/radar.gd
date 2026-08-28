@@ -247,23 +247,38 @@ func ship_route_completed(ship: Node3D) -> void:
 	update_route_visual()
 
 func start_ship_route(ship: Node3D) -> void:
-	if not active_routes.has(ship): return
+	if not active_routes.has(ship):
+		return
+
 	var route = active_routes[ship]
 	var radar_points: Array = route["points"]
 	var world_points: Array[Vector3] = []
 
+	# Preserve this ship's current Y height
+	var ship_height = ship.global_position.y
+
 	for radar_point in radar_points:
-		world_points.append(radar_to_world(radar_point))
+		world_points.append(
+			radar_to_world(radar_point, ship_height)
+		)
 
 	if ship.has_method("start_route"):
 		ship.start_route(world_points)
 
-func radar_to_world(radar_position: Vector2) -> Vector3:
+func radar_to_world(
+	radar_position: Vector2,
+	y_height: float
+) -> Vector3:
 	var center = get_radar_center()
 	var offset = radar_position - center
 	var normalized_offset = offset / radar_radius
-	return Vector3(normalized_offset.x * radar_range, 0.0, -normalized_offset.y * radar_range)
 
+	return Vector3(
+		normalized_offset.x * radar_range,
+		y_height,
+		-normalized_offset.y * radar_range
+	)
+	
 func update_ship_route_progress(ship: Node3D, _remaining_points_count: int) -> void:
 	if not active_routes.has(ship): return
 	var route = active_routes[ship]
