@@ -4,7 +4,7 @@ extends Control
 # SHIFT SETTINGS
 # ============================================================
 const MAX_SHIFTS := 3
-const REAL_SECONDS_PER_GAME_MINUTE := 0.1
+const REAL_SECONDS_PER_GAME_MINUTE := 1.0
 # Time spent showing the brief "DAY XX" banner
 const DAY_START_DELAY := 2.5
 
@@ -14,7 +14,7 @@ const SHIFT_END_DELAY := 6.0
 # ============================================================
 # SHIFT DIFFICULTY
 # ============================================================
-const SHIP_SPEED_MULTIPLIERS := [1.0, 1.5, 2.0]
+const SHIP_SPEED_MULTIPLIERS := [1.0, 1.25, 1.5]
 const SPAWN_INTERVALS := [60.0, 45.0, 30.0]
 
 # ============================================================
@@ -48,7 +48,7 @@ signal spawn_speed_changed(interval: float)
 @onready var day_start_screen: TextureRect = $DayStart
 @onready var day_start_label: Label = $DayStart/DayStartLabel
 @onready var shift_end_screen: TextureRect = $ShiftEnd
-@onready var shift_end_label: RichTextLabel = $ShiftEnd/ShiftEndLabel
+@onready var shift_end_label: Label = $ShiftEnd/ShiftEndLabel
 
 # Menu Elements
 @onready var pause_menu: TextureRect = $PauseMenu
@@ -234,21 +234,18 @@ func end_shift() -> void:
 	update_clock()
 	shift_ended.emit(day)
 
-	# Fetch statistics
+	# Fetch statistics from radar.gd
 	var current_score: int = 0
 	var ships_reached: int = 0
 	var ships_failed: int = 0
 
-	var score_mgr = get_tree().get_first_node_in_group("score_manager")
-	if score_mgr:
-		current_score = int(score_mgr.get("score"))
-
 	if radar:
+		current_score = int(radar.get("score"))
 		ships_reached = int(radar.get("ships_reached_final_destination"))
 		ships_failed = int(radar.get("ships_despawned"))
 
-	# Big header (size 120), smaller stats (size 60)
-	var stats_display := "[center][font_size=120]SHIFT END\nDAY %02d COMPLETE[/font_size]\n\n[font_size=60]SCORE: %d\nSHIPS SUCCESSFULLY REACHED: %d\nSHIPS FAILED: %d[/font_size][/center]" % [
+	# Format the end-of-shift screen text
+	var stats_display := "SHIFT END\nDAY %02d COMPLETE\n\nSCORE: %d\nSHIPS SUCCESSFULLY REACHED: %d\nSHIPS FAILED: %d" % [
 		day,
 		current_score,
 		ships_reached,
@@ -262,7 +259,7 @@ func end_shift() -> void:
 		shift_end_label.text = stats_display
 		shift_end_screen.visible = true
 
-		await get_tree().create_timer(SHIFT_END_DELAY, true).timeout
+		await get_tree().create_timer(SHIFT_END_DELAY, true).timeout # <--- Long delay for stats
 
 		shift_end_screen.visible = false
 		clock_label.visible = false
@@ -276,7 +273,7 @@ func end_shift() -> void:
 	shift_end_label.text = stats_display
 	shift_end_screen.visible = true
 
-	await get_tree().create_timer(SHIFT_END_DELAY, true).timeout
+	await get_tree().create_timer(SHIFT_END_DELAY, true).timeout # <--- Long delay for stats
 
 	# Next day transition
 	day += 1
@@ -284,7 +281,7 @@ func end_shift() -> void:
 	shift_end_screen.visible = false
 	day_start_screen.visible = true
 
-	await get_tree().create_timer(DAY_START_DELAY, true).timeout
+	await get_tree().create_timer(DAY_START_DELAY, true).timeout # <--- Short delay for "DAY XX"
 
 	start_shift()
 

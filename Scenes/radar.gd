@@ -1480,36 +1480,54 @@ func destroy_ship_and_marker(
 	ship: Node3D,
 	marker_color: Color
 ) -> void:
+
 	if not is_instance_valid(ship):
 		return
 
-	# Only count as a failed/crashed despawn if the marker is RED
-	if marker_color == Color.RED:
-		ships_despawned += 1
 
 	if "has_crashed" in ship:
+
 		ship.has_crashed = true
 
+
 	if active_routes.has(ship):
+
 		active_routes.erase(ship)
+
 		update_route_visual()
 
+
 	if selected_ship == ship:
+
 		deselect_ship()
+
 
 	if ship_markers_map.has(ship):
 		var marker = ship_markers_map[ship]
 		if is_instance_valid(marker):
-			marker.modulate = marker_color
 
-	await get_tree().create_timer(1.5).timeout
+			marker.modulate = (
+				marker_color
+			)
+
+
+	await get_tree().create_timer(
+		1.5
+	).timeout
+
 
 	if is_instance_valid(ship):
 		if ship_markers_map.has(ship):
 			var m = ship_markers_map[ship]
 			if is_instance_valid(m):
+
 				m.queue_free()
-			ship_markers_map.erase(ship)
+
+
+			ship_markers_map.erase(
+				ship
+			)
+
 
 		ship.queue_free()
 

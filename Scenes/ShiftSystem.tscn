@@ -67,7 +67,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("4_bup1a")
 
-[node name="ShiftEndLabel" type="RichTextLabel" parent="ShiftEnd" unique_id=175783814]
+[node name="ShiftEndLabel" type="Label" parent="ShiftEnd" unique_id=1798376080]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -80,11 +80,10 @@ offset_right = 264.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/normal_font = ExtResource("2_opccu")
-bbcode_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_opccu")
+theme_override_font_sizes/font_size = 120
 text = "Shift Ended"
-fit_content = true
-horizontal_alignment = 1
 
 [node name="PauseMenu" type="TextureRect" parent="." unique_id=1481012656]
 visible = false
@@ -181,27 +180,7 @@ offset_right = 45.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.814144, 0.87473404, 0.915422, 1)
+theme_override_colors/font_color = Color(0.5764706, 0.7019608, 0.78431374, 1)
 theme_override_fonts/font = ExtResource("2_opccu")
-theme_override_font_sizes/font_size = 40
-text = "Lighthouse - 
-W / A / S / D - Move around the lighthouse
-Left Click - Interact with telescope
-ESC - Open Pause Menu
-
-Radar Screen - 
-Left Click (Ship Marker) - Enter Telescope View
-Right Click (Ship Marker) - Begin drawing a custom route
-Left Click (Radar Surface) - Place route waypoint
-Double Left Click - Confirm & execute the route
-ESC - Exit radar back to Lighthouse
-
-Telescope View - 
-Left Click (Ship) - Focus and inspect ship in Orbit View
-Scroll Wheel - Zoom in / out through the lens
-ESC - Return to Radar Screen
-
-Ship Orbit View (BoatView) - 
-Hold & Drag Left Click - Orbit camera around the ship to inspect details
-Scroll Wheel - Zoom in / out
-ESC - Return to Telescope View"
+theme_override_font_sizes/font_size = 80
+text = "control text"
