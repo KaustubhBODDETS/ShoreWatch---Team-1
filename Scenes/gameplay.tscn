@@ -11,8 +11,12 @@
 [ext_resource type="Texture2D" uid="uid://bf5ccxhplq6oy" path="res://Images/Manual_Destination_Final.png" id="7_rg35f"]
 [ext_resource type="Texture2D" uid="uid://d2tsp6o23gmgs" path="res://Images/Manual_Numbers_Final.png" id="8_jb71e"]
 [ext_resource type="Texture2D" uid="uid://bb3j2r42gfs06" path="res://Images/Manual_Icons_Final.png" id="9_5i20n"]
-[ext_resource type="FontFile" uid="uid://baj0iyiexlraq" path="res://fonts/home-video.regular.ttf" id="10_ltefv"]
+[ext_resource type="Texture2D" uid="uid://0cvf7kd003do" path="res://Images/Introduction_Text_Final.png" id="11_decfu"]
 [ext_resource type="PackedScene" uid="uid://byyjrjn6yenc" path="res://Scenes/RADAR.tscn" id="11_v2eey"]
+[ext_resource type="Texture2D" uid="uid://d020dgpy5v8mi" path="res://Images/BasicRules_Final.png" id="12_p1ih8"]
+[ext_resource type="Texture2D" uid="uid://cf2l573uplt5v" path="res://Images/Destionation_Text_Final.png" id="13_v2eey"]
+[ext_resource type="Texture2D" uid="uid://djqlhxaxyv8b6" path="res://Images/Numbers_Text_Final.png" id="14_ifha0"]
+[ext_resource type="Texture2D" uid="uid://bh5f081b3fjbo" path="res://Images/Icons_Text_Final.png" id="15_gb8q7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ifha0"]
 bg_color = Color(0.86036915, 0.8603692, 0.8603691, 1)
@@ -114,53 +118,7 @@ offset_bottom = 100.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ifha0")
 script = ExtResource("4_rg35f")
 pages = Array[Texture2D]([ExtResource("5_5h7oy"), ExtResource("6_ltefv"), ExtResource("7_rg35f"), ExtResource("8_jb71e"), ExtResource("9_5i20n")])
-page_texts = Array[String](["Keeper
-It is time for your shift
-You stand now upon the Shorewatch Lighthouse, the fog presses close and the sea writhes beneath. You stand on the edge of the abyss, the lone watcher over the Sea.
-Tonight is your shift,
-To fulfill your duty you must direct the ships on the radar according to the manuals instructions
-Your solemn duty is to guide the lost vessels emerging from the fog into safe harbors. The sea is unforgiving, and you must survive until dawn.
-Read these instructions carefully for proper completion of your shift.
-", "I. The Radar and the Lighthouse
-Clicking on the arrows will direct you to the spotlight view pointing in the direction of where the ship is located. Clicking on the ship will allow you to examine details that will let you know about the ships destinations. Locate and lock on to the vessel and note its four vital features: hull, stripe color, numerical mark, and the icon 
-
-II. Charting the Course
-To guide a ship, you must return to the radar map. Click upon the vessel's blip and stamp sequential dots across the sea to plot it’s course. The order in which you visit the mid-voyage locations matters not, so long as the mandates are fulfilled.
-To mark destinations for the ship, right click the specified ship then left click to chart your course. Double click to finish editing your course. 
-
-III. Law of Destinations
-Every vessel must visit the defined mid-voyage destinations. The Number Plate is absolute law, always fulfill the locations dictated by it. Then check the Icon, pick one of its locations if they differ, or fulfill its unique location if one is already shared with the plate.
- ", "The Trading Port(North Island)
-The Trading Port is the lifeblood of our waters, relying on the flow of goods and men. Sailboats bearing Stripe Red and The Cruise bearing Stripe Yellow with its passengers must be routed here. 
-
-The Military Outpost(East Island)
-The iron-clad fortress receives only vessels of war and oversight. Guide the Cruise ships painted with Green stripes, and the Rowboats marked with Red stripes, directly to its fortified gates.
-
-The Fishing Grounds(South Island)
-In the shallows where the Sea yields its bounty only shallow-water fleets may enter. Route any Rowboat painted with either Yellow or Green stripes to these grounds so they may cast their nets.
-
-The Bay Harbor(West Island)
-Even the strongest wood rots, and the greatest engines falter. Sailboats branded with Yellow or Green stripes and Cruise ships bearing the Red stripe must be guided here.", "Registry 911: The Security Ship: 
-These armored vessels are tasked with enforcing the laws. A ship bearing this mark must oversee the inspections at the Sea Gates.
-
-Registry 108: The Ambulance Fleet 
-These brave health crews plunge into the abyss so others might live. They must secure a stop at the Refueling Dock to survive the journey.
-
-Registry +91: The Messenger Ship 
-Save for the swift messenger ships bearing the +91 stamp. Weave their route through the scattered Short Islands to deliver tidings to isolated inhabitants. To maintain their relentless pace, ensure their path hugs the Refueling Dock.
-
-Registry 18: The Refugee Ship 
-Vessels marked with 18 carry displaced refugees of the outer. Route them immediately to the Short Islands to evacuate stranded families.
-
-Registry 420: The Smuggler Ship 
-Be wary when your light falls upon the number 420, for this is the number of thieves. They must attempt to go to the Short Islands to fence stolen goods in the shallows. However, the authorities are waiting. You are required by law to route them directly through the narrow passageway of the Sea Gates for a heavily armed inspection.", "Blank Icon: The Diplomatic Vessel 
- Route these peaceful envoys the Short Islands to aid the isolated locals.
-
-Petrol Icon: The Fuel Vessel
-Route these volatile and heavily regulated carriers through the Sea Gates for strict clearance and to the Refueling Dock to deposit their vital reserves.
-
-Cargo Icon: The Freight Vessel 
- Route these heavy freighters with valuable goods through the Sea Gates for mandatory customs."])
+scroll_pages = Array[Texture2D]([ExtResource("11_decfu"), ExtResource("12_p1ih8"), ExtResource("13_v2eey"), ExtResource("14_ifha0"), ExtResource("15_gb8q7")])
 tab_buttons = [NodePath("Introduction_Button"), NodePath("Basic_Rules_Button"), NodePath("Destination_Button"), NodePath("Numbers_Button"), NodePath("Flags_Button")]
 
 [node name="PageDisplay" type="TextureRect" parent="BoatUI/Control/ManualWindow" unique_id=101091895]
@@ -171,15 +129,13 @@ texture = ExtResource("5_5h7oy")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="BoatUI/Control/ManualWindow" unique_id=210767600]
 layout_mode = 0
-offset_left = 13.0
+offset_left = 6.0
 offset_top = 28.0
-offset_right = 445.0
+offset_right = 452.0
 offset_bottom = 260.0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BoatUI/Control/ManualWindow/ScrollContainer" unique_id=1181990730]
-custom_minimum_size = Vector2(430, 228)
+[node name="ScrollTextureRect" type="TextureRect" parent="BoatUI/Control/ManualWindow/ScrollContainer" unique_id=1279258845]
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("10_ltefv")
 
 [node name="Introduction_Button" type="Button" parent="BoatUI/Control/ManualWindow" unique_id=96367078]
 layout_mode = 0

@@ -15,7 +15,7 @@ const SHIFT_END_DELAY := 6.0
 # SHIFT DIFFICULTY
 # ============================================================
 const SHIP_SPEED_MULTIPLIERS := [1.0, 1.25, 1.5]
-const SPAWN_INTERVALS := [60.0, 45.0, 30.0]
+const SPAWN_INTERVALS := [120.0, 80.0, 60.0]
 
 # ============================================================
 # STATE TRACKING

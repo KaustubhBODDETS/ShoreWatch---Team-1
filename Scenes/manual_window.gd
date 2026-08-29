@@ -1,14 +1,24 @@
 extends Panel
-# Attach directly to the ManualWindow Panel node.
 
+# Your existing array for PageDisplay
 @export var pages: Array[Texture2D] = []
-@export_multiline var page_texts: Array[String] = []
+
+# NEW array specifically for the TextureRect inside ScrollContainer
+@export var scroll_pages: Array[Texture2D] = []
+
 @export var tab_buttons: Array[Button] = []
 
+
 @onready var page_display: TextureRect = $PageDisplay
-@onready var page_text: RichTextLabel = $ScrollContainer/RichTextLabel
+
+# TextureRect INSIDE the ScrollContainer
+@onready var scroll_page_display: TextureRect = $ScrollContainer/ScrollTextureRect
+
+@onready var scroll_container: ScrollContainer = $ScrollContainer
+
 
 var current_page: int = 0
+
 var dragging: bool = false
 var drag_offset: Vector2 = Vector2.ZERO
 
@@ -21,27 +31,33 @@ func _ready() -> void:
 
 
 func _go_to_page(index: int) -> void:
-	current_page = clamp(index, 0, max(pages.size() - 1, 0))
+	current_page = clamp(index, 0, max(tab_buttons.size() - 1, 0))
 	_update_page()
 
 
 func _update_page() -> void:
-	if pages.is_empty():
-		return
 
-	# Update image
-	page_display.texture = pages[current_page]
+	# -----------------------------------
+	# CHANGE THE NORMAL PageDisplay IMAGE
+	# -----------------------------------
+	if current_page < pages.size():
+		page_display.texture = pages[current_page]
 
-	# Update text
-	if current_page < page_texts.size():
-		page_text.text = page_texts[current_page]
-	else:
-		page_text.text = ""
 
-	# Reset scrolling to the top
-	$ScrollContainer.scroll_vertical = 0
+	# -----------------------------------
+	# CHANGE THE IMAGE INSIDE
+	# THE SCROLL CONTAINER
+	# -----------------------------------
+	if current_page < scroll_pages.size():
+		scroll_page_display.texture = scroll_pages[current_page]
 
-	# Disable the currently selected tab
+
+	# Reset scroll position to the top
+	scroll_container.scroll_vertical = 0
+	scroll_container.scroll_horizontal = 0
+
+
+	# Disable currently selected button
 	for i in tab_buttons.size():
 		tab_buttons[i].disabled = (i == current_page)
 
@@ -54,5 +70,5 @@ func _gui_input(event: InputEvent) -> void:
 		else:
 			dragging = false
 
-	if event is InputEventMouseMotion and dragging:
+	elif event is InputEventMouseMotion and dragging:
 		global_position = get_global_mouse_position() - drag_offset
